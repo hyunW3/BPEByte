@@ -1,0 +1,5 @@
+# Generation-framed MMLU-Pro: physics (lettered A-J, shuffled).
+include: _mmlu_pro_gen_template.yaml
+task: mmlu_pro_gen_physics
+task_alias: physics
+process_docs: !function mmlu_pro_gen_utils.process_physics

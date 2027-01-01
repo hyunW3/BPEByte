@@ -1,0 +1,159 @@
+name: svt_rg_qwen2_100M
+dump_dir: /path/to/workspace/ablation/runs/rg_qwen2
+seed: 777
+grad_acc_steps: 2
+gc_collect_freq: 1000
+probe_freq: null
+steps: 53504
+data:
+  root_dir: /path/to/home/AUNet/data
+  sources:
+    dclm_baseline_1.0_2shards_shuffled: 1.0
+  batch_size: 12
+  seq_len: 8192
+  n_views: 2
+  seed: 42
+  add_bos: true
+  add_eos: true
+  load_async: true
+  prefetch_size: 128
+  tokenizer:
+    name: bytes
+    path: null
+  regex:
+    strategy:
+      bpe_br: 1@1
+    bpe_tokenizer_path: /path/to/home/AUNet/tokenizer/qwen2/tokenizer.json
+    bpe_tokenizer_kind: null
+    bpe_augment_tokenizer_path: null
+    bpe_augment_unicode_range: null
+    bpe_online: true
+    bpe_online_mode: greedy
+    bpe_context_prefix: 0
+    bpe_online_placement: root
+    bpe_online_committed_view: false
+    bpe_hybrid: false
+    bpe_hybrid_prefill: offline_leaf
+    bpe_hybrid_boundary: uniform_full
+    bpe_hybrid_seed: 0
+    bpe_distill_path: null
+    bpe_prefix_free_vocab_path: null
+    bpe_root_stats_path: null
+    bpe_root_stats_threshold: 0.5
+    entropy_model_path: null
+    entropy_rule: monotonic
+    entropy_theta: 0.0
+    entropy_newline_reset: false
+    entropy_gpu: false
+    entropy_precompute_path: null
+optim:
+  lr: 0.0034
+  weight_decay: 0.1
+  epsilon: 1.0e-08
+  beta1: 0.9
+  beta2: 0.95
+  clip: 0.2
+  scheduler: cosine
+  warmup: 3000
+  lr_min_ratio: 0.01
+  cycle_length: 1.0
+  cosine_theta: 1.0
+  annealing_step: 1000
+  decay_fraction: 0.1
+  exp_factor: 0.5
+model:
+  dimensions:
+  - 512
+  - 768
+  head_dims:
+  - 64
+  - 128
+  layers:
+  - 3
+  - 10
+  sliding_windows:
+  - 512
+  - 4096
+  max_seqlens:
+  - 8192
+  - 3200
+  residuals:
+  - true
+  block:
+    dim: 512
+    n_layers: 8
+    head_dim: null
+    n_heads: null
+    n_kv_heads: null
+    ffn_dim_multiplier: null
+    multiple_of: 256
+    norm_eps: 1.0e-05
+    rope_theta: 500000.0
+    init_base_std: null
+    init_std_factor: disabled
+    max_seqlen: 1024
+  coding_rate:
+    enabled: false
+    mode: global_topk
+    target_ratio: 4.5
+    eps2: 0.5
+    window: 2048
+    topk: null
+    ema_decay: 0.99
+    tau: null
+    rolling_evict: commit
+    buffer_k: null
+    eval_mode: rolling_topk
+  pooling_type: simple_indexed_matmul
+  patch_read_delay: 0
+  seed: 42
+  vocab_size: 258
+  lambda_level: 0.0
+  norm_eps: 1.0e-05
+distributed:
+  dp_shard: 1
+  dp_replicate: 2
+  tp_size: 1
+  selective_activation_checkpointing: false
+  compile: true
+  fsdp_type: full_shard
+  model_dtype: bf16
+  float8_recipe: null
+  float8_filter: layers\.[0-9]+\.
+  matmul_allow_tf32: false
+  detect_anomaly: false
+  compile_cache_size_limit: 16
+  spawn_method: forkserver
+env:
+  MKL_SERVICE_FORCE_INTEL: GNU
+  OMP_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '1'
+  ENABLE_INTRA_NODE_COMM: '0'
+  TORCH_NCCL_AVOID_RECORD_STREAMS: '1'
+  NCCL_IB_TIMEOUT: '22'
+  NCCL_DEBUG: INFO
+  TORCH_NCCL_ASYNC_ERROR_HANDLING: '1'
+checkpoint:
+  dump:
+    every: 26752
+    keep: 1
+  eval:
+    every: 9999999
+    keep: 1
+  path: /path/to/workspace/ablation/runs/rg_qwen2/checkpoints
+  init_ckpt_path: null
+  continue_training_from_init: false
+profiling:
+  run: false
+  trace_folder: profiling
+  mem_warmup: 100
+  mem_steps: 2
+  profile_warmup: 102
+  profile_steps: 2
+logging:
+  freq: 10
+  acc_freq: null
+  wandb: null
+async_eval_gpus: null
+eval: null
+eval_milestones: []

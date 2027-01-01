@@ -1,0 +1,7 @@
+# Auto-generated generation-framed MMLU subject.
+include: _mmlu_gen_template.yaml
+task: mmlu_gen_human_aging
+dataset_name: human_aging
+task_alias: human_aging
+tag:
+  - mmlu_gen_tasks

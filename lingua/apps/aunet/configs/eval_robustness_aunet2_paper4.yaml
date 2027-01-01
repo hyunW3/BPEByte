@@ -1,0 +1,34 @@
+# Robustness evaluation: paper protocol (2026-10-07). Default config for scripts/eval/robustness/queue_robustness_paper.sh.
+#
+# Tasks    HellaSwag / ARC-Easy / ARC-Challenge / PIQA, limit 2000 (ARC-C 1,172 and PIQA 1,838 use all items). BoolQ excluded.
+# Perturb  Noise/Typo/Despace/Leet perturb both context and choices (both). PBP leaves the choices untouched.
+# The queue overrides harness.tasks per stage (noise_pbp / typo / despace / leet), each in a separate process
+# (putting everything in one process accumulates memory from flex_attention recompiles -> OOM). The list below is their union.
+# despace_mc / pbp_mc targets are set by the DESPACE_TASKS / PBP_MC_TASKS env vars (the queue sets 4 tasks).
+# The previous setup (HS/ARC-E + _ext, 5 tasks, B200) is in configs/robustness_legacy/.
+name: "aunet2_robustness_paper4"
+ckpt_dir: PLACEHOLDER
+dump_dir: PLACEHOLDER
+harness:
+  include_path: /path/to/workspace/AUNet/lingua/eval_tasks
+  log_samples: true          # required for paired bootstrap
+  limit: 2000
+  tasks:
+    - hellaswag
+    - arc_easy
+    - arc_challenge
+    - piqa
+    - hellaswag_noise        # 5 strategies x prompt/completion/both = 15 variants (tables use _both only)
+    - arc_easy_noise
+    - arc_challenge_noise
+    - piqa_noise
+    - hellaswag_typoboth     # 4 edits x char/word = 8 variants, context+choices
+    - arc_easy_typoboth
+    - arc_challenge_typoboth
+    - piqa_typoboth
+    - pbp_mc
+    - despace_mc             # DESPACE_BITS=1, DESPACE_PROBS="" (100% endpoint)
+validation: null
+generator:
+  max_tokens: 16384
+  dtype: bf16

@@ -1,0 +1,60 @@
+# Generation-based eval for AU-Net-family BYTE models (AU-Net 2 1.3B and BPEByte br_bt 1.3B).
+# Both run through apps.aunet.eval; override dump_dir + ckpt_dir on the CLI per model.
+# Mirrors the AU-Net paper's generation/char-level/multilingual evals (Tables 3, 7, 8):
+#   - closed-book QA (generate_until, EM): nq_open, triviaqa
+#   - math (generate_until, EM): gsm8k
+#   - char-level (generate_until, EM; CUTE proxy): unscramble group
+#   - multilingual generation: mgsm_direct_{de,fr,es}
+#   - multilingual MMLU (multiple_choice; Table 3 right): m_mmlu_{de,nl,sv,fr,it,es,pt}
+# NOTE: the byte-fairness fix in apps/aunet/eval.py scales generation length to bytes
+# (GEN_BYTES_PER_TOKEN) so answers are not truncated; max_tokens 16384 holds few-shot
+# prompts + answer in bytes. A truncation warning is logged if any answer hits the cap.
+#
+# Run (AU-Net 2):  bash run_eval_gen.sh aunet2
+# Run (BPEByte) :  bash run_eval_gen.sh bpebyte
+name: "aunet_gen_eval"
+dump_dir: /path/to/workspace/AUNet/runs/aunet2_1.3B/eval_gen
+harness:
+  # NOTE: lm-eval 4.x breaks the {task:..., num_fewshot:...} dict form (it nulls dataset_path),
+  # so tasks are PLAIN STRINGS and few-shot is set globally here. m_mmlu loads as parquet now
+  # (no dataset_kwargs / trust_remote_code needed).
+  num_fewshot: 5
+  log_samples: true   # write per-example prompts+generations so truncation can be inspected
+  # Register the custom FLORES-200 X->en tasks (gated dataset: needs `hf auth login`).
+  include_path: /path/to/workspace/AUNet/lingua/eval_tasks
+  tasks:
+    # closed-book QA (generate_until, EM)
+    - nq_open
+    - triviaqa
+    # math (generate_until, EM)
+    - gsm8k
+    # string manipulation (generate_until, EM) — alphabetical word sorting. Use the BIG-Bench
+    # variant (1900-example fewshot pool) so it works at num_fewshot=5; the BBH variant ships
+    # only 3 exemplars and would crash at 5-shot.
+    - bigbench_word_sorting_generate_until
+    # translation (generate_until, BLEU/chrF) — WMT (always available) + FLORES-200 X->en
+    # (custom tasks via include_path; gated dataset needs `hf auth login`).
+    - wmt16-de-en
+    - wmt14-fr-en
+    - flores_de-en
+    - flores_fr-en
+    - flores_es-en
+    - flores_it-en
+    - flores_nl-en
+    # multilingual generation (generate_until, EM)
+    - mgsm_direct_de
+    - mgsm_direct_fr
+    - mgsm_direct_es
+    # multilingual MMLU (multiple_choice) — Table 3 right
+    - m_mmlu_gen_de
+    - m_mmlu_gen_nl
+    - m_mmlu_gen_sv
+    - m_mmlu_gen_fr
+    - m_mmlu_gen_it
+    - m_mmlu_gen_es
+    - m_mmlu_gen_pt
+# Held-out BPB already computed for both models; skip validation to focus on generation.
+validation: null
+generator:
+  max_tokens: 16384
+  dtype: bf16

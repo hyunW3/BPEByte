@@ -1,0 +1,24 @@
+# Generation-framed MMLU-Pro group: aggregates the 14 per-category gen tasks.
+group: mmlu_pro_gen
+task:
+  - mmlu_pro_gen_biology
+  - mmlu_pro_gen_business
+  - mmlu_pro_gen_chemistry
+  - mmlu_pro_gen_computer_science
+  - mmlu_pro_gen_economics
+  - mmlu_pro_gen_engineering
+  - mmlu_pro_gen_health
+  - mmlu_pro_gen_history
+  - mmlu_pro_gen_law
+  - mmlu_pro_gen_math
+  - mmlu_pro_gen_other
+  - mmlu_pro_gen_philosophy
+  - mmlu_pro_gen_physics
+  - mmlu_pro_gen_psychology
+aggregate_metric_list:
+  - aggregation: mean
+    metric: exact_match
+    weight_by_size: true
+    filter_list: get-letter
+metadata:
+  version: 1.0

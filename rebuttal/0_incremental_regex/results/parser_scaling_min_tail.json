@@ -1,0 +1,62 @@
+[
+ {
+  "text": "despace",
+  "prefix_bytes": 512,
+  "official": 2.4076539266388863,
+  "min_tail": 2.43827274243813
+ },
+ {
+  "text": "despace",
+  "prefix_bytes": 1024,
+  "official": 8.759021715377457,
+  "min_tail": 8.859659486915916
+ },
+ {
+  "text": "despace",
+  "prefix_bytes": 2048,
+  "official": 33.5923785896739,
+  "min_tail": 33.75104727456346
+ },
+ {
+  "text": "despace",
+  "prefix_bytes": 4096,
+  "official": 128.68743058061227,
+  "min_tail": 130.83623921556864
+ },
+ {
+  "text": "despace",
+  "prefix_bytes": 8192,
+  "official": 507.00985618459526,
+  "min_tail": 506.3894806080498
+ },
+ {
+  "text": "natural",
+  "prefix_bytes": 512,
+  "official": 0.2458679664414376,
+  "min_tail": 0.010952746379189193
+ },
+ {
+  "text": "natural",
+  "prefix_bytes": 1024,
+  "official": 0.46839096467010677,
+  "min_tail": 0.010591451427899301
+ },
+ {
+  "text": "natural",
+  "prefix_bytes": 2048,
+  "official": 0.898326572496444,
+  "min_tail": 0.010831106919795275
+ },
+ {
+  "text": "natural",
+  "prefix_bytes": 4096,
+  "official": 1.8006193276960403,
+  "min_tail": 0.010655305231921375
+ },
+ {
+  "text": "natural",
+  "prefix_bytes": 8192,
+  "official": 3.5842030483763665,
+  "min_tail": 0.011046999134123325
+ }
+]

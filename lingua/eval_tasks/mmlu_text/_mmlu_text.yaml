@@ -1,0 +1,18 @@
+# Group resolving to all 57 HellaSwag-style (full-answer-text) MMLU subjects (via the
+# `mmlu_text_tasks` tag on each subject yaml). Reports size-weighted aggregates, mirroring
+# stock mmlu's size-weighted acc aggregation. Headline acc_norm; acc_bytes byte-fair secondary.
+group: mmlu_text
+task:
+  - mmlu_text_tasks
+aggregate_metric_list:
+  - metric: acc
+    aggregation: mean
+    weight_by_size: true
+  - metric: acc_norm
+    aggregation: mean
+    weight_by_size: true
+  - metric: acc_bytes
+    aggregation: mean
+    weight_by_size: true
+metadata:
+  version: 1.0

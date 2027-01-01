@@ -1,0 +1,4 @@
+# CUTE subtask — Delete char: delete every instance of a character (sequence manipulation). See _cute_common.yaml for the shared mechanics.
+include: _cute_common.yaml
+task: cute_del_char
+test_split: del_char

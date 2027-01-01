@@ -1,0 +1,94 @@
+# AU-Net 2 760M on 4× B200 (single node). Matched-scale partner to llama_760M_b200.yaml +
+# bpebyte_root_greedy_760M_b200.yaml. Trunk = GPT-3-Large shape (dim 1536, 24 layers,
+# head_dim 128 -> 12 heads) ~= 680M non-embed core; byte enc/dec unchanged (dim 512, 3+3 layers).
+# Boundary scheme = word1 (whitespace), the AU-Net 2 default.
+# Budget: iso-text with llama_760M (Chinchilla ~15.2B tok-equiv). bytes/step = 12*4(dp)*8192*4(ga)
+# = 1.57M -> 44000 steps (~69B bytes ~= 15.2B tok-equiv). Keep global batch 192, SAC off, compile on.
+# Launch: TMPDIR=/var/tmp torchrun --nproc-per-node 4 -m apps.aunet.train config=apps/aunet/configs/aunet2_760M_b200.yaml
+dump_dir: /path/to/workspace/AUNet/runs/aunet2_760M
+name: "aunet2_760M_b200"
+# Paper AU-Net BSZ law (0.66*C^0.321 @ C=2.9e20) = 2.44M byte/step -> bs12*ga6*dp4*8192 = 2.36M;
+# steps = 69B bytes / 2.36M = 29200 (iso-text Chinchilla budget); warmup 10%.
+steps: 29200
+grad_acc_steps: 6
+probe_freq: null
+
+seed: 777
+optim:
+    lr: 1.65e-3        # = paper AU-Net law 6.6*C^-0.176 @ C=2.9e20
+    warmup: 2920
+    weight_decay: 0.1
+    lr_min_ratio: 0.01
+    clip: 0.2
+
+distributed:
+    fsdp_type: full_shard
+    compile: true
+    model_dtype: bf16
+    matmul_allow_tf32: false
+    selective_activation_checkpointing: false
+    tp_size: 1
+    compile_cache_size_limit: 16
+
+model:
+    dimensions: [512, 1536]
+    layers: [3, 24]
+    head_dims: [64, 128]
+    residuals: [True]
+    sliding_windows: [512, 4096]
+    max_seqlens: [-1, 3200]
+    block:
+        rope_theta: 500000.0
+        multiple_of: 256
+    lambda_level: 0.0
+    pooling_type: simple_indexed_matmul
+
+data:
+    root_dir: /path/to/workspace/AUNet/data
+    sources:
+      dclm_baseline_1.0_2shards_shuffled: 1.0
+    batch_size: 12
+    prefetch_size: 1024
+    seq_len: 8192
+    n_views: 2
+    load_async: true
+    add_bos: true
+    add_eos: true
+    tokenizer:
+        name: bytes
+
+    regex:
+        strategy:
+            word1: 1@1
+
+profiling:
+  run: true
+  mem_warmup: 0
+  mem_steps: 4
+  profile_warmup: 100
+  profile_steps: 4
+checkpoint:
+    dump:
+        every: 4000
+        keep: 2
+    eval:
+        every: 9999999
+        keep: 1
+
+logging:
+  freq: 1
+
+async_eval_gpus: null
+eval_milestones: [0.30, 0.60, 0.90, 1.0]
+eval:
+  harness:
+    include_path: /path/to/workspace/AUNet/lingua/eval_tasks
+    tasks:
+      - hellaswag
+      - arc_easy
+    limit: 500
+  validation:
+    max_steps: 1000
+  generator:
+    max_tokens: 16384
+    dtype: bf16

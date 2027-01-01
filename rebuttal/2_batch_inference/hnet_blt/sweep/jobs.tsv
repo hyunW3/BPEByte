@@ -1,0 +1,245 @@
+check_hnet_w1_B8	hnet	 B=8 prompt_bytes=3839 stride=8192 steps=256 n_batches=1 check=1 timing=0
+check_blt134_w1_B8	blt	threshold=1.335442066192627 B=8 prompt_bytes=3839 stride=8192 steps=256 n_batches=1 check=1 timing=0
+check_blt161_w1_B8	blt	threshold=1.6093749 B=8 prompt_bytes=3839 stride=8192 steps=256 n_batches=1 check=1 timing=0
+check_hnet_w1_B32	hnet	 B=32 prompt_bytes=3839 stride=8192 steps=256 n_batches=1 check=1 timing=0
+check_blt134_w1_B32	blt	threshold=1.335442066192627 B=32 prompt_bytes=3839 stride=8192 steps=256 n_batches=1 check=1 timing=0
+check_blt161_w1_B32	blt	threshold=1.6093749 B=32 prompt_bytes=3839 stride=8192 steps=256 n_batches=1 check=1 timing=0
+check_hnet_w2_B64	hnet	 B=64 prompt_bytes=511 stride=5120 steps=512 n_batches=1 check=1 timing=0
+check_blt134_w2_B64	blt	threshold=1.335442066192627 B=64 prompt_bytes=511 stride=5120 steps=512 n_batches=1 check=1 timing=0
+check_blt161_w2_B64	blt	threshold=1.6093749 B=64 prompt_bytes=511 stride=5120 steps=512 n_batches=1 check=1 timing=0
+check_hnet_w2_B96	hnet	 B=96 prompt_bytes=511 stride=5120 steps=512 n_batches=1 check=1 timing=0
+check_blt134_w2_B96	blt	threshold=1.335442066192627 B=96 prompt_bytes=511 stride=5120 steps=512 n_batches=1 check=1 timing=0
+check_blt161_w2_B96	blt	threshold=1.6093749 B=96 prompt_bytes=511 stride=5120 steps=512 n_batches=1 check=1 timing=0
+hnet_w1_B1_rep1	hnet	 B=1 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+blt134_w1_B1_rep1	blt	threshold=1.335442066192627 B=1 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+blt161_w1_B1_rep1	blt	threshold=1.6093749 B=1 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+hnet_w1_B2_rep1	hnet	 B=2 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+blt134_w1_B2_rep1	blt	threshold=1.335442066192627 B=2 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+blt161_w1_B2_rep1	blt	threshold=1.6093749 B=2 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+hnet_w1_B4_rep1	hnet	 B=4 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+blt134_w1_B4_rep1	blt	threshold=1.335442066192627 B=4 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+blt161_w1_B4_rep1	blt	threshold=1.6093749 B=4 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+hnet_w1_B8_rep1	hnet	 B=8 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+blt134_w1_B8_rep1	blt	threshold=1.335442066192627 B=8 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+blt161_w1_B8_rep1	blt	threshold=1.6093749 B=8 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+hnet_w1_B16_rep1	hnet	 B=16 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+blt134_w1_B16_rep1	blt	threshold=1.335442066192627 B=16 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+blt161_w1_B16_rep1	blt	threshold=1.6093749 B=16 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+hnet_w1_B32_rep1	hnet	 B=32 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+blt134_w1_B32_rep1	blt	threshold=1.335442066192627 B=32 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+blt161_w1_B32_rep1	blt	threshold=1.6093749 B=32 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+hnet_w1_B64_rep1	hnet	 B=64 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+blt134_w1_B64_rep1	blt	threshold=1.335442066192627 B=64 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+blt161_w1_B64_rep1	blt	threshold=1.6093749 B=64 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+hnet_w2_B1_rep1	hnet	 B=1 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt134_w2_B1_rep1	blt	threshold=1.335442066192627 B=1 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt161_w2_B1_rep1	blt	threshold=1.6093749 B=1 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+hnet_w2_B2_rep1	hnet	 B=2 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt134_w2_B2_rep1	blt	threshold=1.335442066192627 B=2 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt161_w2_B2_rep1	blt	threshold=1.6093749 B=2 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+hnet_w2_B4_rep1	hnet	 B=4 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt134_w2_B4_rep1	blt	threshold=1.335442066192627 B=4 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt161_w2_B4_rep1	blt	threshold=1.6093749 B=4 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+hnet_w2_B8_rep1	hnet	 B=8 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt134_w2_B8_rep1	blt	threshold=1.335442066192627 B=8 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt161_w2_B8_rep1	blt	threshold=1.6093749 B=8 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+hnet_w2_B16_rep1	hnet	 B=16 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt134_w2_B16_rep1	blt	threshold=1.335442066192627 B=16 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt161_w2_B16_rep1	blt	threshold=1.6093749 B=16 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+hnet_w2_B32_rep1	hnet	 B=32 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt134_w2_B32_rep1	blt	threshold=1.335442066192627 B=32 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt161_w2_B32_rep1	blt	threshold=1.6093749 B=32 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+hnet_w2_B64_rep1	hnet	 B=64 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt134_w2_B64_rep1	blt	threshold=1.335442066192627 B=64 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt161_w2_B64_rep1	blt	threshold=1.6093749 B=64 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+hnet_w2_B96_rep1	hnet	 B=96 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt134_w2_B96_rep1	blt	threshold=1.335442066192627 B=96 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt161_w2_B96_rep1	blt	threshold=1.6093749 B=96 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+hnet_w1_B1_rep2	hnet	 B=1 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+blt134_w1_B1_rep2	blt	threshold=1.335442066192627 B=1 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+blt161_w1_B1_rep2	blt	threshold=1.6093749 B=1 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+hnet_w1_B2_rep2	hnet	 B=2 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+blt134_w1_B2_rep2	blt	threshold=1.335442066192627 B=2 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+blt161_w1_B2_rep2	blt	threshold=1.6093749 B=2 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+hnet_w1_B4_rep2	hnet	 B=4 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+blt134_w1_B4_rep2	blt	threshold=1.335442066192627 B=4 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+blt161_w1_B4_rep2	blt	threshold=1.6093749 B=4 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+hnet_w1_B8_rep2	hnet	 B=8 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+blt134_w1_B8_rep2	blt	threshold=1.335442066192627 B=8 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+blt161_w1_B8_rep2	blt	threshold=1.6093749 B=8 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+hnet_w1_B16_rep2	hnet	 B=16 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+blt134_w1_B16_rep2	blt	threshold=1.335442066192627 B=16 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+blt161_w1_B16_rep2	blt	threshold=1.6093749 B=16 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+hnet_w1_B32_rep2	hnet	 B=32 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+blt134_w1_B32_rep2	blt	threshold=1.335442066192627 B=32 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+blt161_w1_B32_rep2	blt	threshold=1.6093749 B=32 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+hnet_w1_B64_rep2	hnet	 B=64 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+blt134_w1_B64_rep2	blt	threshold=1.335442066192627 B=64 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+blt161_w1_B64_rep2	blt	threshold=1.6093749 B=64 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+hnet_w2_B1_rep2	hnet	 B=1 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt134_w2_B1_rep2	blt	threshold=1.335442066192627 B=1 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt161_w2_B1_rep2	blt	threshold=1.6093749 B=1 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+hnet_w2_B2_rep2	hnet	 B=2 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt134_w2_B2_rep2	blt	threshold=1.335442066192627 B=2 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt161_w2_B2_rep2	blt	threshold=1.6093749 B=2 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+hnet_w2_B4_rep2	hnet	 B=4 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt134_w2_B4_rep2	blt	threshold=1.335442066192627 B=4 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt161_w2_B4_rep2	blt	threshold=1.6093749 B=4 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+hnet_w2_B8_rep2	hnet	 B=8 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt134_w2_B8_rep2	blt	threshold=1.335442066192627 B=8 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt161_w2_B8_rep2	blt	threshold=1.6093749 B=8 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+hnet_w2_B16_rep2	hnet	 B=16 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt134_w2_B16_rep2	blt	threshold=1.335442066192627 B=16 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt161_w2_B16_rep2	blt	threshold=1.6093749 B=16 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+hnet_w2_B32_rep2	hnet	 B=32 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt134_w2_B32_rep2	blt	threshold=1.335442066192627 B=32 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt161_w2_B32_rep2	blt	threshold=1.6093749 B=32 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+hnet_w2_B64_rep2	hnet	 B=64 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt134_w2_B64_rep2	blt	threshold=1.335442066192627 B=64 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt161_w2_B64_rep2	blt	threshold=1.6093749 B=64 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+hnet_w2_B96_rep2	hnet	 B=96 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt134_w2_B96_rep2	blt	threshold=1.335442066192627 B=96 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt161_w2_B96_rep2	blt	threshold=1.6093749 B=96 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+hnet_w1_B1_rep3	hnet	 B=1 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+blt134_w1_B1_rep3	blt	threshold=1.335442066192627 B=1 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+blt161_w1_B1_rep3	blt	threshold=1.6093749 B=1 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+hnet_w1_B2_rep3	hnet	 B=2 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+blt134_w1_B2_rep3	blt	threshold=1.335442066192627 B=2 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+blt161_w1_B2_rep3	blt	threshold=1.6093749 B=2 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+hnet_w1_B4_rep3	hnet	 B=4 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+blt134_w1_B4_rep3	blt	threshold=1.335442066192627 B=4 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+blt161_w1_B4_rep3	blt	threshold=1.6093749 B=4 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+hnet_w1_B8_rep3	hnet	 B=8 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+blt134_w1_B8_rep3	blt	threshold=1.335442066192627 B=8 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+blt161_w1_B8_rep3	blt	threshold=1.6093749 B=8 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+hnet_w1_B16_rep3	hnet	 B=16 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+blt134_w1_B16_rep3	blt	threshold=1.335442066192627 B=16 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+blt161_w1_B16_rep3	blt	threshold=1.6093749 B=16 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+hnet_w1_B32_rep3	hnet	 B=32 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+blt134_w1_B32_rep3	blt	threshold=1.335442066192627 B=32 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+blt161_w1_B32_rep3	blt	threshold=1.6093749 B=32 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+hnet_w1_B64_rep3	hnet	 B=64 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+blt134_w1_B64_rep3	blt	threshold=1.335442066192627 B=64 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+blt161_w1_B64_rep3	blt	threshold=1.6093749 B=64 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+hnet_w2_B1_rep3	hnet	 B=1 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt134_w2_B1_rep3	blt	threshold=1.335442066192627 B=1 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt161_w2_B1_rep3	blt	threshold=1.6093749 B=1 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+hnet_w2_B2_rep3	hnet	 B=2 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt134_w2_B2_rep3	blt	threshold=1.335442066192627 B=2 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt161_w2_B2_rep3	blt	threshold=1.6093749 B=2 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+hnet_w2_B4_rep3	hnet	 B=4 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt134_w2_B4_rep3	blt	threshold=1.335442066192627 B=4 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt161_w2_B4_rep3	blt	threshold=1.6093749 B=4 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+hnet_w2_B8_rep3	hnet	 B=8 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt134_w2_B8_rep3	blt	threshold=1.335442066192627 B=8 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt161_w2_B8_rep3	blt	threshold=1.6093749 B=8 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+hnet_w2_B16_rep3	hnet	 B=16 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt134_w2_B16_rep3	blt	threshold=1.335442066192627 B=16 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt161_w2_B16_rep3	blt	threshold=1.6093749 B=16 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+hnet_w2_B32_rep3	hnet	 B=32 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt134_w2_B32_rep3	blt	threshold=1.335442066192627 B=32 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt161_w2_B32_rep3	blt	threshold=1.6093749 B=32 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+hnet_w2_B64_rep3	hnet	 B=64 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt134_w2_B64_rep3	blt	threshold=1.335442066192627 B=64 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt161_w2_B64_rep3	blt	threshold=1.6093749 B=64 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+hnet_w2_B96_rep3	hnet	 B=96 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt134_w2_B96_rep3	blt	threshold=1.335442066192627 B=96 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt161_w2_B96_rep3	blt	threshold=1.6093749 B=96 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+hnet_w1_B1_rep4	hnet	 B=1 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+blt134_w1_B1_rep4	blt	threshold=1.335442066192627 B=1 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+blt161_w1_B1_rep4	blt	threshold=1.6093749 B=1 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+hnet_w1_B2_rep4	hnet	 B=2 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+blt134_w1_B2_rep4	blt	threshold=1.335442066192627 B=2 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+blt161_w1_B2_rep4	blt	threshold=1.6093749 B=2 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+hnet_w1_B4_rep4	hnet	 B=4 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+blt134_w1_B4_rep4	blt	threshold=1.335442066192627 B=4 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+blt161_w1_B4_rep4	blt	threshold=1.6093749 B=4 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+hnet_w1_B8_rep4	hnet	 B=8 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+blt134_w1_B8_rep4	blt	threshold=1.335442066192627 B=8 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+blt161_w1_B8_rep4	blt	threshold=1.6093749 B=8 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+hnet_w1_B16_rep4	hnet	 B=16 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+blt134_w1_B16_rep4	blt	threshold=1.335442066192627 B=16 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+blt161_w1_B16_rep4	blt	threshold=1.6093749 B=16 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+hnet_w1_B32_rep4	hnet	 B=32 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+blt134_w1_B32_rep4	blt	threshold=1.335442066192627 B=32 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+blt161_w1_B32_rep4	blt	threshold=1.6093749 B=32 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+hnet_w1_B64_rep4	hnet	 B=64 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+blt134_w1_B64_rep4	blt	threshold=1.335442066192627 B=64 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+blt161_w1_B64_rep4	blt	threshold=1.6093749 B=64 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+hnet_w2_B1_rep4	hnet	 B=1 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt134_w2_B1_rep4	blt	threshold=1.335442066192627 B=1 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt161_w2_B1_rep4	blt	threshold=1.6093749 B=1 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+hnet_w2_B2_rep4	hnet	 B=2 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt134_w2_B2_rep4	blt	threshold=1.335442066192627 B=2 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt161_w2_B2_rep4	blt	threshold=1.6093749 B=2 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+hnet_w2_B4_rep4	hnet	 B=4 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt134_w2_B4_rep4	blt	threshold=1.335442066192627 B=4 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt161_w2_B4_rep4	blt	threshold=1.6093749 B=4 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+hnet_w2_B8_rep4	hnet	 B=8 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt134_w2_B8_rep4	blt	threshold=1.335442066192627 B=8 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt161_w2_B8_rep4	blt	threshold=1.6093749 B=8 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+hnet_w2_B16_rep4	hnet	 B=16 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt134_w2_B16_rep4	blt	threshold=1.335442066192627 B=16 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt161_w2_B16_rep4	blt	threshold=1.6093749 B=16 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+hnet_w2_B32_rep4	hnet	 B=32 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt134_w2_B32_rep4	blt	threshold=1.335442066192627 B=32 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt161_w2_B32_rep4	blt	threshold=1.6093749 B=32 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+hnet_w2_B64_rep4	hnet	 B=64 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt134_w2_B64_rep4	blt	threshold=1.335442066192627 B=64 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt161_w2_B64_rep4	blt	threshold=1.6093749 B=64 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+hnet_w2_B96_rep4	hnet	 B=96 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt134_w2_B96_rep4	blt	threshold=1.335442066192627 B=96 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt161_w2_B96_rep4	blt	threshold=1.6093749 B=96 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+hnet_w1_B1_rep5	hnet	 B=1 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+blt134_w1_B1_rep5	blt	threshold=1.335442066192627 B=1 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+blt161_w1_B1_rep5	blt	threshold=1.6093749 B=1 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+hnet_w1_B2_rep5	hnet	 B=2 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+blt134_w1_B2_rep5	blt	threshold=1.335442066192627 B=2 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+blt161_w1_B2_rep5	blt	threshold=1.6093749 B=2 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+hnet_w1_B4_rep5	hnet	 B=4 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+blt134_w1_B4_rep5	blt	threshold=1.335442066192627 B=4 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+blt161_w1_B4_rep5	blt	threshold=1.6093749 B=4 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+hnet_w1_B8_rep5	hnet	 B=8 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+blt134_w1_B8_rep5	blt	threshold=1.335442066192627 B=8 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+blt161_w1_B8_rep5	blt	threshold=1.6093749 B=8 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+hnet_w1_B16_rep5	hnet	 B=16 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+blt134_w1_B16_rep5	blt	threshold=1.335442066192627 B=16 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+blt161_w1_B16_rep5	blt	threshold=1.6093749 B=16 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+hnet_w1_B32_rep5	hnet	 B=32 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+blt134_w1_B32_rep5	blt	threshold=1.335442066192627 B=32 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+blt161_w1_B32_rep5	blt	threshold=1.6093749 B=32 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+hnet_w1_B64_rep5	hnet	 B=64 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+blt134_w1_B64_rep5	blt	threshold=1.335442066192627 B=64 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+blt161_w1_B64_rep5	blt	threshold=1.6093749 B=64 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+hnet_w2_B1_rep5	hnet	 B=1 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt134_w2_B1_rep5	blt	threshold=1.335442066192627 B=1 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt161_w2_B1_rep5	blt	threshold=1.6093749 B=1 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+hnet_w2_B2_rep5	hnet	 B=2 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt134_w2_B2_rep5	blt	threshold=1.335442066192627 B=2 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt161_w2_B2_rep5	blt	threshold=1.6093749 B=2 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+hnet_w2_B4_rep5	hnet	 B=4 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt134_w2_B4_rep5	blt	threshold=1.335442066192627 B=4 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt161_w2_B4_rep5	blt	threshold=1.6093749 B=4 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+hnet_w2_B8_rep5	hnet	 B=8 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt134_w2_B8_rep5	blt	threshold=1.335442066192627 B=8 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt161_w2_B8_rep5	blt	threshold=1.6093749 B=8 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+hnet_w2_B16_rep5	hnet	 B=16 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt134_w2_B16_rep5	blt	threshold=1.335442066192627 B=16 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt161_w2_B16_rep5	blt	threshold=1.6093749 B=16 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+hnet_w2_B32_rep5	hnet	 B=32 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt134_w2_B32_rep5	blt	threshold=1.335442066192627 B=32 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt161_w2_B32_rep5	blt	threshold=1.6093749 B=32 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+hnet_w2_B64_rep5	hnet	 B=64 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt134_w2_B64_rep5	blt	threshold=1.335442066192627 B=64 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt161_w2_B64_rep5	blt	threshold=1.6093749 B=64 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+hnet_w2_B96_rep5	hnet	 B=96 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt134_w2_B96_rep5	blt	threshold=1.335442066192627 B=96 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+blt161_w2_B96_rep5	blt	threshold=1.6093749 B=96 prompt_bytes=511 stride=5120 steps=512 n_batches=3
+check0_blt134_w1_B8	blt	threshold=1.335442066192627 compile=0 B=8 prompt_bytes=3839 stride=8192 steps=256 n_batches=1 check=1 timing=0
+check0_blt161_w1_B8	blt	threshold=1.6093749 compile=0 B=8 prompt_bytes=3839 stride=8192 steps=256 n_batches=1 check=1 timing=0
+check0_blt134_w1_B32	blt	threshold=1.335442066192627 compile=0 B=32 prompt_bytes=3839 stride=8192 steps=256 n_batches=1 check=1 timing=0
+check0_blt161_w1_B32	blt	threshold=1.6093749 compile=0 B=32 prompt_bytes=3839 stride=8192 steps=256 n_batches=1 check=1 timing=0
+check0_blt134_w2_B64	blt	threshold=1.335442066192627 compile=0 B=64 prompt_bytes=511 stride=5120 steps=512 n_batches=1 check=1 timing=0
+check0_blt161_w2_B64	blt	threshold=1.6093749 compile=0 B=64 prompt_bytes=511 stride=5120 steps=512 n_batches=1 check=1 timing=0
+check0_blt134_w2_B96	blt	threshold=1.335442066192627 compile=0 B=96 prompt_bytes=511 stride=5120 steps=512 n_batches=1 check=1 timing=0
+check0_blt161_w2_B96	blt	threshold=1.6093749 compile=0 B=96 prompt_bytes=511 stride=5120 steps=512 n_batches=1 check=1 timing=0

@@ -1,0 +1,11 @@
+name: bpebyte_te_down
+dump_dir: /path/to/home/AUNet/runs/1.3B/bpebyte_br_greedy_root_1.3B/eval_te_down
+harness:
+  num_fewshot: 0
+  log_samples: true
+  tasks:
+    - xstorycloze_te
+    - belebele_tel_Telu
+generator:
+  max_tokens: 16384
+  dtype: bf16

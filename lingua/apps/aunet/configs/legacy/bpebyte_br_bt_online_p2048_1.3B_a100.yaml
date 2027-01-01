@@ -1,0 +1,99 @@
+# BPEByte br_bt ONLINE @ 1.3B, prefix 2048 — for 8x A100-80GB on gpu-node.
+# Online-tokenization counterpart of bpebyte_br_bt_1.3B_a100.yaml: causal byte-trie patch
+# boundaries (regex.bpe_online) with a 2048-byte offline real-BPE context prefix + online
+# suffix (spacebyte's --bpe_online --bpe_context_prefix=2048). Node-local /path/to/home paths;
+# 8 GPUs: batch 6 x grad_acc 4 x 8 = global 192.
+# Launch: bash train_bpebyte_online_p2048_a100.sh   (8-GPU torchrun, TMPDIR=/tmp)
+dump_dir: /path/to/home/AUNet/runs/bpebyte_br_bt_online_p2048_1.3B
+name: "bpebyte_br_bt_online_p2048_1.3B_a100"
+steps: 180000
+grad_acc_steps: 4
+probe_freq: null
+
+seed: 777
+optim:
+    lr: 1.65e-3
+    warmup: 10000
+    weight_decay: 0.1
+    lr_min_ratio: 0.01
+    clip: 0.2
+
+distributed:
+    fsdp_type: full_shard
+    compile: true
+    model_dtype: bf16
+    matmul_allow_tf32: false
+    selective_activation_checkpointing: false
+    tp_size: 1
+    compile_cache_size_limit: 16
+
+model:
+    dimensions: [512, 2048]
+    layers: [3, 25]
+    head_dims: [64, 128]
+    residuals: [True]
+    sliding_windows: [512, 4096]
+    max_seqlens: [-1, 3200]
+    block:
+        rope_theta: 500000.0
+        multiple_of: 256
+    lambda_level: 0.0
+    pooling_type: simple_indexed_matmul
+
+data:
+    root_dir: /path/to/home/AUNet/data
+    sources:
+      dclm_baseline_1.0_2shards_shuffled: 1.0
+    batch_size: 6
+    prefetch_size: 1024
+    seq_len: 8192
+    n_views: 2
+    load_async: true
+    add_bos: true
+    add_eos: true
+    tokenizer:
+        name: bytes
+    # ONLINE patching with a 2048-byte offline real-BPE context prefix; rest causal byte-trie.
+    regex:
+        strategy:
+            bpe_br: 1@1
+        bpe_tokenizer_path: /path/to/home/AUNet/tokenizer/llama3/tokenizer.model
+        bpe_online: true
+        bpe_online_mode: bt
+        bpe_context_prefix: 2048
+
+profiling:
+  run: true
+  mem_warmup: 0
+  mem_steps: 4
+  profile_warmup: 100
+  profile_steps: 4
+checkpoint:
+    dump:
+        every: 2000
+        keep: 1
+    eval:
+        every: 9999999
+        keep: 1
+
+logging:
+  freq: 1
+
+async_eval_gpus: null
+eval_milestones: [0.30, 0.60, 0.90, 1.0]
+eval:
+  harness:
+    # Milestone eval runs BOTH mc (loglikelihood acc_norm) AND mc_gen (generation-framed:
+    # model emits the answer letter, exact_match). include_path registers the gen-mc tasks
+    # (node-local path on gpu-node).
+    include_path: /path/to/home/AUNet/lingua/eval_tasks/gen_mc
+    tasks:
+      - hellaswag       # mc
+      - arc_easy        # mc
+      - hellaswag_gen   # mc_gen
+      - arc_easy_gen    # mc_gen
+  validation:
+    max_steps: 1000
+  generator:
+    max_tokens: 16384
+    dtype: bf16

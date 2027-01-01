@@ -1,0 +1,24 @@
+# First-Divergent-Word likelihood for PIQA: instead of a symbol (A/B), score the first
+# MEANINGFUL word where the two solutions differ, as a cloze completion of the answer.
+#   prompt = "Question: <goal>\nAnswer: <shared word-prefix>"
+#   choices = [sol1_divergent_word, sol2_divergent_word]   e.g. ["clockwise","counterclockwise"]
+# output_type multiple_choice -> loglikelihood (no generation). Tests whether scoring a content
+# word recovers signal that the bare letter (~0.50) loses, vs full-text MC (~0.74). 0-shot.
+task: piqa_gen_ll_fdw
+dataset_path: baber/piqa
+dataset_name: null
+output_type: multiple_choice
+training_split: train
+validation_split: validation
+test_split: null
+process_docs: !function gen_mc_utils.process_piqa_fdw
+doc_to_text: "{{q_text}}"
+doc_to_choice: "{{fdw_choices}}"
+doc_to_target: gold
+target_delimiter: " "
+metric_list:
+  - metric: acc
+    aggregation: mean
+    higher_is_better: true
+metadata:
+  version: 1.0

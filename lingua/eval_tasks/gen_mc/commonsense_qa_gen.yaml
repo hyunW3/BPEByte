@@ -1,0 +1,14 @@
+# Generation-framed CommonsenseQA (lettered A-E, shuffled).
+include: _gen_mc_common.yaml
+task: commonsense_qa_gen
+dataset_path: tau/commonsense_qa
+training_split: train
+validation_split: validation
+fewshot_split: train
+process_docs: !function extra_mc_utils.process_commonsense_qa
+filter_list:
+  - name: get-letter
+    filter:
+      - function: regex
+        regex_pattern: "\\b([A-Ea-e])\\b"
+      - function: take_first

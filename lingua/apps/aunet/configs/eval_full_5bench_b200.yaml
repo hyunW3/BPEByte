@@ -1,0 +1,17 @@
+# Full-set standard-MC eval on 5 benchmarks (default lm-eval settings). ckpt/dump overridden.
+# BPEByte online run adds answer_greedy_loglikelihood=true (question=bt, answer=greedy).
+name: "full_5bench_eval"
+dump_dir: /path/to/workspace/AUNet/runs/full_5bench
+harness:
+  log_samples: false
+  include_path: /path/to/workspace/AUNet/lingua/eval_tasks
+  tasks:
+    - hellaswag
+    - arc_easy
+    - boolq
+    - piqa
+    - winogrande
+validation: null
+generator:
+  max_tokens: 16384
+  dtype: bf16

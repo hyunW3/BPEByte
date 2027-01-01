@@ -1,0 +1,20 @@
+# First-divergent-word likelihood for HellaSwag (4-way): cloze over the first word where the
+# endings diverge. output_type multiple_choice -> loglikelihood. 0-shot. See process_hellaswag_fdw.
+task: hellaswag_gen_ll_fdw
+dataset_path: Rowan/hellaswag
+dataset_name: null
+output_type: multiple_choice
+training_split: train
+validation_split: validation
+test_split: null
+process_docs: !function gen_mc_utils.process_hellaswag_fdw
+doc_to_text: "{{q_text}}"
+doc_to_choice: "{{fdw_choices}}"
+doc_to_target: gold
+target_delimiter: " "
+metric_list:
+  - metric: acc
+    aggregation: mean
+    higher_is_better: true
+metadata:
+  version: 1.0

@@ -1,0 +1,13 @@
+name: bpebyte_te_bpb
+dump_dir: /path/to/home/AUNet/runs/1.3B/bpebyte_br_greedy_root_1.3B/eval_te_bpb
+harness:
+  tasks: []
+validation:
+  max_steps: 250
+  use_val_from_train_src: false
+  root_dir: /path/to/home/AUNet/data/te_bpb
+  sources:
+    - wiki_te
+generator:
+  max_tokens: 16384
+  dtype: bf16

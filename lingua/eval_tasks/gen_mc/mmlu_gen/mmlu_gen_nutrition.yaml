@@ -1,0 +1,7 @@
+# Auto-generated generation-framed MMLU subject.
+include: _mmlu_gen_template.yaml
+task: mmlu_gen_nutrition
+dataset_name: nutrition
+task_alias: nutrition
+tag:
+  - mmlu_gen_tasks

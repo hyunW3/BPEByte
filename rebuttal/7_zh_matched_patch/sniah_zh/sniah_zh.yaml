@@ -1,0 +1,19 @@
+# Chinese S-NIAH-1/2/3 (dump_items_zh.py, 3,000 items). Teacher-forced prompt + value (no delimiter); acc = is_greedy
+# (every answer byte/token is the argmax), as the English S-NIAH / LAMBADA.
+# run_sniah_zh.sh writes a copy of this file with the path of the generated items file filled in.
+task: sniah_zh
+dataset_path: json
+dataset_kwargs:
+  data_files:
+    validation: /path/to/workspace/sniah_zh/items_zh.jsonl
+output_type: loglikelihood
+validation_split: validation
+doc_to_text: "{{prompt}}"
+doc_to_target: "{{answer}}"
+target_delimiter: ""
+metric_list:
+  - metric: acc
+    aggregation: mean
+    higher_is_better: true
+metadata:
+  version: 1.0

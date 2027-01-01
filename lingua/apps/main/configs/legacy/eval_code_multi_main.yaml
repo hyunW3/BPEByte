@@ -1,0 +1,20 @@
+name: code_multi_main
+dump_dir: /path/to/home/AUNet/runs/1.3B/tmp_main
+harness:
+  tasks: []
+validation:
+  max_steps: 50
+  use_val_from_train_src: false
+  root_dir: /path/to/home/AUNet/data/code_multi
+  sources:
+    - py
+    - js
+    - java
+    - cpp
+    - go
+    - rust
+    - c
+    - ruby
+generator:
+  max_tokens: 16384
+  dtype: bf16

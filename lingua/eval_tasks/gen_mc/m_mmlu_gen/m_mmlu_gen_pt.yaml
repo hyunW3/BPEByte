@@ -1,0 +1,4 @@
+# Generation-framed multilingual MMLU: pt (lettered A-D, shuffled).
+include: _m_mmlu_gen_template.yaml
+dataset_name: pt
+task: m_mmlu_gen_pt

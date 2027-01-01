@@ -1,0 +1,5 @@
+# Generation-framed MMLU-Pro: other (lettered A-J, shuffled).
+include: _mmlu_pro_gen_template.yaml
+task: mmlu_pro_gen_other
+task_alias: other
+process_docs: !function mmlu_pro_gen_utils.process_other

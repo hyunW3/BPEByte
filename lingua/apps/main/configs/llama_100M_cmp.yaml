@@ -1,0 +1,67 @@
+# Matched 100M Llama (subword) baseline vs AU-Net 100M (v2_online, byte) — ratio-5 / 2.3B tokens.
+# Matched on NON-EMBEDDING (trunk) params: dim 768 / n_layers 14 / n_heads 12 (head_dim 64) ->
+# ~99M trunk params (AU-Net trunk is 98.6M). 128k tiktoken embeddings sit on top (untied ~197M),
+# so total ~296M — same trunk capacity as AU-Net, embedding-heavy by construction (the byte-vs-subword
+# asymmetry; same reason the 1B comparison is "AU-Net 1.3B vs Transf. BPE 1.8B").
+# Budget: 2.3B subword tokens = 32(bs) x 4(gpu) x 4(ga) x 2048(seq) = 1.048M tok/step x 2200 = 2.31B.
+# Launch: cd lingua && TMPDIR=/var/tmp torchrun --nproc-per-node 4 --master-port 29570 \
+#         -m apps.main.train config=apps/main/configs/llama_100M_cmp.yaml
+dump_dir: /path/to/workspace/AUNet/runs/cmp_100M/llama_100M
+name: "llama_100M_cmp"
+steps: 2200
+grad_acc_steps: 4
+probe_freq: null
+
+seed: 777
+optim:
+  lr: 3.0e-3
+  warmup: 110
+  weight_decay: 0.1
+  lr_min_ratio: 0.01
+  clip: 0.2
+
+distributed:
+  fsdp_type: full_shard
+  compile: true
+  model_dtype: bf16
+  matmul_allow_tf32: false
+  selective_activation_checkpointing: false
+  tp_size: 1
+
+model:
+  dim: 768
+  n_layers: 14
+  n_heads: 12
+
+data:
+  root_dir: /path/to/workspace/AUNet/data
+  sources:
+    dclm_baseline_1.0_2shards_shuffled: 1.0
+  batch_size: 32
+  prefetch_size: 1024
+  seq_len: 2048
+  n_views: 2
+  load_async: true
+  add_bos: true
+  add_eos: true
+  tokenizer:
+    name: tiktoken
+    path: /path/to/workspace/AUNet/tokenizer/llama3/tokenizer.model
+
+profiling:
+  run: false
+
+checkpoint:
+  dump:
+    every: 1100
+    keep: 1
+  eval:
+    every: 9999999
+    keep: 1
+
+logging:
+  freq: 10
+
+async_eval_gpus: null
+eval_milestones: []
+eval: null   # deferred — eval after training on the saved checkpoint (full dataset, matched to AU-Net)

@@ -1,0 +1,34 @@
+# Pinned to the environment used for the paper's experiments (Python 3.12, CUDA 12.8).
+# torch / xformers are installed separately by setup/create_env.sh from the cu128 index.
+numpy==2.4.4
+omegaconf==2.3.0
+PyYAML==6.0.3
+regex==2026.5.9
+tiktoken==0.13.0
+sentencepiece==0.2.1
+blobfile==3.2.0
+transformers==5.14.1
+tokenizers==0.22.2
+huggingface_hub==1.24.0
+safetensors==0.8.0
+datasets==4.8.5
+fsspec==2026.2.0
+lm_eval==0.4.12
+evaluate==0.4.6
+sacrebleu==2.6.0
+rouge_score==0.1.2
+nltk==3.9.4
+scipy==1.17.1
+pandas==3.0.3
+pyarrow==24.0.0
+matplotlib==3.10.9
+requests==2.34.2
+tqdm==4.67.3
+msgspec==0.21.1
+orjson==3.11.9
+datatrove==0.9.0
+psutil==7.2.2
+pynvml==13.0.1
+wandb==0.27.0
+viztracer==1.1.1
+ninja==1.13.0

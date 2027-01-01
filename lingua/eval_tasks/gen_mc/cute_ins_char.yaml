@@ -1,0 +1,4 @@
+# CUTE subtask — Insert char: add a character after every occurrence of another (sequence manipulation). See _cute_common.yaml for the shared mechanics.
+include: _cute_common.yaml
+task: cute_ins_char
+test_split: ins_char

@@ -1,0 +1,7 @@
+# Auto-generated HellaSwag-style (full-answer-text) MMLU subject.
+include: _mmlu_text_template.yaml
+task: mmlu_text_world_religions
+dataset_name: world_religions
+task_alias: world_religions
+tag:
+  - mmlu_text_tasks

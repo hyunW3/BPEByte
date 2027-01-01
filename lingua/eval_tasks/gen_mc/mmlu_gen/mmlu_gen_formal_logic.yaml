@@ -1,0 +1,7 @@
+# Auto-generated generation-framed MMLU subject.
+include: _mmlu_gen_template.yaml
+task: mmlu_gen_formal_logic
+dataset_name: formal_logic
+task_alias: formal_logic
+tag:
+  - mmlu_gen_tasks

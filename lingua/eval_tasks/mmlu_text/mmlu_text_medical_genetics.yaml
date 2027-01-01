@@ -1,0 +1,7 @@
+# Auto-generated HellaSwag-style (full-answer-text) MMLU subject.
+include: _mmlu_text_template.yaml
+task: mmlu_text_medical_genetics
+dataset_name: medical_genetics
+task_alias: medical_genetics
+tag:
+  - mmlu_text_tasks

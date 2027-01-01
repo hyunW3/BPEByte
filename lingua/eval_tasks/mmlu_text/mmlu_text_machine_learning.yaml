@@ -1,0 +1,7 @@
+# Auto-generated HellaSwag-style (full-answer-text) MMLU subject.
+include: _mmlu_text_template.yaml
+task: mmlu_text_machine_learning
+dataset_name: machine_learning
+task_alias: machine_learning
+tag:
+  - mmlu_text_tasks

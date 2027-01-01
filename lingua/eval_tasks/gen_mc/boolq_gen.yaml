@@ -1,0 +1,14 @@
+# Generation-framed BoolQ (binary Yes/No generation; not positional, so no shuffle).
+include: _gen_mc_common.yaml
+task: boolq_gen
+dataset_path: aps/super_glue
+dataset_name: boolq
+training_split: train
+validation_split: validation
+process_docs: !function gen_mc_utils.process_boolq
+filter_list:
+  - name: get-answer
+    filter:
+      - function: regex
+        regex_pattern: "(?i)\\b(yes|no)\\b"
+      - function: take_first

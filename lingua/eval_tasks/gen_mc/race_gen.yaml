@@ -1,0 +1,16 @@
+# Generation-framed RACE (high) reading comprehension (lettered A-D, shuffled).
+include: _gen_mc_common.yaml
+task: race_gen
+dataset_path: EleutherAI/race
+dataset_name: high
+# EleutherAI/race "high" ships ONLY a test split (matches the stock `race` task);
+# few-shot exemplars are therefore drawn from test (the sole labelled split available).
+test_split: test
+fewshot_split: test
+process_docs: !function extra_mc_utils.process_race
+filter_list:
+  - name: get-letter
+    filter:
+      - function: regex
+        regex_pattern: "\\b([A-Da-d])\\b"
+      - function: take_first

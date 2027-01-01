@@ -1,0 +1,50 @@
+# Llama (subword baseline) — 1.8B, AU-NET-PAPER BPE-LAW variant.
+# "1.8B" = total params (~1.3B non-embedding + ~0.5B from the untied 128k-vocab embeddings);
+# this is the byte ladder's 1.3B compute tier. Matches the real llama_1.8B_paper run (dim2048/25L/16h).
+# Trainer: apps.main.train (NOT apps.aunet). Tokenizer: tiktoken (llama3, vocab 128256).
+# LR + batch from the paper's BPE law (§2.3: BSZ=29.9 C^0.231, LR=19.3 C^-0.176), anchored to the
+# real llama_1.8B run and scaled by byte-ladder C-ratios. Token budget = ISO-DATA with the byte
+# ladder (same bytes). Machine paths + batch split injected by ./train_llama.sh.
+#   law LR 3.00e-03 | global batch 256 seq x 4096 tok | steps 60001 (iso-data)
+#   weight_decay 0.033 = the real run's value (not the law's 0.1), so this loads/resumes that checkpoint.
+dump_dir: /PATH/TO/OUTPUT/llamalaw_1.8B
+name: llama_1.8B_bpelaw
+seed: 777
+grad_acc_steps: 8
+probe_freq: null
+steps: 60001
+optim: { lr: 3.000e-03, warmup: 5000, weight_decay: 0.033, epsilon: 1.0e-8, beta1: 0.9, beta2: 0.95, clip: 1.0, scheduler: cosine, lr_min_ratio: 0.01 }
+distributed:
+    fsdp_type: full_shard
+    compile: true
+    model_dtype: bf16
+    matmul_allow_tf32: false
+    tp_size: 1
+model:
+    dim: 2048
+    n_layers: 25
+    n_heads: 16
+    vocab_size: 128256
+    max_seqlen: 4096
+    rope_theta: 10000.0
+    multiple_of: 256
+    norm_eps: 1.0e-5
+    weight_tying: false
+data:
+    root_dir: /PATH/TO/DATA
+    sources: { dclm_baseline_1.0_2shards_shuffled: 1.0 }
+    batch_size: 8
+    prefetch_size: 128
+    seq_len: 4096
+    n_views: 2
+    load_async: true
+    add_bos: true
+    add_eos: true
+    tokenizer: { name: tiktoken, path: /PATH/TO/tokenizer.model }
+profiling: { run: false }
+checkpoint:
+    dump: { every: 30000, keep: 1 }
+    eval: { every: 9999999, keep: 1 }
+logging: { freq: 10 }
+async_eval_gpus: null
+eval: null

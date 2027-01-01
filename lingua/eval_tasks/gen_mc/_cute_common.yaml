@@ -1,0 +1,49 @@
+# Shared base for the CUTE character-understanding suite (Edman et al. 2024,
+# "CUTE: Measuring LLMs' Understanding of Their Tokens"), the character-awareness
+# half of BLT Table 3 / AU-Net robustness suite. Leading-underscore filename =>
+# the task indexer does NOT register this as a task; it is pulled in via `include:`
+# by the per-subtask cute_*.yaml files.
+#
+# CUTE ships one HF dataset (leukas/cute) with 14 splits, each 1000 examples and a
+# {prompt, answer} schema. Every `prompt` is SELF-CONTAINED: it bakes in its own
+# 4 in-context examples and ends with `Question: <task on the probe word>`. The
+# in-context examples render answers as `Answer: "<ans>"`, so we append ` Answer:`
+# as the generation cue and the model continues with `"<ans>"`. The `extract-quote`
+# filter pulls the first double-quoted span (surrounding spaces stripped; the CUTE
+# few-shot format wraps some answers as `" glad "`) and exact_match scores it
+# against the (already-stripped) gold `answer`.
+#
+# 0-shot from lm-eval's view: the in-context demos are part of the data, exactly as
+# BLT used the original CUTE prompts with no prompt engineering. Internal spaces are
+# meaningful for the spelling subtasks (gold `t h e`), so the filter strips only the
+# surrounding whitespace and NEVER collapses inner spaces.
+output_type: generate_until
+dataset_path: leukas/cute
+dataset_name: null
+test_split: null               # set per-subtask to the CUTE split being scored
+num_fewshot: 0                 # prompts already contain their own in-context demos
+doc_to_text: "{{prompt}} Answer:"
+doc_to_target: "{{answer}}"
+target_delimiter: " "
+generation_kwargs:
+  until:
+    - "\n"
+  do_sample: false
+  temperature: 0.0
+  max_gen_toks: 32             # longest CUTE answers are short sentences (~30 bytes)
+filter_list:
+  - name: extract-quote
+    filter:
+      # First double-quoted span; \s* inside the quotes strips the surrounding
+      # spaces of the CUTE `" glad "` format without touching inner spaces.
+      - function: regex
+        regex_pattern: '"\s*(.*?)\s*"'
+      - function: take_first
+metric_list:
+  - metric: exact_match
+    aggregation: mean
+    higher_is_better: true
+    ignore_case: true
+    ignore_punctuation: true
+metadata:
+  version: 1.0

@@ -1,0 +1,7 @@
+# Auto-generated HellaSwag-style (full-answer-text) MMLU subject.
+include: _mmlu_text_template.yaml
+task: mmlu_text_elementary_mathematics
+dataset_name: elementary_mathematics
+task_alias: elementary_mathematics
+tag:
+  - mmlu_text_tasks

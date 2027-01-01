@@ -1,0 +1,14 @@
+# Generation-framed COPA (cause/effect as binary A/B, shuffled).
+include: _gen_mc_common.yaml
+task: copa_gen
+dataset_path: aps/super_glue
+dataset_name: copa
+training_split: train
+validation_split: validation
+process_docs: !function gen_mc_utils.process_copa
+filter_list:
+  - name: get-letter
+    filter:
+      - function: regex
+        regex_pattern: "\\b([ABab])\\b"
+      - function: take_first

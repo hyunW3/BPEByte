@@ -1,0 +1,97 @@
+# ABLATION (entropy) — ENTROPY patching (BLT, arXiv:2412.09871). 100M, same trunk/budget as root_greedy.
+# Named without a "vN" index on purpose: "v7" is taken by the unrelated prefix_vocab trie experiment
+# in byte_trie.py. This is the entropy boundary scheme.
+# Patch boundaries come from a small causal byte-LM's next-byte entropy H(x_t) (NOT a BPE trie):
+# a new patch starts where entropy spikes. Leak-free + causal like root_greedy (H(x_t)=f(x_<t),
+# placement=root), so it slots in with zero hierarchical.py changes. This is the missing NON-BPE
+# causal control: entropy vs root_greedy isolates "is the win from BPE structure, or from any causal
+# information-density boundary?" (see bpebyte-rootgreedy-audit). NO bpe_tokenizer needed.
+#
+# PREREQ (do first): train apps/main/configs/entropy_byte_50M.yaml, consolidate it, then calibrate
+# entropy_theta for ~4.5 bytes/patch (== root_greedy operating point) and fill it in below:
+#   python -m apps.aunet.data.entropy_patch --ckpt <entropy ckpt> --text-file <dclm sample> \
+#     --rule monotonic --target-bps 4.5
+# Headline rule = monotonic (drift-robust). Global-rule ablation: append to the launch command
+#   regex.entropy_rule=global regex.entropy_theta=<calibrated-global-theta>
+#
+# Launch: TMPDIR=/var/tmp torchrun --nproc-per-node 4 -m apps.aunet.train config=apps/aunet/configs/bpebyte_100M_entropy.yaml
+dump_dir: /path/to/workspace/AUNet/runs/ablation_100M/entropy
+name: "bpebyte_100M_entropy"
+steps: 1672
+grad_acc_steps: 2
+probe_freq: null
+
+seed: 777
+optim:
+    lr: 2.0e-3
+    warmup: 100
+    weight_decay: 0.1
+    lr_min_ratio: 0.01
+    clip: 0.2
+
+distributed:
+    fsdp_type: full_shard
+    compile: true
+    model_dtype: bf16
+    matmul_allow_tf32: false
+    selective_activation_checkpointing: false
+    tp_size: 1
+    compile_cache_size_limit: 16
+
+model:
+    dimensions: [512, 768]
+    layers: [3, 10]
+    head_dims: [64, 128]
+    residuals: [True]
+    sliding_windows: [512, 4096]
+    max_seqlens: [-1, 3200]
+    block:
+        rope_theta: 500000.0
+        multiple_of: 256
+    lambda_level: 0.0
+    pooling_type: simple_indexed_matmul
+    patch_read_delay: 0
+
+data:
+    root_dir: /path/to/workspace/AUNet/data
+    sources:
+      dclm_baseline_1.0_2shards_shuffled: 1.0
+    batch_size: 96
+    prefetch_size: 128
+    seq_len: 8192
+    n_views: 2
+    load_async: true
+    add_bos: true
+    add_eos: true
+    tokenizer:
+        name: bytes
+    regex:
+        strategy:
+            bpe_br: 1@1
+        bpe_online: true
+        bpe_online_mode: entropy       # byte-LM entropy boundaries (apps/aunet/data/entropy_patch.py)
+        bpe_online_placement: root     # patch-start boundary -> structurally leak-free
+        bpe_context_prefix: 0
+        bpe_online_committed_view: false
+        # --- entropy patcher (FILL after training+calibrating the entropy model) ---
+        entropy_model_path: /path/to/workspace/AUNet/runs/entropy_model/byte_50M/checkpoints/0000004600/consolidated
+        entropy_rule: monotonic        # "global" (H>theta) or "monotonic" (dH>theta, drift-robust)
+        entropy_theta: 0.6348   # MID entropy model (10x Chinchilla), calibrated 4.5 bytes/patch
+        entropy_newline_reset: false   # enable at >=760M to fight entropy drift on structured text
+
+profiling:
+  run: false
+checkpoint:
+    dump:
+        every: 836
+        keep: 1
+    eval:
+        every: 9999999
+        keep: 1
+
+logging:
+  freq: 10
+
+async_eval_gpus: null
+eval_milestones: []
+eval: null   # DEFERRED — train only; eval run separately on the saved checkpoint

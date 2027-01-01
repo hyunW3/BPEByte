@@ -1,0 +1,114 @@
+# AU-Net 2 1.3B reproduction on 4× B200 (single node).
+# Reproduces Table 2 row 1 of arXiv 2506.14761 (HellaSwag 64.2 / ARC-E 64.4).
+# Derived from configs/2B_1level.yaml with:
+#   - dump_dir set to local runs dir
+#   - data.root_dir pointing to our DCLM subset (shuffled output)
+#   - batch_size 12 (unchanged) + grad_acc_steps 4 to preserve global batch=192 with 4 GPUs
+#     (paper's setting: 16 H100s × 12 = 192; ours: 4 B200s × 12 × 4 = 192)
+#   - selective_activation_checkpointing=False (compile is on and frees enough memory;
+#     SAC also breaks AU-Net's inplace long-tensor ops under autograd — keep it off)
+#   - compile=True on B200 (validated 2026-06-02, ~1.6x); requires a short+exec TMPDIR=/var/tmp
+#   - async_eval_gpus 8 -> 0 (no spare GPUs on single-node 4-GPU host)
+#   - clip_grad_norm patched in train.py to the manual DTensor-safe all_reduce (the real
+#     get_group_info root cause was SymmetricMemory, fixed by ENABLE_INTRA_NODE_COMM=0)
+# Launch: bash train_aunet.sh   (exports TMPDIR=/var/tmp, required for compile, and auto-resumes)
+#   or manually: TMPDIR=/var/tmp torchrun --nproc-per-node 4 -m apps.aunet.train config=apps/aunet/configs/aunet2_1.3B_b200.yaml
+dump_dir: /path/to/workspace/AUNet/runs/aunet2_1.3B
+name: "aunet2_1.3B_b200"
+steps: 180000
+grad_acc_steps: 4
+probe_freq: null
+
+seed: 777
+optim:
+    lr: 1.65e-3
+    warmup: 10000
+    weight_decay: 0.1
+    lr_min_ratio: 0.01
+    clip: 0.2
+
+distributed:
+    fsdp_type: full_shard
+    compile: true  # get_group_info was the SymmetricMemory backend, fixed by ENABLE_INTRA_NODE_COMM=0 (status.md crash7); clip is the manual DTensor-safe all_reduce in train.py. Needs short+exec TMPDIR=/var/tmp (train_aunet.sh sets it). Validated 2026-06-02 via 20-step smoke test (~1.6x, loss stable, no autograd version-counter errors from the inplace ops); keep SAC off.
+    model_dtype: bf16
+    matmul_allow_tf32: false
+    selective_activation_checkpointing: false  # AU-Net mutates long tensors inplace; SAC re-runs them and fails autograd version check
+    tp_size: 1
+    compile_cache_size_limit: 16
+
+model:
+    dimensions: [512, 2048]
+    layers: [3, 25]
+    head_dims: [64, 128]
+    residuals: [True]
+    sliding_windows: [512, 4096]
+    max_seqlens: [-1, 3200]
+    block:
+        rope_theta: 500000.0
+        multiple_of: 256
+    lambda_level: 0.0
+    pooling_type: simple_indexed_matmul
+
+data:
+    root_dir: /path/to/workspace/AUNet/data
+    sources:
+      dclm_baseline_1.0_2shards_shuffled: 1.0
+    batch_size: 12
+    prefetch_size: 1024
+    seq_len: 8192
+    n_views: 2
+    load_async: true
+    add_bos: true
+    add_eos: true
+    tokenizer:
+        name: bytes
+
+    regex:
+        strategy:
+            word1: 1@1
+
+profiling:
+  run: true
+  mem_warmup: 0
+  mem_steps: 4
+  profile_warmup: 100
+  profile_steps: 4
+checkpoint:
+    dump:
+        every: 2000
+        keep: 1
+    eval:
+        # Disable mid-training eval triggers. lingua tries to submit an async eval
+        # job at this cadence; with async_eval_gpus=0 (single 4-GPU node) it asserts.
+        # We'll do a single final eval (Step 5) after training completes.
+        every: 9999999
+        keep: 1
+
+logging:
+  freq: 1
+
+# Blocking in-process downstream eval at 30/60/90/100% of steps (HellaSwag/ARC-E acc_norm).
+# async_eval_gpus must be null so launch_eval runs locally on the 4 training GPUs.
+async_eval_gpus: null
+eval_milestones: [0.30, 0.60, 0.90, 1.0]
+eval:
+  harness:
+    # Generation-framed MC subset registered via include_path (lingua/eval_tasks/gen_mc).
+    include_path: /path/to/workspace/AUNet/lingua/eval_tasks
+    tasks:
+      # BOTH methods on hellaswag + arc_easy: loglikelihood acc_norm (mc, 0-shot) AND the
+      # generation-framed mc_gen (choices shuffled per doc; 10-shot via the tasks' own
+      # num_fewshot). Bounded by `limit` so this BLOCKING milestone eval stays cheap on the
+      # training GPUs. Full mc_gen suite is a standalone run: run_eval_gen_mc.sh.
+      - hellaswag
+      - arc_easy
+      - hellaswag_gen
+      - arc_easy_gen
+    # NOTE: limit applies to ALL tasks here (incl. the loglikelihood ones) to bound this
+    # blocking milestone eval. Full unbounded numbers come from the standalone eval configs.
+    limit: 500
+  validation:
+    max_steps: 1000
+  generator:
+    max_tokens: 16384
+    dtype: bf16

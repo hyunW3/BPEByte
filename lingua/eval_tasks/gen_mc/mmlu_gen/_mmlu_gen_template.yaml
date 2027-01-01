@@ -1,0 +1,43 @@
+# Shared base for the generation-framed MMLU subjects.
+# Leading-underscore filename => not registered as a task; pulled in via `include:`
+# by the 57 per-subject YAMLs in THIS dir (include resolves relative to the
+# including yaml's own directory, so this file must sit beside them).
+#
+# Fields are REPLICATED from ../\_gen_mc_common.yaml (cross-dir relative include is
+# not supported) with two MMLU-specific changes:
+#   * num_fewshot: 5  (MMLU is conventionally 5-shot, not 10)
+#   * fewshot_split: dev  (MMLU's dev split holds the canonical 5 exemplars)
+# Answer extraction is A-D only (MMLU is always 4-way).
+dataset_path: cais/mmlu
+process_docs: !function mmlu_gen_utils.process_mmlu
+test_split: test
+fewshot_split: dev
+fewshot_config:
+  sampler: first_n
+output_type: generate_until
+target_delimiter: " "          # few-shot exemplars render as "Answer: B"
+num_fewshot: 5
+doc_to_text: "{{q_text}}"
+doc_to_target: "{{q_answer}}"
+generation_kwargs:
+  until:
+    - "\n"
+  do_sample: false
+  temperature: 0.0
+  max_gen_toks: 8
+filter_list:
+  - name: get-letter
+    filter:
+      - function: regex
+        # First STANDALONE letter A-D (either case); \b...\b avoids grabbing a
+        # letter hiding inside prose words like "the answer is C".
+        regex_pattern: "\\b([A-Da-d])\\b"
+      - function: take_first
+metric_list:
+  - metric: exact_match
+    aggregation: mean
+    higher_is_better: true
+    ignore_case: true
+    ignore_punctuation: true
+metadata:
+  version: 1.0

@@ -1,0 +1,55 @@
+# AU-Net (word) — 300M, PAPER-EXACT SCALING LAW (Videau et al. 2025 §2.3).
+# Uses the paper's *fitted* byte laws at C=3.34e19 (contraction c=4.56 bytes/patch):
+#   BSZ = 0.66 * C^0.321  ->  global batch 152 seq   (vs the milder ../aunet_300M.yaml: 64)
+#   LR  = 6.6  * C^-0.176 ->  2.42e-3                    (vs milder: 2.9e-3)
+# Same data budget D (steps fall as batch grows). The recipe (batch/LR/steps) applies to the whole
+# byte family (rg / hybrid / byteflow / blt) at 300M — swap only the data.regex boundary rule.
+# Launch direct (bpg 19 x ga 2 x 4 GPU = 152), or via a launcher with GLOBAL_BATCH=152.
+dump_dir: /PATH/TO/OUTPUT/aunet_300M_paperexact       # <- overridden (DUMP_DIR)
+name: aunet_300M_paperexact
+steps: 50843                                        # D held constant; = D_bytes / (152 x 8192)
+grad_acc_steps: 2                                  # <- launcher recomputes to hold global batch 152
+probe_freq: null
+seed: 777
+optim: { lr: 2.42e-3, warmup: 2850, weight_decay: 0.1, lr_min_ratio: 0.01, clip: 0.2 }
+distributed:
+    fsdp_type: full_shard
+    compile: true
+    model_dtype: bf16
+    matmul_allow_tf32: false
+    selective_activation_checkpointing: false
+    tp_size: 1
+    compile_cache_size_limit: 16
+model:
+    dimensions: [512, 1280]
+    layers: [3, 13]
+    head_dims: [64, 128]
+    residuals: [True]
+    sliding_windows: [512, 4096]
+    max_seqlens: [-1, 3200]
+    block: { rope_theta: 500000.0, multiple_of: 256 }
+    lambda_level: 0.0
+    pooling_type: simple_indexed_matmul
+    patch_read_delay: 0
+data:
+    root_dir: /PATH/TO/DATA                           # <- overridden (DATA_ROOT)
+    sources: { dclm_baseline_1.0_2shards_shuffled: 1.0 }
+    batch_size: 19                                 # per-GPU; <- overridden (BATCH_PER_GPU)
+    prefetch_size: 128
+    seq_len: 8192
+    n_views: 2
+    load_async: true
+    add_bos: true
+    add_eos: true
+    tokenizer: { name: bytes }
+    regex:
+        strategy: { word1: 1@1 }
+        # AU-Net word patching. For rg/hybrid swap to bpe_br; byteflow -> coding_rate; blt -> entropy.
+profiling: { run: false }
+checkpoint:
+    dump: { every: 25421, keep: 1 }
+    eval: { every: 9999999, keep: 1 }
+logging: { freq: 10 }
+async_eval_gpus: null
+eval_milestones: []
+eval: null

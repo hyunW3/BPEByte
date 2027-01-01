@@ -1,0 +1,75 @@
+# Compile smoke test — verify torch.compile works on B200/sm_100 after the
+# ENABLE_INTRA_NODE_COMM=0 root-cause fix (status.md crash7) and the ported
+# DTensor-safe clip in apps/main/train.py.
+# Watch for: (a) get_group_info  -> should be GONE
+#            (b) Inductor sm_100 codegen errors -> the remaining risk (plan.md:127)
+# Short run, fresh scratch dump_dir (does NOT touch the real llama_1B_dm10 run).
+# Keeps batch_size 16 so compile peak memory matches the real config; grad_acc
+# cut to 2 and steps to 20 just to reach a compiled optimizer step quickly.
+dump_dir: /path/to/workspace/AUNet/runs/_smoke_compile
+name: "llama_1B_compile_smoke"
+steps: 20
+grad_acc_steps: 2
+probe_freq: null
+
+seed: 777
+optim:
+  lr: 3.9e-3
+  warmup: 2
+  weight_decay: 0.1
+  lr_min_ratio: 0.01
+  clip: 0.2
+
+distributed:
+  fsdp_type: full_shard
+  compile: true
+  model_dtype: bf16
+  matmul_allow_tf32: false
+  selective_activation_checkpointing: false
+  tp_size: 1
+
+model:
+  dim: 2048
+  n_layers: 25
+  n_heads: 16
+
+data:
+  root_dir: /path/to/workspace/AUNet/data
+  sources:
+    dclm_baseline_1.0_2shards_shuffled: 1.0
+  batch_size: 16
+  prefetch_size: 1024
+  seq_len: 2048
+  n_views: 2
+  load_async: true
+  add_bos: true
+  add_eos: true
+  tokenizer:
+    name: tiktoken
+    path: /path/to/workspace/AUNet/tokenizer/llama3/tokenizer.model
+
+profiling:
+  run: false
+
+checkpoint:
+  dump:
+    every: 999999
+    keep: 1
+  eval:
+    every: 999999
+    keep: 1
+
+logging:
+  freq: 1
+
+async_eval_gpus: 0
+eval:
+  harness:
+    tasks:
+      - hellaswag
+      - arc_easy
+  validation:
+    max_steps: 1000
+  generator:
+    max_tokens: 16384
+    dtype: bf16

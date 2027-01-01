@@ -1,0 +1,7 @@
+# Auto-generated generation-framed MMLU subject.
+include: _mmlu_gen_template.yaml
+task: mmlu_gen_public_relations
+dataset_name: public_relations
+task_alias: public_relations
+tag:
+  - mmlu_gen_tasks

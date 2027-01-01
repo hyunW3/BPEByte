@@ -1,0 +1,103 @@
+# BPEByte root_greedy @ 1.3B — leak-free CAUSAL online patches (greedy mode + root placement, v4).
+# Training hyperparameters match the config.yaml dumped by the paper's training run
+# (configs/paper/bpebyte_1.3B.yaml). Boundary scheme: greedy (no backtracking, commit_margin 1) +
+# root placement (boundary at next-token start, index e) -> causal.
+# Launch: TMPDIR=/var/tmp torchrun --nproc-per-node 4 -m apps.aunet.train config=apps/aunet/configs/bpebyte_root_greedy_1.3B_b200.yaml
+dump_dir: /path/to/workspace/AUNet/runs/bpebyte_br_greedy_root_1.3B
+name: "bpebyte_root_greedy_1.3B"
+# DOUBLED micro-batch for GPU utilization: bs24*ga2*dp4*8192 = SAME global batch as the original
+# bs12*ga4 (1.57M bytes/step). Token budget (180k steps), LR, recipe unchanged -> faster wall-clock.
+steps: 180000
+grad_acc_steps: 2
+probe_freq: null
+
+seed: 777
+optim:
+    lr: 1.65e-3
+    warmup: 10000
+    weight_decay: 0.1
+    lr_min_ratio: 0.01
+    clip: 0.2
+
+distributed:
+    fsdp_type: full_shard
+    compile: true
+    model_dtype: bf16
+    matmul_allow_tf32: false
+    selective_activation_checkpointing: false
+    tp_size: 1
+    compile_cache_size_limit: 16
+
+model:
+    dimensions: [512, 2048]
+    layers: [3, 25]
+    head_dims: [64, 128]
+    residuals: [True]
+    sliding_windows: [512, 4096]
+    max_seqlens: [-1, 3200]
+    block:
+        rope_theta: 500000.0
+        multiple_of: 256
+    lambda_level: 0.0
+    pooling_type: simple_indexed_matmul
+    patch_read_delay: 0
+
+data:
+    root_dir: /path/to/workspace/AUNet/data
+    sources:
+      dclm_baseline_1.0_2shards_shuffled: 1.0
+    batch_size: 24       # doubled micro-batch (was 12); grad_acc halved 4->2 keeps global batch
+    prefetch_size: 1024
+    seq_len: 8192
+    n_views: 2
+    load_async: true
+    add_bos: true
+    add_eos: true
+    tokenizer:
+        name: bytes
+    regex:
+        strategy:
+            bpe_br: 1@1
+        bpe_tokenizer_path: /path/to/workspace/AUNet/tokenizer/llama3/tokenizer.model
+        bpe_online: true
+        bpe_online_mode: greedy        # no backtracking (commit_margin 1)
+        bpe_online_placement: root     # boundary at next-token start (index e) -> leak-free
+        bpe_context_prefix: 0
+        bpe_online_committed_view: false
+
+profiling:
+  run: true
+  mem_warmup: 0
+  mem_steps: 4
+  profile_warmup: 100
+  profile_steps: 4
+checkpoint:
+    dump:
+        # 2500 (not 2000): the 30/60/90% milestones (54000/108000/162000) are NOT multiples of 2500,
+        # so clean_up files them under "other_folders" (kept FOREVER), not dump_folders (truncated to
+        # keep). keep=1 -> the only retained dump is the latest, which at the end is step 180000 (=100%,
+        # a 2500-multiple). Net result after training = EXACTLY 4 checkpoints: 54k/108k/162k/180k.
+        every: 2500
+        keep: 1
+    eval:
+        every: 9999999
+        keep: 1
+
+logging:
+  freq: 1
+
+async_eval_gpus: null
+eval_milestones: [0.30, 0.60, 0.90, 1.0]
+eval:
+  harness:
+    include_path: /path/to/workspace/AUNet/lingua/eval_tasks/gen_mc
+    tasks:
+      - hellaswag
+      - arc_easy
+      - hellaswag_gen
+      - arc_easy_gen
+  validation:
+    max_steps: 1000
+  generator:
+    max_tokens: 16384
+    dtype: bf16

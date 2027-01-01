@@ -1,0 +1,9 @@
+# Generation-framed HellaSwag. See _gen_mc_common.yaml for the shared mechanics.
+include: _gen_mc_common.yaml
+task: hellaswag_gen
+dataset_path: Rowan/hellaswag
+dataset_name: null
+training_split: train
+validation_split: validation
+test_split: null               # test split ships empty labels -> score validation
+process_docs: !function gen_mc_utils.process_hellaswag

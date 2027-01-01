@@ -1,0 +1,80 @@
+# Entropy model for BLT-style entropy patching (arXiv:2412.09871 sec 4.2).
+# A small CAUSAL byte-level LM whose next-byte entropy H(x_t) drives AU-Net patch boundaries
+# (apps/aunet/data/entropy_patch.py). Trained ONCE on the same DCLM mix the main models use; its
+# boundaries are precomputed + disk-cached, so it is a data-pipeline artifact (like the Llama-3 vocab
+# is for root_greedy), NOT counted in main-model params. Shared across ALL main-model scales.
+#
+# BLT default: 100M / 14L / dim512 / window512; Fig.8 shows saturation at ~50M with window 512.
+# dim512 x 14L -> ~44M non-embed (vocab 258 makes embeddings negligible). Byte vocab via tokenizer=bytes.
+#
+# Launch:   cd lingua && TMPDIR=/var/tmp torchrun --nproc-per-node 4 --master-port 29560 \
+#             -m apps.main.train config=apps/main/configs/entropy_byte_50M.yaml
+# Consolidate (creates consolidated/consolidated.pth + params.json for EntropyModel to load):
+#           python -m lingua.checkpoint <dump_dir>/checkpoints/<step>     # or the eval consolidate path
+# Calibrate theta for 4.5 bytes/patch on a DCLM sample:
+#           python -m apps.aunet.data.entropy_patch --ckpt <consolidated dir> \
+#             --text-file <sample.txt> --rule monotonic --target-bps 4.5
+dump_dir: /path/to/workspace/AUNet/runs/entropy_model/byte_50M
+name: "entropy_byte_50M"
+# Budget = 10x Chinchilla for the 47.99M-param model (20*N=0.96B bytes, 10x=9.6B). At 2.097M
+# bytes/step (bs16*dp4*ga4*8192) -> 4600 steps. dump every 2300 so the final step is a checkpoint.
+steps: 4600
+grad_acc_steps: 4
+probe_freq: null
+
+seed: 777
+optim:
+  lr: 3.0e-3
+  warmup: 460
+  weight_decay: 0.1
+  lr_min_ratio: 0.01
+  clip: 1.0
+
+distributed:
+  fsdp_type: full_shard
+  compile: true
+  model_dtype: bf16
+  matmul_allow_tf32: false
+  selective_activation_checkpointing: false
+  tp_size: 1
+
+model:
+  dim: 512
+  n_layers: 14
+  n_heads: 8                 # head_dim 64
+  rope_theta: 500000.0
+  multiple_of: 256
+  sliding_window: 512        # BLT entropy-model receptive field (Fig.8: 512 >> 128 >> 64)
+  weight_tying: false
+
+data:
+  root_dir: /path/to/workspace/AUNet/data
+  sources:
+    dclm_baseline_1.0_2shards_shuffled: 1.0
+  batch_size: 16
+  prefetch_size: 256
+  seq_len: 8192              # sliding_window 512 keeps attention cost flat; long seq = more bytes/step
+  n_views: 2
+  load_async: true
+  add_bos: true
+  add_eos: true
+  tokenizer:
+    name: bytes             # vocab 258 (0-255, BOS 256, EOS 257) — matches AU-Net byte stream
+
+profiling:
+  run: false
+
+checkpoint:
+  dump:
+    every: 2300
+    keep: 1
+  eval:
+    every: 9999999
+    keep: 1
+
+logging:
+  freq: 10
+
+async_eval_gpus: null
+eval_milestones: []
+eval: null

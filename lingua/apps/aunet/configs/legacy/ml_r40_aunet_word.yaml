@@ -1,0 +1,67 @@
+# ML ratio-40 pilot — aunet_word
+dump_dir: /path/to/home/AUNet/runs/ml_pilot_r40/aunet_word
+name: "ml_r40_aunet_word"
+steps: 13376
+grad_acc_steps: 8
+probe_freq: null
+seed: 777
+optim:
+    lr: 2.0e-3
+    warmup: 100
+    weight_decay: 0.1
+    lr_min_ratio: 0.01
+    clip: 0.2
+distributed:
+    fsdp_type: full_shard
+    compile: true
+    model_dtype: bf16
+    matmul_allow_tf32: false
+    selective_activation_checkpointing: false
+    tp_size: 1
+    compile_cache_size_limit: 16
+model:
+    dimensions: [512, 768]
+    layers: [3, 10]
+    head_dims: [64, 128]
+    residuals: [True]
+    sliding_windows: [512, 4096]
+    max_seqlens: [-1, 3200]
+    block:
+        rope_theta: 500000.0
+        multiple_of: 256
+    lambda_level: 0.0
+    pooling_type: simple_indexed_matmul
+    patch_read_delay: 0
+data:
+    root_dir: /path/to/home/AUNet/data
+    sources:
+      mlpilot_en: 1.0
+      mlpilot_fi: 1.0
+      mlpilot_zh: 1.0
+      mlpilot_code: 1.0
+    batch_size: 24
+    prefetch_size: 256
+    seq_len: 8192
+    n_views: 2
+    load_async: true
+    add_bos: true
+    add_eos: true
+    tokenizer:
+        name: bytes
+    regex:
+        strategy:
+            word1: 1@1
+profiling:
+  run: false
+checkpoint:
+    dump:
+        every: 6688
+        keep: 1
+    eval:
+        every: 9999999
+        keep: 1
+logging:
+  freq: 10
+async_eval_gpus: null
+eval_milestones: []
+eval: null

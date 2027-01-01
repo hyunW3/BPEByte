@@ -1,0 +1,4 @@
+# Generation-framed ARC-Challenge (lettered, shuffled).
+include: arc_easy_gen.yaml
+task: arc_challenge_gen
+dataset_name: ARC-Challenge

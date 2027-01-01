@@ -1,0 +1,22 @@
+# Word-LIKELIHOOD variant of boolq_gen: instead of GENERATING "Yes"/"No" it scores
+# P("Yes") vs P("No") over the two answer words and takes argmax (output_type: multiple_choice
+# -> loglikelihood path). Works for BPEByte (no generation). BoolQ is binary Yes/No and not
+# positional, so no shuffle. 0-shot. gold (=label) indexes doc_to_choice ["No","Yes"].
+task: boolq_gen_ll
+dataset_path: aps/super_glue
+dataset_name: boolq
+output_type: multiple_choice
+training_split: train
+validation_split: validation
+test_split: null
+process_docs: !function gen_mc_utils.process_boolq
+doc_to_text: "{{q_text}}"
+doc_to_choice: ["No", "Yes"]
+doc_to_target: gold
+target_delimiter: " "
+metric_list:
+  - metric: acc
+    aggregation: mean
+    higher_is_better: true
+metadata:
+  version: 1.0

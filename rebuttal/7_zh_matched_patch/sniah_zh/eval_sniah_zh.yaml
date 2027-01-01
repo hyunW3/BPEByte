@@ -1,0 +1,11 @@
+# Evaluation config for apps.aunet.eval (byte models) and apps.main.eval (Transformer).
+# include_path is overridden by run_sniah_zh.sh / run_probe.sh (harness.include_path=<dir with sniah_zh.yaml>).
+name: sniah_zh
+harness:
+  tasks: [sniah_zh]
+  include_path: /path/to/workspace/sniah_zh
+  log_samples: true
+validation: null
+generator:
+  max_tokens: 8192
+  dtype: bf16

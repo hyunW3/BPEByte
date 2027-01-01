@@ -1,0 +1,7 @@
+# Auto-generated generation-framed MMLU subject.
+include: _mmlu_gen_template.yaml
+task: mmlu_gen_sociology
+dataset_name: sociology
+task_alias: sociology
+tag:
+  - mmlu_gen_tasks

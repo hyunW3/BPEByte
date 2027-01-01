@@ -1,0 +1,19 @@
+# Letter-LIKELIHOOD variant of arc_easy_gen (score P(letter|prompt), argmax). See hellaswag_gen_ll.
+task: arc_easy_gen_ll
+dataset_path: allenai/ai2_arc
+dataset_name: ARC-Easy
+output_type: multiple_choice
+training_split: train
+validation_split: validation
+test_split: test
+process_docs: !function gen_mc_utils.process_arc
+doc_to_text: "{{q_text}}"
+doc_to_choice: "{{letters}}"
+doc_to_target: gold
+target_delimiter: " "
+metric_list:
+  - metric: acc
+    aggregation: mean
+    higher_is_better: true
+metadata:
+  version: 1.0

@@ -1,0 +1,4 @@
+# CUTE subtask — Substitute word: replace every instance of a word (sequence manipulation). See _cute_common.yaml for the shared mechanics.
+include: _cute_common.yaml
+task: cute_sub_word
+test_split: sub_word

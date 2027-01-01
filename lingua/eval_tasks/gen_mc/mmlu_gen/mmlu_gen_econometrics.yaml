@@ -1,0 +1,7 @@
+# Auto-generated generation-framed MMLU subject.
+include: _mmlu_gen_template.yaml
+task: mmlu_gen_econometrics
+dataset_name: econometrics
+task_alias: econometrics
+tag:
+  - mmlu_gen_tasks

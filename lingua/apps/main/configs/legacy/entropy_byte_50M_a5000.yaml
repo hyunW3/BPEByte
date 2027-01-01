@@ -1,0 +1,76 @@
+# Entropy model (BLT-style patching) — A5000 variant for gpu-node (4x RTX A5000 24GB, driver 535).
+# Same model/optimizer as entropy_byte_50M.yaml; only adapted for the smaller GPUs + gpu-node paths:
+#   - batch_size 16->4, grad_acc 4->16  => SAME tokens/step (4*4dp*16*8192 = 2.10M), lower activation peak
+#   - compile: false (robust first run on Ampere; re-enable for speed if desired)
+#   - root_dir/dump_dir on gpu-node; single rsync'd chunk (loader: 4 ranks read 1 chunk, 4%1==0)
+# Launch on gpu-node: cd /path/to/workspace/AUNet/lingua && TMPDIR=/var/tmp \
+#   .venv/bin/torchrun --nproc-per-node 4 --master-port 29560 -m apps.main.train \
+#   config=apps/main/configs/entropy_byte_50M_a5000.yaml
+dump_dir: /path/to/workspace/AUNet/runs/entropy_model/byte_50M
+name: "entropy_byte_50M"
+# ENTROPY-MODEL TRAINING-BUDGET STUDY (one nested run -> 3 entropy models via intermediate ckpts).
+# 2.097M bytes/step (bs4*dp4*ga16*8192); Chinchilla-optimal for the 47.99M model = 20*N ~= 0.96B bytes.
+#   ckpt 2300 = ~4.8B bytes  (5x Chinchilla)  -> LOW
+#   ckpt 4600 = ~9.6B bytes  (10x Chinchilla) -> MID (the original "current" budget)
+#   ckpt 9200 = ~19.3B bytes (20x Chinchilla) -> HIGH   (fits one 25GB DCLM chunk, minimal looping)
+# dump every 2300, keep 4 -> retains 2300/4600/6900/9200. ETA ~22h on 4x A5000 (~8.7s/step).
+steps: 9200
+grad_acc_steps: 16
+probe_freq: null
+
+seed: 777
+optim:
+  lr: 3.0e-3
+  warmup: 460
+  weight_decay: 0.1
+  lr_min_ratio: 0.01
+  clip: 1.0
+
+distributed:
+  fsdp_type: full_shard
+  compile: false
+  model_dtype: bf16
+  matmul_allow_tf32: true
+  selective_activation_checkpointing: false
+  tp_size: 1
+
+model:
+  dim: 512
+  n_layers: 14
+  n_heads: 8                 # head_dim 64
+  rope_theta: 500000.0
+  multiple_of: 256
+  sliding_window: 512        # BLT entropy-model receptive field (Fig.8: 512 >> 128 >> 64)
+  weight_tying: false
+
+data:
+  root_dir: /path/to/workspace/AUNet/data
+  sources:
+    dclm_baseline_1.0_2shards_shuffled: 1.0
+  batch_size: 4
+  prefetch_size: 256
+  seq_len: 8192
+  n_views: 2
+  load_async: true
+  add_bos: true
+  add_eos: true
+  tokenizer:
+    name: bytes             # vocab 258 (0-255, BOS 256, EOS 257) — matches AU-Net byte stream
+
+profiling:
+  run: false
+
+checkpoint:
+  dump:
+    every: 2300
+    keep: 4
+  eval:
+    every: 9999999
+    keep: 1
+
+logging:
+  freq: 10
+
+async_eval_gpus: null
+eval_milestones: []
+eval: null

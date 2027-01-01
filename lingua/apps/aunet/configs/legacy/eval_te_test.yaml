@@ -1,0 +1,18 @@
+# Zero-shot Telugu transfer test — llama3 (byte-fallback) vs BLOOM (word patches) patch-tokenizer swap.
+name: bpebyte_te_test
+dump_dir: /path/to/home/AUNet/runs/1.3B/bpebyte_br_greedy_root_1.3B/eval_te
+harness:
+  num_fewshot: 0
+  log_samples: true
+  tasks:
+    - xstorycloze_te
+    - belebele_tel_Telu
+validation:
+  max_steps: 250
+  use_val_from_train_src: false
+  root_dir: /path/to/home/AUNet/data/te_bpb
+  sources:
+    - wiki_te
+generator:
+  max_tokens: 16384
+  dtype: bf16

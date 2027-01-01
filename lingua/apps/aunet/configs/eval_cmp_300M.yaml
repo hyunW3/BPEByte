@@ -1,0 +1,19 @@
+# 300M comparison — byte-model eval (AU-Net word / greedy_root / committed_view).
+# Same 4 reporting benchmarks as the 100M tables (acc_norm, loglikelihood, full set). ckpt_dir +
+# dump_dir overridden on the CLI per model by runs/cmp_300M/orch.sh. v1_committed additionally
+# passes committed_view_loglikelihood=true; greedy_root uses its native online boundaries (loaded
+# from the checkpoint config) — no extra flag.
+name: "cmp_300M_eval"
+dump_dir: /path/to/workspace/AUNet/runs/cmp_300M/_eval
+harness:
+  log_samples: false
+  include_path: /path/to/workspace/AUNet/lingua/eval_tasks
+  tasks:
+    - hellaswag
+    - arc_easy
+    - arc_challenge
+    - piqa
+validation: null
+generator:
+  max_tokens: 16384
+  dtype: bf16

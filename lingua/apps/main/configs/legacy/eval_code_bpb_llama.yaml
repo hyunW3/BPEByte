@@ -1,0 +1,13 @@
+name: llama_code_bpb
+dump_dir: /path/to/home/AUNet/runs/1.3B/llama_1.8B_paper/eval_code_bpb_llama_native
+harness:
+  tasks: []
+validation:
+  max_steps: 250
+  use_val_from_train_src: false
+  root_dir: /path/to/home/AUNet/data/code_bpb
+  sources:
+    - py
+generator:
+  max_tokens: 16384
+  dtype: bf16

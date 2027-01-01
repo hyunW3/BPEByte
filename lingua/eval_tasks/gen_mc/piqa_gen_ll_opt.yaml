@@ -1,0 +1,22 @@
+# Probe variant of piqa_gen_ll: labels are "Option A"/"Option B" instead of bare "A"/"B".
+# Scores P("Option A") vs P("Option B") (output_type multiple_choice -> loglikelihood). NB the
+# "Option " patch is shared, so the discriminating last patch is still " A" vs " B"; this tests
+# whether the extra conditioning context ("Answer: Option") changes the letter prediction. 0-shot.
+task: piqa_gen_ll_opt
+dataset_path: baber/piqa
+dataset_name: null
+output_type: multiple_choice
+training_split: train
+validation_split: validation
+test_split: null
+process_docs: !function gen_mc_utils.process_piqa_opt
+doc_to_text: "{{q_text}}"
+doc_to_choice: "{{letters}}"
+doc_to_target: gold
+target_delimiter: " "
+metric_list:
+  - metric: acc
+    aggregation: mean
+    higher_is_better: true
+metadata:
+  version: 1.0

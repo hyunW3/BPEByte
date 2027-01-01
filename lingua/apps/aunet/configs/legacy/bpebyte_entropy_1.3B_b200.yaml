@@ -1,0 +1,102 @@
+# BPEByte ENTROPY patching @ 1.3B (BLT, arXiv:2412.09871) — headline-scale partner to
+# bpebyte_root_greedy_1.3B_b200.yaml / aunet2_1.3B_b200.yaml / llama_1.8B_b200.yaml. Identical trunk
+# + budget (180000 steps, 2.36M bytes/step); differs ONLY in the boundary scheme: byte-LM next-byte-
+# entropy boundaries (leak-free + causal, root placement) instead of a BPE trie. newline_reset ON.
+# NO bpe_tokenizer. PREREQ: train+consolidate the entropy model and calibrate entropy_theta for
+# ~4.5 bytes/patch (== root_greedy operating point), then fill entropy_theta below.
+# Launch: TMPDIR=/var/tmp torchrun --nproc-per-node 4 -m apps.aunet.train config=apps/aunet/configs/bpebyte_entropy_1.3B_b200.yaml
+dump_dir: /path/to/workspace/AUNet/runs/bpebyte_entropy_1.3B
+name: "bpebyte_entropy_1.3B"
+steps: 180000
+grad_acc_steps: 4
+probe_freq: null
+
+seed: 777
+optim:
+    lr: 1.65e-3
+    warmup: 10000
+    weight_decay: 0.1
+    lr_min_ratio: 0.01
+    clip: 0.2
+
+distributed:
+    fsdp_type: full_shard
+    compile: true
+    model_dtype: bf16
+    matmul_allow_tf32: false
+    selective_activation_checkpointing: false
+    tp_size: 1
+    compile_cache_size_limit: 16
+
+model:
+    dimensions: [512, 2048]
+    layers: [3, 25]
+    head_dims: [64, 128]
+    residuals: [True]
+    sliding_windows: [512, 4096]
+    max_seqlens: [-1, 3200]
+    block:
+        rope_theta: 500000.0
+        multiple_of: 256
+    lambda_level: 0.0
+    pooling_type: simple_indexed_matmul
+    patch_read_delay: 0
+
+data:
+    root_dir: /path/to/workspace/AUNet/data
+    sources:
+      dclm_baseline_1.0_2shards_shuffled: 1.0
+    batch_size: 12
+    prefetch_size: 1024
+    seq_len: 8192
+    n_views: 2
+    load_async: true
+    add_bos: true
+    add_eos: true
+    tokenizer:
+        name: bytes
+    regex:
+        strategy:
+            bpe_br: 1@1
+        bpe_online: true
+        bpe_online_mode: entropy
+        bpe_online_placement: root
+        bpe_context_prefix: 0
+        bpe_online_committed_view: false
+        entropy_model_path: /path/to/workspace/AUNet/runs/entropy_model/byte_50M/checkpoints/0000004600/consolidated
+        entropy_rule: monotonic
+        entropy_theta: 0.7033   # MID entropy model (10x Chinchilla), newline-reset, calibrated 4.5 bytes/patch
+        entropy_newline_reset: true    # drift guard at scale (BLT 4.4)
+
+profiling:
+  run: true
+  mem_warmup: 0
+  mem_steps: 4
+  profile_warmup: 100
+  profile_steps: 4
+checkpoint:
+    dump:
+        every: 2000
+        keep: 1
+    eval:
+        every: 9999999
+        keep: 1
+
+logging:
+  freq: 1
+
+async_eval_gpus: null
+eval_milestones: [0.30, 0.60, 0.90, 1.0]
+eval:
+  harness:
+    include_path: /path/to/workspace/AUNet/lingua/eval_tasks/gen_mc
+    tasks:
+      - hellaswag
+      - arc_easy
+      - hellaswag_gen
+      - arc_easy_gen
+  validation:
+    max_steps: 1000
+  generator:
+    max_tokens: 16384
+    dtype: bf16

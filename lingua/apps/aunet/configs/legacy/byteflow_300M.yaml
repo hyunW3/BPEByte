@@ -1,0 +1,82 @@
+# ByteFlow (coding-rate chunking) @ 300M — matched partner to bpebyte_300M_v4_root_greedy.yaml.
+# Same trunk (~296M) / Option-A 42B-byte budget / recipe as the 300M comparison; the ONLY difference is
+# the boundary scheme: MODEL-SIDE coding-rate marginal (model.coding_rate) instead of the online byte-trie.
+# The data-side `regex` is a cheap whitespace placeholder (ignored when coding_rate.enabled). See
+# coding_rate.py + plan_byteflow.md + status_300M.md.
+# Launch (4xB200): TMPDIR=/var/tmp torchrun --nproc-per-node 4 -m apps.aunet.train config=apps/aunet/configs/byteflow_300M.yaml
+dump_dir: /path/to/workspace/AUNet/runs/cmp_300M/byteflow
+name: "byteflow_300M"
+steps: 6688
+grad_acc_steps: 4
+probe_freq: null
+
+seed: 777
+optim:
+    lr: 1.9e-3
+    warmup: 400
+    weight_decay: 0.1
+    lr_min_ratio: 0.01
+    clip: 0.2
+
+distributed:
+    fsdp_type: full_shard
+    compile: true
+    model_dtype: bf16
+    matmul_allow_tf32: false
+    selective_activation_checkpointing: false
+    tp_size: 1
+    compile_cache_size_limit: 16
+
+model:
+    dimensions: [512, 1280]
+    layers: [3, 13]
+    head_dims: [64, 128]
+    residuals: [True]
+    sliding_windows: [512, 4096]
+    max_seqlens: [-1, 3200]
+    block:
+        rope_theta: 500000.0
+        multiple_of: 256
+    lambda_level: 0.0
+    pooling_type: simple_indexed_matmul
+    patch_read_delay: 0
+    coding_rate:
+        enabled: true
+        mode: global_topk          # paper Global Top-K (main); K from topk or target_ratio
+        target_ratio: 4.5
+        eps2: 0.5
+        window: 2048               # sliding-window L (sliding_topk only; paper L=2048)
+
+data:
+    root_dir: /path/to/workspace/AUNet/data
+    sources:
+      dclm_baseline_1.0_2shards_shuffled: 1.0
+    batch_size: 48
+    prefetch_size: 128
+    seq_len: 8192
+    n_views: 2
+    load_async: true
+    add_bos: true
+    add_eos: true
+    tokenizer:
+        name: bytes
+    regex:
+        strategy:
+            word1: 1@1            # CHEAP placeholder; level_mask overwritten by model.coding_rate
+
+profiling:
+  run: false
+checkpoint:
+    dump:
+        every: 1672
+        keep: 1
+    eval:
+        every: 9999999
+        keep: 1
+
+logging:
+  freq: 10
+
+async_eval_gpus: null
+eval_milestones: []
+eval: null   # DEFERRED — train only; eval separately on the checkpoint

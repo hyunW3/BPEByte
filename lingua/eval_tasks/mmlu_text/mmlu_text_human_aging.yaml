@@ -1,0 +1,7 @@
+# Auto-generated HellaSwag-style (full-answer-text) MMLU subject.
+include: _mmlu_text_template.yaml
+task: mmlu_text_human_aging
+dataset_name: human_aging
+task_alias: human_aging
+tag:
+  - mmlu_text_tasks

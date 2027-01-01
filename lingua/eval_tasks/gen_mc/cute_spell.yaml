@@ -1,0 +1,4 @@
+# CUTE subtask — Spelling: write a word with spaces between every letter (composition). See _cute_common.yaml for the shared mechanics.
+include: _cute_common.yaml
+task: cute_spell
+test_split: spell

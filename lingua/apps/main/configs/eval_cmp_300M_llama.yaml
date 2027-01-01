@@ -1,0 +1,17 @@
+# 300M comparison — Llama (subword) eval. Same 4 reporting benchmarks as the byte models
+# (acc_norm, loglikelihood, full set) so the cross-family table is apples-to-apples. ckpt_dir +
+# dump_dir overridden on the CLI by runs/cmp_300M/orch.sh.
+name: "cmp_300M_llama_eval"
+dump_dir: /path/to/workspace/AUNet/runs/cmp_300M/llama_300M/eval
+harness:
+  log_samples: false
+  include_path: /path/to/workspace/AUNet/lingua/eval_tasks
+  tasks:
+    - hellaswag
+    - arc_easy
+    - arc_challenge
+    - piqa
+validation: null
+generator:
+  max_tokens: 16384
+  dtype: bf16

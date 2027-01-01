@@ -1,0 +1,40 @@
+# Generation-framed MULTIPLE-CHOICE eval for Llama 1.8B (BPE transformer), run through
+# apps.main.eval on the local B200 node. Same task set + 10-shot as
+# eval_gen_mc_b200.yaml (byte models) so the three models are directly comparable.
+#
+# Standard MC reasoning benchmarks re-framed as GENERATION (model emits the answer
+# letter / Yes-No; regex filter + exact_match), with choices SHUFFLED per doc
+# (deterministic, identical across models) to remove selection bias. Task defs live in
+# lingua/eval_tasks/gen_mc/*.yaml; include_path points at the parent (recursive scan).
+# Token-level model: max_gen_toks maps 1:1 to tokens (no byte scaling).
+#
+# Run via:  bash run_eval_gen_mc.sh llama
+name: "llama_1.8B_gen_mc_eval_b200"
+dump_dir: /path/to/workspace/AUNet/runs/llama_1.8B_paper/eval_gen_mc
+harness:
+  # No global num_fewshot: core tasks 10-shot (via _gen_mc_common), MMLU families 5-shot.
+  log_samples: true
+  include_path: /path/to/workspace/AUNet/lingua/eval_tasks
+  tasks:
+    # standard reasoning/commonsense/science MC (English)
+    - hellaswag_gen
+    - arc_easy_gen
+    - arc_challenge_gen
+    - piqa_gen
+    - winogrande_gen
+    - openbookqa_gen
+    - boolq_gen
+    - copa_gen
+    - sciq_gen
+    - race_gen
+    - social_iqa_gen
+    - commonsense_qa_gen
+    # knowledge MC groups (mmlu_gen = 57 subjects, mmlu_pro_gen = 14 categories; 5-shot)
+    - mmlu_gen
+    - mmlu_pro_gen
+    # NOTE: hellaswag_noise_gen is byte-path only (apps/aunet/eval.py); apps/main/eval.py
+    # has no noise expansion, so it is intentionally omitted for the Llama (token) model.
+validation: null
+generator:
+  max_tokens: 16384          # tokens (not bytes) -> 10-shot prompts fit comfortably
+  dtype: bf16

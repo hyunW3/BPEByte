@@ -1,0 +1,9 @@
+name: humaneval_mc_main
+dump_dir: /path/to/home/AUNet/runs/1.3B/tmp_hmc_main
+harness:
+  num_fewshot: 0
+  include_path: /path/to/home/AUNet/lingua/eval_tasks/humaneval_mc
+  tasks:
+    - humaneval_mc
+validation: null
+generator: {max_tokens: 8192, dtype: bf16}

@@ -1,0 +1,7 @@
+# Auto-generated HellaSwag-style (full-answer-text) MMLU subject.
+include: _mmlu_text_template.yaml
+task: mmlu_text_high_school_european_history
+dataset_name: high_school_european_history
+task_alias: high_school_european_history
+tag:
+  - mmlu_text_tasks

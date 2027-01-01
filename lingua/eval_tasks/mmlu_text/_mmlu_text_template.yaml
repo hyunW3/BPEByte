@@ -1,0 +1,25 @@
+# Shared template for HellaSwag-style MMLU: score the loglikelihood of the FULL answer TEXT
+# (pure cloze, no A/B/C/D in the prompt), not the letter. cais/mmlu already exposes `choices`
+# (4 answer strings) + `answer` (gold idx), so no preprocessing is needed. Headline = acc_norm
+# (per-codepoint); acc_bytes = byte-fair secondary. Per-subject yamls set task/dataset_name.
+dataset_path: cais/mmlu
+test_split: test
+fewshot_split: dev
+fewshot_config:
+  sampler: first_n
+output_type: multiple_choice
+doc_to_text: "{{question.strip()}}\nAnswer:"
+doc_to_choice: choices
+doc_to_target: answer
+metric_list:
+  - metric: acc
+    aggregation: mean
+    higher_is_better: true
+  - metric: acc_norm
+    aggregation: mean
+    higher_is_better: true
+  - metric: acc_bytes
+    aggregation: mean
+    higher_is_better: true
+metadata:
+  version: 1.0

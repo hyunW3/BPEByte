@@ -1,0 +1,67 @@
+name: mmlu_cloze_aunet
+dump_dir: /path/to/home/AUNet/runs/1.3B/tmp_mmluc_aunet
+harness:
+  num_fewshot: 0
+  include_path: /path/to/home/AUNet/lingua/eval_tasks/mmlu_cloze
+  tasks:
+    - mmlu_cloze_abstract_algebra
+    - mmlu_cloze_anatomy
+    - mmlu_cloze_astronomy
+    - mmlu_cloze_business_ethics
+    - mmlu_cloze_clinical_knowledge
+    - mmlu_cloze_college_biology
+    - mmlu_cloze_college_chemistry
+    - mmlu_cloze_college_computer_science
+    - mmlu_cloze_college_mathematics
+    - mmlu_cloze_college_medicine
+    - mmlu_cloze_college_physics
+    - mmlu_cloze_computer_security
+    - mmlu_cloze_conceptual_physics
+    - mmlu_cloze_econometrics
+    - mmlu_cloze_electrical_engineering
+    - mmlu_cloze_elementary_mathematics
+    - mmlu_cloze_formal_logic
+    - mmlu_cloze_global_facts
+    - mmlu_cloze_high_school_biology
+    - mmlu_cloze_high_school_chemistry
+    - mmlu_cloze_high_school_computer_science
+    - mmlu_cloze_high_school_european_history
+    - mmlu_cloze_high_school_geography
+    - mmlu_cloze_high_school_government_and_politics
+    - mmlu_cloze_high_school_macroeconomics
+    - mmlu_cloze_high_school_mathematics
+    - mmlu_cloze_high_school_microeconomics
+    - mmlu_cloze_high_school_physics
+    - mmlu_cloze_high_school_psychology
+    - mmlu_cloze_high_school_statistics
+    - mmlu_cloze_high_school_us_history
+    - mmlu_cloze_high_school_world_history
+    - mmlu_cloze_human_aging
+    - mmlu_cloze_human_sexuality
+    - mmlu_cloze_international_law
+    - mmlu_cloze_jurisprudence
+    - mmlu_cloze_logical_fallacies
+    - mmlu_cloze_machine_learning
+    - mmlu_cloze_management
+    - mmlu_cloze_marketing
+    - mmlu_cloze_medical_genetics
+    - mmlu_cloze_miscellaneous
+    - mmlu_cloze_moral_disputes
+    - mmlu_cloze_moral_scenarios
+    - mmlu_cloze_nutrition
+    - mmlu_cloze_philosophy
+    - mmlu_cloze_prehistory
+    - mmlu_cloze_professional_accounting
+    - mmlu_cloze_professional_law
+    - mmlu_cloze_professional_medicine
+    - mmlu_cloze_professional_psychology
+    - mmlu_cloze_public_relations
+    - mmlu_cloze_security_studies
+    - mmlu_cloze_sociology
+    - mmlu_cloze_us_foreign_policy
+    - mmlu_cloze_virology
+    - mmlu_cloze_world_religions
+validation: null
+generator:
+  max_tokens: 4096
+  dtype: bf16

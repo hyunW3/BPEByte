@@ -1,0 +1,106 @@
+# BPEByte br_bt @ 1.3B — param/FLOP-matched to AU-Net 2 1.3B.
+# Identical hierarchical architecture to aunet2_1.3B_b200.yaml (dims [512,2048], layers [3,25],
+# ~1.305B non-embed params); the ONLY change is the patch-boundary strategy:
+#   regex.strategy word1 (word boundaries)  ->  bpe_br (llama3 BPE token boundaries).
+# "br" = before_root placement (boundary on the last byte of each BPE token, like AU-Net's
+# match.end()-1). Trained on the same DCLM corpus with the same recipe.
+# Mid-training HellaSwag/ARC-E (acc_norm) eval runs at 30/60/90/100% (eval_milestones below).
+# Launch: bash train_bpebyte.sh   (exports TMPDIR=/var/tmp; auto-resumes)
+#   or:    TMPDIR=/var/tmp torchrun --nproc-per-node 4 -m apps.aunet.train config=apps/aunet/configs/bpebyte_br_bt_1.3B.yaml
+dump_dir: /path/to/workspace/AUNet/runs/bpebyte_br_bt_1.3B
+name: "bpebyte_br_bt_1.3B"
+steps: 180000
+grad_acc_steps: 4
+probe_freq: null
+
+seed: 777
+optim:
+    lr: 1.65e-3
+    warmup: 10000
+    weight_decay: 0.1
+    lr_min_ratio: 0.01
+    clip: 0.2
+
+distributed:
+    fsdp_type: full_shard
+    compile: true  # same B200 setup as AU-Net; needs TMPDIR=/var/tmp (train_bpebyte.sh sets it)
+    model_dtype: bf16
+    matmul_allow_tf32: false
+    selective_activation_checkpointing: false
+    tp_size: 1
+    compile_cache_size_limit: 16
+
+model:
+    dimensions: [512, 2048]
+    layers: [3, 25]
+    head_dims: [64, 128]
+    residuals: [True]
+    sliding_windows: [512, 4096]
+    max_seqlens: [-1, 3200]
+    block:
+        rope_theta: 500000.0
+        multiple_of: 256
+    lambda_level: 0.0
+    pooling_type: simple_indexed_matmul
+
+data:
+    root_dir: /path/to/workspace/AUNet/data
+    sources:
+      dclm_baseline_1.0_2shards_shuffled: 1.0
+    batch_size: 12
+    prefetch_size: 1024
+    seq_len: 8192
+    n_views: 2
+    load_async: true
+    add_bos: true
+    add_eos: true
+    tokenizer:
+        name: bytes
+    # BPEByte patching: boundaries = end of each llama3 BPE token (instead of word1).
+    regex:
+        strategy:
+            bpe_br: 1@1
+        bpe_tokenizer_path: /path/to/workspace/AUNet/tokenizer/llama3/tokenizer.model
+
+profiling:
+  run: true
+  mem_warmup: 0
+  mem_steps: 4
+  profile_warmup: 100
+  profile_steps: 4
+checkpoint:
+    dump:
+        every: 2000
+        keep: 1
+    eval:
+        every: 9999999   # milestone evals (below) drive mid-training eval instead
+        keep: 1
+
+logging:
+  freq: 1
+
+# Blocking in-process downstream eval at 30/60/90/100% of steps (HellaSwag/ARC-E acc_norm).
+# async_eval_gpus must be null so launch_eval runs locally on the 4 training GPUs.
+async_eval_gpus: null
+eval_milestones: [0.30, 0.60, 0.90, 1.0]
+eval:
+  harness:
+    # Generation-framed MC subset registered via include_path (lingua/eval_tasks/gen_mc).
+    include_path: /path/to/workspace/AUNet/lingua/eval_tasks
+    tasks:
+      # BOTH methods on hellaswag + arc_easy: loglikelihood acc_norm (mc, 0-shot) AND the
+      # generation-framed mc_gen (choices shuffled per doc; 10-shot via the tasks' own
+      # num_fewshot). Bounded by `limit` so this BLOCKING milestone eval stays cheap on the
+      # training GPUs. Full mc_gen suite is a standalone run: run_eval_gen_mc.sh.
+      - hellaswag
+      - arc_easy
+      - hellaswag_gen
+      - arc_easy_gen
+    # NOTE: limit applies to ALL tasks here (incl. the loglikelihood ones) to bound this
+    # blocking milestone eval. Full unbounded numbers come from the standalone eval configs.
+    limit: 500
+  validation:
+    max_steps: 1000
+  generator:
+    max_tokens: 16384
+    dtype: bf16

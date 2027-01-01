@@ -1,0 +1,5 @@
+# Generation-framed MMLU-Pro: health (lettered A-J, shuffled).
+include: _mmlu_pro_gen_template.yaml
+task: mmlu_pro_gen_health
+task_alias: health
+process_docs: !function mmlu_pro_gen_utils.process_health

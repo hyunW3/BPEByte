@@ -1,0 +1,13 @@
+name: "ratio5_full"
+harness:
+  include_path: /path/to/home/AUNet/lingua/eval_tasks
+  tasks:
+    - hellaswag
+    - arc_easy
+    - hellaswag_gen_ll
+    - arc_easy_gen_ll
+  log_samples: false
+validation: null
+generator:
+  max_tokens: 4096
+  dtype: bf16

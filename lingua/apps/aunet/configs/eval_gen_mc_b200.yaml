@@ -1,0 +1,53 @@
+# Generation-framed MULTIPLE-CHOICE eval for the byte models (AU-Net 2 1.3B and
+# BPEByte br_bt 1.3B), run through apps.aunet.eval on 4x B200.
+#
+# These are the standard MC reasoning benchmarks (normally output_type:multiple_choice,
+# i.e. scored by argmax over the loglikelihood of every candidate) RE-FRAMED as
+# generation: the model is shown lettered/natural options and must GENERATE the answer,
+# which a regex filter parses and exact_match scores. Choice order is SHUFFLED per doc
+# (seeded deterministically from the stem, identical across all 3 models) to neutralise
+# selection/position bias. Task defs: lingua/eval_tasks/gen_mc/*.yaml.
+#
+# NOT comparable to the stock hellaswag/arc acc_norm — this measures answer-in-format
+# generation, a different capability. Run via:  bash run_eval_gen_mc.sh aunet2 | bpebyte
+#
+# include_path points at the eval_tasks PARENT (recursive scan) so both gen_mc/ and
+# flores/ register; only gen_mc tasks are listed below. dump_dir/ckpt_dir are overridden
+# on the CLI per model by run_eval_gen_mc.sh.
+name: "aunet_gen_mc_eval"
+dump_dir: /path/to/workspace/AUNet/runs/aunet2_1.3B/eval_gen_mc
+harness:
+  # No global num_fewshot: each task keeps its own (the core/standard tasks are 10-shot via
+  # _gen_mc_common; the MMLU families are 5-shot per convention). Setting it here would
+  # override all of them.
+  log_samples: true          # write per-example prompts+generations for inspection
+  include_path: /path/to/workspace/AUNet/lingua/eval_tasks
+  tasks:
+    # standard reasoning/commonsense/science MC (English)
+    - hellaswag_gen
+    - arc_easy_gen
+    - arc_challenge_gen
+    - piqa_gen
+    - winogrande_gen
+    - openbookqa_gen
+    - boolq_gen
+    - copa_gen
+    - sciq_gen
+    - race_gen
+    - social_iqa_gen
+    - commonsense_qa_gen
+    # knowledge MC groups (mmlu_gen = 57 subjects, mmlu_pro_gen = 14 categories; 5-shot)
+    - mmlu_gen
+    - mmlu_pro_gen
+    # BLT robustness suite, generation-framed: sentinel -> 15 noised hellaswag_gen variants
+    # (byte path only; apps/aunet/eval.py expands it). Aggregates -> hellaswag_noise_gen_avg.
+    - hellaswag_noise_gen
+validation: null
+generator:
+  # 16384 = the bt path's cache/packing budget (needs headroom; 8192 is too tight -> index_copy_
+  # OOB on BPEByte). SEPARATE hard limit: prompts must stay < 8192 bytes / 3200 patches (RoPE),
+  # so on BPEByte (bt path) few-shot must be low (~5). NOTE: several full-suite tasks
+  # (boolq/sciq/race long passages, mmlu) will NOT fit even 5-shot in 8192 B on the byte model —
+  # those tasks need a lower per-task few-shot count. The gated run uses eval_gen_mc_core_b200.yaml.
+  max_tokens: 16384
+  dtype: bf16

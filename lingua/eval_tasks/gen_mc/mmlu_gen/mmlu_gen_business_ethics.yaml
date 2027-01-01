@@ -1,0 +1,7 @@
+# Auto-generated generation-framed MMLU subject.
+include: _mmlu_gen_template.yaml
+task: mmlu_gen_business_ethics
+dataset_name: business_ethics
+task_alias: business_ethics
+tag:
+  - mmlu_gen_tasks

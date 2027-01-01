@@ -1,0 +1,7 @@
+# Auto-generated HellaSwag-style (full-answer-text) MMLU subject.
+include: _mmlu_text_template.yaml
+task: mmlu_text_international_law
+dataset_name: international_law
+task_alias: international_law
+tag:
+  - mmlu_text_tasks

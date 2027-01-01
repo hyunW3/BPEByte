@@ -1,0 +1,87 @@
+# Llama 1B (1.3B) — continue the finished llama_1B_dm10 model to the byte budget 283.1 GB, for an
+# iso-byte-at-283 comparison. The 30000 checkpoint = 268.3 GB; +1661 steps @ 8.94 MB/step = 283.1 GB.
+#
+# WHY init_ckpt_path (model-only) instead of auto-resume:
+#   Auto-resume (CheckpointManager.load) restores the optimizer's base LR (= original PEAK 3.9e-3)
+#   AND recreates the scheduler from step 0 (cosine factor 1.0 at its start). Net effective LR = peak
+#   -> a converged model gets re-warmed to 3.9e-3 -> loss explodes (observed 2.5 -> 6.2). There is no
+#   config that makes auto-resume hold a constant low LR (scheduler always restarts at the cosine peak,
+#   base LR is overwritten by the restored optim state).
+#   FIX: init_ckpt_path loads ONLY model weights (model_key="model"; optimizer/scheduler/train_state
+#   start fresh). With a fresh optimizer we control the LR via this config: a CONSTANT lr = 3.9e-5
+#   (= the original run's lr_min) via warmup=0 + lr_min_ratio=1.0 (cosine floor==peak -> flat). This
+#   is the apples-to-apples continuation (the byte models' final segment was also at their cosine floor).
+#   A FRESH (empty) dump_dir is required so auto-resume finds no checkpoint and init_ckpt_path applies.
+dump_dir: /path/to/workspace/AUNet/runs/llama_1B_283
+name: "llama_1B_283"
+steps: 1661
+grad_acc_steps: 15
+probe_freq: null
+
+seed: 777
+optim:
+  lr: 3.9e-5            # = original lr_min (peak 3.9e-3 x 0.01); constant for the whole continuation
+  warmup: 0            # no re-warmup (fresh scheduler would otherwise ramp from 0)
+  weight_decay: 0.1
+  lr_min_ratio: 1.0    # cosine floor == peak -> flat lr = 3.9e-5
+  clip: 0.2
+
+distributed:
+  fsdp_type: full_shard
+  compile: true
+  model_dtype: bf16
+  matmul_allow_tf32: false
+  selective_activation_checkpointing: false
+  tp_size: 1
+
+model:
+  dim: 2048
+  n_layers: 25
+  n_heads: 16
+
+data:
+  root_dir: /path/to/workspace/AUNet/data
+  sources:
+    dclm_baseline_1.0_2shards_shuffled: 1.0
+  batch_size: 16
+  prefetch_size: 1024
+  seq_len: 2048
+  n_views: 2
+  load_async: true
+  add_bos: true
+  add_eos: true
+  tokenizer:
+    name: tiktoken
+    path: /path/to/workspace/AUNet/tokenizer/llama3/tokenizer.model
+
+profiling:
+  run: false
+  mem_warmup: 0
+  mem_steps: 4
+  profile_warmup: 100
+  profile_steps: 4
+
+checkpoint:
+  init_ckpt_path: /path/to/workspace/AUNet/runs/llama_1B_dm10/checkpoints/0000030000
+  dump:
+    every: 1661
+    keep: 2
+  eval:
+    every: 9999999
+    keep: 1
+
+logging:
+  freq: 1
+
+async_eval_gpus: null
+eval_milestones: []
+eval:
+  harness:
+    tasks:
+      - hellaswag
+      - arc_easy
+  validation:
+    max_steps: 1000
+  generator:
+    max_tokens: 16384
+    dtype: bf16

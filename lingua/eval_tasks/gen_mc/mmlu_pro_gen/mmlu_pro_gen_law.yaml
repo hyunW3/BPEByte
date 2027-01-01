@@ -1,0 +1,5 @@
+# Generation-framed MMLU-Pro: law (lettered A-J, shuffled).
+include: _mmlu_pro_gen_template.yaml
+task: mmlu_pro_gen_law
+task_alias: law
+process_docs: !function mmlu_pro_gen_utils.process_law

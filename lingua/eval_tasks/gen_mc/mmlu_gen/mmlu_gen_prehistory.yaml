@@ -1,0 +1,7 @@
+# Auto-generated generation-framed MMLU subject.
+include: _mmlu_gen_template.yaml
+task: mmlu_gen_prehistory
+dataset_name: prehistory
+task_alias: prehistory
+tag:
+  - mmlu_gen_tasks

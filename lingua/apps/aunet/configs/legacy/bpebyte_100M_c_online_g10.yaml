@@ -1,0 +1,83 @@
+# CONTROL C_online — root_greedy everywhere (no hybrid). 100M / ratio-10 (3344 steps).
+# The leak-free FLOOR / current-inference regime and the matched anchor for the hybrid P1×B1 cell:
+# IDENTICAL arch / optim / data / budget to bpebyte_100M_hybrid_p1b1.yaml, differing ONLY in the
+# absence of the hybrid prefill region (bpe_hybrid: false). Partial-BPB(hybrid) vs Partial-BPB(this)
+# is the primary comparison; the §4.3 promotion gate is beating this by > 2×CI.
+# Launch: TMPDIR=/var/tmp torchrun --nproc-per-node 4 -m apps.aunet.train config=apps/aunet/configs/bpebyte_100M_c_online_g10.yaml
+dump_dir: /path/to/workspace/AUNet/runs/poc/c_online_g10
+name: "bpebyte_100M_c_online_g10"
+steps: 3344
+grad_acc_steps: 2
+probe_freq: null
+
+seed: 777
+optim:
+    lr: 2.0e-3
+    warmup: 100
+    weight_decay: 0.1
+    lr_min_ratio: 0.01
+    clip: 0.2
+
+distributed:
+    fsdp_type: full_shard
+    compile: true
+    model_dtype: bf16
+    matmul_allow_tf32: false
+    selective_activation_checkpointing: false
+    tp_size: 1
+    compile_cache_size_limit: 16
+
+model:
+    dimensions: [512, 768]
+    layers: [3, 10]
+    head_dims: [64, 128]
+    residuals: [True]
+    sliding_windows: [512, 4096]
+    max_seqlens: [-1, 3200]
+    block:
+        rope_theta: 500000.0
+        multiple_of: 256
+    lambda_level: 0.0
+    pooling_type: simple_indexed_matmul
+    patch_read_delay: 0
+
+data:
+    root_dir: /path/to/workspace/AUNet/data
+    sources:
+      dclm_baseline_1.0_2shards_shuffled: 1.0
+    batch_size: 96
+    prefetch_size: 128
+    seq_len: 8192
+    n_views: 2
+    load_async: true
+    add_bos: true
+    add_eos: true
+    tokenizer:
+        name: bytes
+    regex:
+        strategy:
+            bpe_br: 1@1
+        bpe_tokenizer_path: /path/to/workspace/AUNet/tokenizer/llama3/tokenizer.model
+        bpe_online: true
+        bpe_online_mode: greedy
+        bpe_online_placement: root
+        bpe_context_prefix: 0
+        bpe_online_committed_view: false
+        bpe_hybrid: false
+
+profiling:
+  run: false
+checkpoint:
+    dump:
+        every: 1672
+        keep: 1
+    eval:
+        every: 9999999
+        keep: 1
+
+logging:
+  freq: 10
+
+async_eval_gpus: null
+eval_milestones: []
+eval: null   # DEFERRED — train only; Full/Partial BPB measured separately on the checkpoint

@@ -1,0 +1,70 @@
+# ByteFlow (coding-rate chunking) — 100M, AU-NET SCALING-LAW variant.
+# Matched partner to aunet_100M.yaml / bpebyte_rg_100M.yaml in this bundle: SAME backbone and the SAME
+# AU-Net law recipe (Videau et al. 2025 §2.3: BSZ∝C^0.321, LR∝C^-0.176, anchored to the paper's 1.3B
+# point) — LR 3.4e-3, global batch 48 seq. The ONLY difference vs the siblings is the boundary rule:
+# boundaries are computed MODEL-SIDE from the first encoder's hidden states via the coding-rate marginal
+# (model.coding_rate, paper Global Top-K), NOT from a data-side byte-trie / word regex. The data-side
+# `regex` below is a CHEAP whitespace placeholder only — its level_mask is OVERWRITTEN when
+# coding_rate.enabled. See lingua/apps/aunet/coding_rate.py + plans/plan_byteflow.md.
+#
+# Budget: DATA-TO-MODEL RATIO γ = 10.4 — anchored to the paper's 1.3B γ10 point (60B LLaMa-tok ≈ 273 GB);
+#   the whole AU-Net-law ladder trains at 213.4 bytes/param (1.3B = 283 GB = 62.25B tok = 1.04 × γ10).
+#   N = 98,591,488 params → γ10.4 = 213.4 bytes/param = 21.04 GB.
+#   global batch 48 seq × 8192 = 393,216 bytes/step → 53504 steps (= same 21.04 GB as the batch-768
+#   ad-hoc budget, 3344 steps × 768). law LR 3.4e-3 | global batch 48 seq | steps 53504 (= ratio-10.4)
+# Machine paths + batch split injected by the launcher (DUMP_DIR / DATA_ROOT / BATCH_PER_GPU).
+dump_dir: /PATH/TO/OUTPUT/byteflowllaw_100M       # <- overridden (DUMP_DIR)
+name: byteflow_100M_aunetlaw
+steps: 53504                                     # ratio-10.4 budget @ global batch 48
+grad_acc_steps: 1                               # <- recomputed to hold global batch 48
+probe_freq: null
+seed: 777
+optim: { lr: 3.4e-3, warmup: 3000, weight_decay: 0.1, lr_min_ratio: 0.01, clip: 0.2 }
+distributed:
+    fsdp_type: full_shard
+    compile: true
+    model_dtype: bf16
+    matmul_allow_tf32: false
+    selective_activation_checkpointing: false
+    tp_size: 1
+    compile_cache_size_limit: 16
+model:
+    dimensions: [512, 768]
+    layers: [3, 10]
+    head_dims: [64, 128]
+    residuals: [True]
+    sliding_windows: [512, 4096]
+    max_seqlens: [-1, 3200]
+    block: { rope_theta: 500000.0, multiple_of: 256 }
+    lambda_level: 0.0
+    pooling_type: simple_indexed_matmul
+    patch_read_delay: 0
+    coding_rate:
+        enabled: true
+        mode: global_topk          # paper Global Top-K (main result); K from topk
+        topk: 3200                  # paper global-sequence K (seq 8192 → eff. ratio 2.56); matches the leaderboard ByteFlow
+        target_ratio: 4.5           # fallback bytes/chunk if topk unset (unused when topk given)
+        eps2: 0.5
+        window: 2048                # sliding-window L (sliding_topk only; unused for global_topk)
+data:
+    root_dir: /PATH/TO/DATA                     # <- overridden (DATA_ROOT)
+    sources: { dclm_baseline_1.0_2shards_shuffled: 1.0 }
+    batch_size: 12                              # per-GPU; <- overridden (BATCH_PER_GPU)
+    prefetch_size: 128
+    seq_len: 8192
+    n_views: 2
+    load_async: true
+    add_bos: true
+    add_eos: true
+    tokenizer: { name: bytes }
+    regex:
+        strategy: { word1: 1@1 }    # CHEAP placeholder; level_mask overwritten by model.coding_rate
+        # ByteFlow coding-rate boundaries: no BPE tokenizer needed.
+profiling: { run: false }
+checkpoint:
+    dump: { every: 26752, keep: 1 }             # mid + final (53504/2)
+    eval: { every: 9999999, keep: 1 }
+logging: { freq: 10 }
+async_eval_gpus: null
+eval_milestones: []
+eval: null   # DEFERRED — train only; eval run separately on the saved checkpoint

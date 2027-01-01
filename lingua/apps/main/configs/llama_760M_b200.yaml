@@ -1,0 +1,76 @@
+# Llama 760M BPE baseline on 4× B200 (single node). Matched-scale partner to
+# aunet2_760M_b200.yaml + bpebyte_root_greedy_760M_b200.yaml. Core = GPT-3-Large shape
+# (dim 1536, 24 layers, 12 heads, head_dim 128) ~= 680M non-embed, "760M" scale.
+# Budget: Chinchilla-optimal ~20 tok/param ~= 15.2B tokens. tok/step = 16*4(dp)*15*2048 = 1.97M
+# -> 7800 steps. Iso-text with the byte 760M runs (same DCLM source). Keep schedule/LR family of
+# the 1.3B run; warmup ~10%.
+# Launch: TMPDIR=/var/tmp torchrun --nproc-per-node 4 -m apps.main.train config=apps/main/configs/llama_760M_b200.yaml
+dump_dir: /path/to/workspace/AUNet/runs/llama_760M
+name: "llama_760M_b200"
+# Paper BSZ law (29.9*C^0.231 @ C=9.8e19) = 1.24M tok/step -> bs16*ga9*dp4*2048 = 1.18M;
+# steps = 15.2B tok / 1.18M = 12900 (iso-text Chinchilla budget); warmup 10%.
+steps: 12900
+grad_acc_steps: 9
+probe_freq: null
+seed: 777
+optim:
+  # Paper BPE scaling law LR = 19.3 * C^-0.177 at this run's compute (C = 6*N*D =
+  # 6*1.073e9*15.3e9 = 9.9e19) -> 5.6e-3. (The 1.3B run's 3.9e-3 is the law's value at
+  # its larger C=7e20; reusing it here would under-shoot the smaller-compute optimum.)
+  lr: 5.6e-3
+  warmup: 1290
+  weight_decay: 0.1
+  lr_min_ratio: 0.01
+  clip: 0.2
+distributed:
+  fsdp_type: full_shard
+  compile: true
+  model_dtype: bf16
+  matmul_allow_tf32: false
+  selective_activation_checkpointing: false
+  tp_size: 1
+model:
+  dim: 1536
+  n_layers: 24
+  n_heads: 12
+data:
+  root_dir: /path/to/workspace/AUNet/data
+  sources:
+    dclm_baseline_1.0_2shards_shuffled: 1.0
+  batch_size: 16
+  prefetch_size: 1024
+  seq_len: 2048
+  n_views: 2
+  load_async: true
+  add_bos: true
+  add_eos: true
+  tokenizer:
+    name: tiktoken
+    path: /path/to/workspace/AUNet/tokenizer/llama3/tokenizer.model
+profiling:
+  run: true
+  mem_warmup: 0
+  mem_steps: 4
+  profile_warmup: 100
+  profile_steps: 4
+checkpoint:
+  dump:
+    every: 1000
+    keep: 2
+  eval:
+    every: 9999999
+    keep: 1
+logging:
+  freq: 1
+async_eval_gpus: null
+eval_milestones: [0.30, 0.60, 0.90, 1.0]
+eval:
+  harness:
+    tasks:
+      - hellaswag
+      - arc_easy
+  validation:
+    max_steps: 1000
+  generator:
+    max_tokens: 16384
+    dtype: bf16

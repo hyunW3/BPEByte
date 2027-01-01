@@ -1,0 +1,7 @@
+# Auto-generated generation-framed MMLU subject.
+include: _mmlu_gen_template.yaml
+task: mmlu_gen_miscellaneous
+dataset_name: miscellaneous
+task_alias: miscellaneous
+tag:
+  - mmlu_gen_tasks

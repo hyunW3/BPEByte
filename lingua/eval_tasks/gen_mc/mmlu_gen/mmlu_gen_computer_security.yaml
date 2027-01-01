@@ -1,0 +1,7 @@
+# Auto-generated generation-framed MMLU subject.
+include: _mmlu_gen_template.yaml
+task: mmlu_gen_computer_security
+dataset_name: computer_security
+task_alias: computer_security
+tag:
+  - mmlu_gen_tasks

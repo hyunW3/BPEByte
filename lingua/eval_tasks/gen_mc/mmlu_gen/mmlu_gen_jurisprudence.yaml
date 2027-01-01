@@ -1,0 +1,7 @@
+# Auto-generated generation-framed MMLU subject.
+include: _mmlu_gen_template.yaml
+task: mmlu_gen_jurisprudence
+dataset_name: jurisprudence
+task_alias: jurisprudence
+tag:
+  - mmlu_gen_tasks

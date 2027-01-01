@@ -1,0 +1,7 @@
+# Auto-generated generation-framed MMLU subject.
+include: _mmlu_gen_template.yaml
+task: mmlu_gen_high_school_mathematics
+dataset_name: high_school_mathematics
+task_alias: high_school_mathematics
+tag:
+  - mmlu_gen_tasks

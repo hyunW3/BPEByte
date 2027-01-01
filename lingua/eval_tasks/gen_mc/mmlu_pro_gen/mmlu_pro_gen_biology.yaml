@@ -1,0 +1,5 @@
+# Generation-framed MMLU-Pro: biology (lettered A-J, shuffled).
+include: _mmlu_pro_gen_template.yaml
+task: mmlu_pro_gen_biology
+task_alias: biology
+process_docs: !function mmlu_pro_gen_utils.process_biology

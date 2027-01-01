@@ -1,0 +1,5 @@
+# Generation-framed MMLU-Pro: philosophy (lettered A-J, shuffled).
+include: _mmlu_pro_gen_template.yaml
+task: mmlu_pro_gen_philosophy
+task_alias: philosophy
+process_docs: !function mmlu_pro_gen_utils.process_philosophy

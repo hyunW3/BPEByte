@@ -1,0 +1,78 @@
+# ABLATION V3 — offline tokenization. 100M / 2.3B tokens (ratio-5).
+# OFFLINE real-BPE (llama3 tiktoken) token-end boundaries with full-document lookahead -> the
+# pooling structure is NON-causal (it leaks the future). Expected: strong mc (loglikelihood) but
+# collapsed mc_gen (generation), because the decoder can't reproduce the offline boundaries.
+# This is the original AU-Net BPEByte patching (bpe_online: false).
+# Launch: TMPDIR=/var/tmp torchrun --nproc-per-node 4 -m apps.aunet.train config=apps/aunet/configs/bpebyte_100M_v3_offline.yaml
+dump_dir: /path/to/home/AUNet/runs/cmp_100M_ratio20/v3_offline
+name: "bpebyte_100M_v3_offline"
+steps: 6688
+grad_acc_steps: 6
+probe_freq: null
+
+seed: 777
+optim:
+    lr: 2.0e-3
+    warmup: 400
+    weight_decay: 0.1
+    lr_min_ratio: 0.01
+    clip: 0.2
+
+distributed:
+    fsdp_type: full_shard
+    compile: true
+    model_dtype: bf16
+    matmul_allow_tf32: false
+    selective_activation_checkpointing: false
+    tp_size: 1
+    compile_cache_size_limit: 16
+
+model:
+    dimensions: [512, 768]
+    layers: [3, 10]
+    head_dims: [64, 128]
+    residuals: [True]
+    sliding_windows: [512, 4096]
+    max_seqlens: [-1, 3200]
+    block:
+        rope_theta: 500000.0
+        multiple_of: 256
+    lambda_level: 0.0
+    pooling_type: simple_indexed_matmul
+    patch_read_delay: 0
+
+data:
+    root_dir: /path/to/home/AUNet/data
+    sources:
+      dclm_baseline_1.0_2shards_shuffled: 1.0
+    batch_size: 32
+    prefetch_size: 128
+    seq_len: 8192
+    n_views: 2
+    load_async: true
+    add_bos: true
+    add_eos: true
+    tokenizer:
+        name: bytes
+    regex:
+        strategy:
+            bpe_br: 1@1
+        bpe_tokenizer_path: /path/to/home/AUNet/tokenizer/llama3/tokenizer.model
+        bpe_online: false   # <-- offline real-BPE boundaries (non-causal, future-leak)
+
+profiling:
+  run: false
+checkpoint:
+    dump:
+        every: 836
+        keep: 1
+    eval:
+        every: 9999999
+        keep: 1
+
+logging:
+  freq: 10
+
+async_eval_gpus: null
+eval_milestones: []
+eval: null   # DEFERRED — train only; eval run separately on the saved checkpoint

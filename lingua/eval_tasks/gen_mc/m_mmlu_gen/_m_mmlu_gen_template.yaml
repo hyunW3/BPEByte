@@ -1,0 +1,44 @@
+# Shared base for the generation-framed multilingual MMLU (m_mmlu) tasks.
+# Leading-underscore filename => not registered as a task; pulled in via `include:`
+# by the per-language YAMLs in THIS dir (include resolves relative to the including
+# yaml's own directory, so this file must sit beside them).
+#
+# Fields are REPLICATED from ../_gen_mc_common.yaml (cross-dir relative include is
+# not supported) with m_mmlu-specific changes:
+#   * num_fewshot: 5  (MMLU convention is 5-shot)
+#   * fewshot_split: train  (m_mmlu's dev exemplars live in the train split, per stock)
+# Answer extraction is A-D only (m_mmlu is always 4-way).
+# Per-language YAMLs set `dataset_name` (the language code) and `task`.
+dataset_path: alexandrainst/m_mmlu
+process_docs: !function m_mmlu_gen_utils.process_m_mmlu
+test_split: test
+fewshot_split: train
+fewshot_config:
+  sampler: first_n
+output_type: generate_until
+target_delimiter: " "          # few-shot exemplars render as "Answer: B"
+num_fewshot: 5
+doc_to_text: "{{q_text}}"
+doc_to_target: "{{q_answer}}"
+generation_kwargs:
+  until:
+    - "\n"
+  do_sample: false
+  temperature: 0.0
+  max_gen_toks: 8
+filter_list:
+  - name: get-letter
+    filter:
+      - function: regex
+        # First STANDALONE letter A-D (either case); \b...\b avoids grabbing a
+        # letter hiding inside prose words like "the answer is C".
+        regex_pattern: "\\b([A-Da-d])\\b"
+      - function: take_first
+metric_list:
+  - metric: exact_match
+    aggregation: mean
+    higher_is_better: true
+    ignore_case: true
+    ignore_punctuation: true
+metadata:
+  version: 1.0

@@ -1,0 +1,13 @@
+name: downstream_aunet
+dump_dir: /path/to/home/AUNet/runs/1.3B/tmp_ds_aunet
+harness:
+  num_fewshot: 0
+  tasks:
+    - hellaswag
+    - arc_easy
+    - arc_challenge
+    - piqa
+validation: null
+generator:
+  max_tokens: 4096
+  dtype: bf16

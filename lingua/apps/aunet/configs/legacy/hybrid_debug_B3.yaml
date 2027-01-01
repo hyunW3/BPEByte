@@ -1,0 +1,59 @@
+# VSCode single-process DEBUG config for hybrid(leaf/root, (N/3,2N/3)) on gpu-node (A100).
+# Tiny model, 1 GPU, compile OFF, 20 steps — same hybrid tokenization (leaf prefill + B3 boundary)
+# as the 1.3B run, so you can step through hybrid_levels_mask + the training path. cluster paths.
+dump_dir: /path/to/home/AUNet/runs/_debug_hybrid_B3
+name: "hybrid_debug_B3"
+steps: 20
+grad_acc_steps: 1
+probe_freq: null
+seed: 777
+optim: { lr: 1.0e-3, warmup: 5, weight_decay: 0.1, lr_min_ratio: 0.01, clip: 0.2 }
+distributed:
+    fsdp_type: full_shard
+    compile: false          # OFF for debugging (and dodges the A100 glibc/triton compile issue)
+    model_dtype: bf16
+    matmul_allow_tf32: false
+    selective_activation_checkpointing: false
+    tp_size: 1
+model:
+    dimensions: [256, 512]
+    layers: [2, 4]
+    head_dims: [64, 128]
+    residuals: [True]
+    sliding_windows: [256, 1024]
+    max_seqlens: [-1, 800]
+    block: { rope_theta: 500000.0, multiple_of: 256 }
+    lambda_level: 0.0
+    pooling_type: simple_indexed_matmul
+    patch_read_delay: 0
+data:
+    root_dir: /path/to/home/AUNet/data
+    sources: { dclm_baseline_1.0_2shards_shuffled: 1.0 }
+    batch_size: 2
+    prefetch_size: 4
+    seq_len: 2048
+    n_views: 2
+    load_async: false        # sync loader -> easier to step through in the debugger
+    add_bos: true
+    add_eos: true
+    tokenizer: { name: bytes }
+    regex:
+        strategy: { bpe_br: 1@1 }
+        bpe_tokenizer_path: /path/to/home/AUNet/tokenizer/llama3/tokenizer.model
+        bpe_online: true
+        bpe_online_mode: greedy
+        bpe_online_placement: root
+        bpe_context_prefix: 0
+        bpe_online_committed_view: false
+        bpe_hybrid: true
+        bpe_hybrid_prefill: offline_leaf        # leaf (before_root) prefill
+        bpe_hybrid_boundary: uniform_mid     # B3 = (N/3, 2N/3)
+        bpe_hybrid_seed: 0
+profiling: { run: false }
+checkpoint:
+    dump: { every: 99999, keep: 1 }
+    eval: { every: 99999, keep: 1 }
+logging: { freq: 1 }
+async_eval_gpus: null
+eval_milestones: []
+eval: null

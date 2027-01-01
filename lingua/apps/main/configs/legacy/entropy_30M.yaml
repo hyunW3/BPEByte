@@ -1,0 +1,27 @@
+# BLT-style entropy model: ~30M flat byte LM. ratio-5-ish (~3.9B bytes, 5000 steps). Its per-byte
+# next-byte entropy drives entropy patching (entropy_patch_plan.md). dim512/10L/8h(head64)=~31.5M.
+dump_dir: /path/to/home/AUNet/runs/cmp_100M_ratio20/entropy_30M
+name: "entropy_30M"
+steps: 5000
+grad_acc_steps: 4
+probe_freq: null
+seed: 777
+optim: {lr: 3.0e-3, warmup: 200, weight_decay: 0.1, lr_min_ratio: 0.01, clip: 1.0}
+distributed: {fsdp_type: full_shard, compile: false, model_dtype: bf16, matmul_allow_tf32: false, tp_size: 1}
+model: {dim: 512, n_layers: 10, n_heads: 8, head_dim: 64, multiple_of: 256, rope_theta: 500000.0, weight_tying: false, max_seqlen: 8448}
+data:
+  root_dir: /path/to/home/AUNet/data
+  sources: {dclm_baseline_1.0_2shards_shuffled: 1.0}
+  batch_size: 6
+  prefetch_size: 256
+  seq_len: 8192
+  n_views: 2
+  load_async: true
+  add_bos: true
+  add_eos: true
+  tokenizer: {name: bytes}
+profiling: {run: false}
+checkpoint: {dump: {every: 5000, keep: 1}, eval: {every: 9999999, keep: 1}}
+logging: {freq: 10}
+async_eval_gpus: null
+eval: null

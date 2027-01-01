@@ -1,0 +1,85 @@
+# 100M AU-Net ENTROPY patching — LOW entropy model (5× Chinchilla), gpu-node 4×A5000 24GB.
+# Budget-ablation: same 100M AU-Net trunk + iso 6.29M bytes/step / 1672 steps as the existing 100M
+# ablation (v1-v6, root_greedy), varying ONLY the entropy model used for boundaries (LOW here).
+# A5000 adaptation: batch 96->4, grad_acc 2->48 (iso 4*4dp*48*8192=6.29M tok/step), compile off.
+# Boundaries computed batched on GPU each train step (entropy_gpu) using the LOW entropy model.
+dump_dir: /path/to/home/AUNet/runs/aunet_100M_entropy_low
+name: "aunet_100M_entropy_low"
+steps: 1672
+grad_acc_steps: 48
+probe_freq: null
+
+seed: 777
+optim:
+    lr: 2.0e-3
+    warmup: 100
+    weight_decay: 0.1
+    lr_min_ratio: 0.01
+    clip: 0.2
+
+distributed:
+    fsdp_type: full_shard
+    compile: false
+    model_dtype: bf16
+    matmul_allow_tf32: true
+    selective_activation_checkpointing: false
+    tp_size: 1
+    compile_cache_size_limit: 16
+
+model:
+    dimensions: [512, 768]
+    layers: [3, 10]
+    head_dims: [64, 128]
+    residuals: [True]
+    sliding_windows: [512, 4096]
+    max_seqlens: [-1, 3200]
+    block:
+        rope_theta: 500000.0
+        multiple_of: 256
+    lambda_level: 0.0
+    pooling_type: simple_indexed_matmul
+    patch_read_delay: 0
+
+data:
+    root_dir: /path/to/home/AUNet/data
+    sources:
+      dclm_baseline_1.0_2shards_shuffled: 1.0
+    batch_size: 4
+    prefetch_size: 128
+    seq_len: 8192
+    n_views: 2
+    load_async: true
+    add_bos: true
+    add_eos: true
+    tokenizer:
+        name: bytes
+    regex:
+        strategy:
+            bpe_br: 1@1
+        bpe_online: true
+        bpe_online_mode: entropy
+        bpe_online_placement: root
+        bpe_context_prefix: 0
+        bpe_online_committed_view: false
+        entropy_model_path: /path/to/home/AUNet/runs/entropy_model/byte_50M_low/checkpoints/0000002300/consolidated
+        entropy_rule: monotonic
+        entropy_theta: 0.6650          # LOW model, noreset (newline_reset=false), 4.5 B/patch
+        entropy_newline_reset: false
+        entropy_gpu: true              # boundaries computed batched on GPU in the train step
+
+profiling:
+  run: false
+checkpoint:
+    dump:
+        every: 836
+        keep: 2
+    eval:
+        every: 9999999
+        keep: 1
+
+logging:
+  freq: 10
+
+async_eval_gpus: null
+eval_milestones: []
+eval: null

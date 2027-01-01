@@ -1,0 +1,14 @@
+# Generation-framed Winogrande (fill-the-blank as binary A/B, shuffled).
+include: _gen_mc_common.yaml
+task: winogrande_gen
+dataset_path: allenai/winogrande
+dataset_name: winogrande_xl
+training_split: train
+validation_split: validation
+process_docs: !function gen_mc_utils.process_winogrande
+filter_list:
+  - name: get-letter
+    filter:
+      - function: regex
+        regex_pattern: "\\b([ABab])\\b"
+      - function: take_first

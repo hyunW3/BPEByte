@@ -1,0 +1,42 @@
+# Shared base for the generation-framed MMLU-Pro subjects.
+# Leading-underscore filename => not registered as a task; pulled in via `include:`
+# by the 14 per-category YAMLs in THIS dir (include resolves relative to the
+# including yaml's own directory, so this file must sit beside them).
+#
+# Fields are REPLICATED from ../_gen_mc_common.yaml (cross-dir relative include is
+# not supported) with MMLU-Pro-specific changes:
+#   * num_fewshot: 5  (MMLU-Pro is conventionally 5-shot)
+#   * fewshot_split: validation  (MMLU-Pro's validation split holds the exemplars)
+# Answer extraction is A-J (MMLU-Pro has up to 10 options).
+dataset_path: TIGER-Lab/MMLU-Pro
+test_split: test
+fewshot_split: validation
+fewshot_config:
+  sampler: first_n
+output_type: generate_until
+target_delimiter: " "          # few-shot exemplars render as "Answer: B"
+num_fewshot: 5
+doc_to_text: "{{q_text}}"
+doc_to_target: "{{q_answer}}"
+generation_kwargs:
+  until:
+    - "\n"
+  do_sample: false
+  temperature: 0.0
+  max_gen_toks: 8
+filter_list:
+  - name: get-letter
+    filter:
+      - function: regex
+        # First STANDALONE letter A-J (either case); \b...\b avoids grabbing a
+        # letter hiding inside prose words like "the answer is C".
+        regex_pattern: "\\b([A-Ja-j])\\b"
+      - function: take_first
+metric_list:
+  - metric: exact_match
+    aggregation: mean
+    higher_is_better: true
+    ignore_case: true
+    ignore_punctuation: true
+metadata:
+  version: 1.0

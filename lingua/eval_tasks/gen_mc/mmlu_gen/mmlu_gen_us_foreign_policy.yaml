@@ -1,0 +1,7 @@
+# Auto-generated generation-framed MMLU subject.
+include: _mmlu_gen_template.yaml
+task: mmlu_gen_us_foreign_policy
+dataset_name: us_foreign_policy
+task_alias: us_foreign_policy
+tag:
+  - mmlu_gen_tasks

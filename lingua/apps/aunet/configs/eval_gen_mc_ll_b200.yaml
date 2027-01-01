@@ -1,0 +1,15 @@
+# Letter-LIKELIHOOD mc_gen for byte models: shuffled lettered template, but scores P(letter|prompt)
+# over A/B/C/D (output_type: multiple_choice -> loglikelihood path) instead of GENERATING the
+# letter. Bypasses BPEByte's broken bt greedy generation; 0-shot. Run: SUITE=ll run_eval_gen_mc.sh {aunet2|bpebyte}
+name: "aunet_gen_mc_ll_eval"
+dump_dir: /path/to/workspace/AUNet/runs/aunet2_1.3B/eval_gen_mc_ll
+harness:
+  log_samples: true
+  include_path: /path/to/workspace/AUNet/lingua/eval_tasks
+  tasks:
+    - hellaswag_gen_ll
+    - arc_easy_gen_ll
+validation: null
+generator:
+  max_tokens: 8192
+  dtype: bf16

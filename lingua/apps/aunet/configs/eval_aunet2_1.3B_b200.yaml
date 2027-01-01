@@ -1,0 +1,26 @@
+# Eval config for AU-Net 2 1.3B (B200 run).
+# Mirrors the `eval:` block of aunet2_1.3B_b200.yaml, hoisted to top level so it
+# maps onto EvalArgs (apps/aunet/eval.py). ckpt_dir is supplied on the CLI by run_eval.sh.
+name: "aunet2_1.3B_b200_eval"
+dump_dir: /path/to/workspace/AUNet/runs/aunet2_1.3B/eval
+harness:
+  # All MCQ here is generation-framed (mc_gen): the model GENERATES the answer letter
+  # (exact_match), choices shuffled per doc. Custom tasks registered via include_path
+  # (parent dir -> recursive scan). Quick default eval = the gen versions of this config's
+  # original scope (hellaswag / arc_easy / BLT noise suite). The COMPLETE mc_gen suite
+  # (mmlu_gen, race_gen, ...) lives in eval_gen_mc_b200.yaml / run_eval_gen_mc.sh.
+  include_path: /path/to/workspace/AUNet/lingua/eval_tasks
+  tasks:
+    - hellaswag_gen
+    - arc_easy_gen
+    # BLT Table 3 robustness suite, generation-framed: sentinel expands to 15 noised
+    # hellaswag_gen variants (5 strategies x {prompt,completion,both}); exact_match.
+    # Aggregates hellaswag_noise_gen_avg + per-strategy means -> results.json.
+    # See apps/aunet/eval_noise_gen.py.
+    - hellaswag_noise_gen
+validation:
+  max_steps: 1000
+generator:
+  # Bumped from 16384: 10-shot byte prompts with long passages (boolq/sciq) are large in bytes.
+  max_tokens: 32768
+  dtype: bf16

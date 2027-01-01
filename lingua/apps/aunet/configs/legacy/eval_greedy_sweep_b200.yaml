@@ -1,0 +1,20 @@
+# Greedy-tokenization sweep on the online byte model: standard MC + FDW, all 4 benchmarks.
+# Run plain (bt) and again with force_online_mode_inplace=greedy to compare. ckpt/dump overridden.
+name: "greedy_sweep_eval"
+dump_dir: /path/to/workspace/AUNet/runs/greedy_sweep
+harness:
+  log_samples: true
+  include_path: /path/to/workspace/AUNet/lingua/eval_tasks
+  tasks:
+    - hellaswag            # standard MC (acc_norm)
+    - arc_easy
+    - boolq
+    - piqa
+    - hellaswag_gen_ll_fdw # first-divergent-word
+    - arc_easy_gen_ll_fdw
+    - piqa_gen_ll_fdw
+    - boolq_gen_ll         # boolq's FDW == P(No)/P(Yes)
+validation: null
+generator:
+  max_tokens: 16384
+  dtype: bf16

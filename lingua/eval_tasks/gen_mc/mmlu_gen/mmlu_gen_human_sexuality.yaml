@@ -1,0 +1,7 @@
+# Auto-generated generation-framed MMLU subject.
+include: _mmlu_gen_template.yaml
+task: mmlu_gen_human_sexuality
+dataset_name: human_sexuality
+task_alias: human_sexuality
+tag:
+  - mmlu_gen_tasks

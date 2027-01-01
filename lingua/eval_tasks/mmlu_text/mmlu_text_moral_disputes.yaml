@@ -1,0 +1,7 @@
+# Auto-generated HellaSwag-style (full-answer-text) MMLU subject.
+include: _mmlu_text_template.yaml
+task: mmlu_text_moral_disputes
+dataset_name: moral_disputes
+task_alias: moral_disputes
+tag:
+  - mmlu_text_tasks

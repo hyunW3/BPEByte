@@ -1,0 +1,45 @@
+dump_dir: /path/to/workspace/AUNet/runs/bpebyte_screen/base
+name: bpebyte_screen_base
+steps: 60000
+grad_acc_steps: 4
+probe_freq: null
+seed: 777
+optim: {lr: 0.00165, warmup: 3333, weight_decay: 0.1, lr_min_ratio: 0.01, clip: 0.2}
+distributed: {fsdp_type: full_shard, compile: true, model_dtype: bf16, matmul_allow_tf32: false,
+  selective_activation_checkpointing: false, tp_size: 1, compile_cache_size_limit: 16}
+model:
+  dimensions: [512, 2048]
+  layers: [3, 25]
+  head_dims: [64, 128]
+  residuals: [true]
+  sliding_windows: [512, 4096]
+  max_seqlens: [-1, 3200]
+  block: {rope_theta: 500000.0, multiple_of: 256}
+  lambda_level: 0.0
+  pooling_type: simple_indexed_matmul
+data:
+  root_dir: /path/to/workspace/AUNet/data
+  sources: {dclm_baseline_1.0_2shards_shuffled: 1.0}
+  batch_size: 12
+  prefetch_size: 1024
+  seq_len: 8192
+  n_views: 2
+  load_async: true
+  add_bos: true
+  add_eos: true
+  tokenizer: {name: bytes}
+  regex:
+    strategy: {bpe_br: 1@1}
+    bpe_tokenizer_path: /path/to/workspace/AUNet/tokenizer/llama3/tokenizer.model
+profiling: {run: false}
+checkpoint:
+  dump: {every: 2000, keep: 1}
+  eval: {every: 9999999, keep: 1}
+logging: {freq: 1}
+async_eval_gpus: null
+eval_milestones: [0.3, 0.6, 0.9, 1.0]
+eval:
+  harness:
+    tasks: [hellaswag, arc_easy]
+  validation: {max_steps: 1000}
+  generator: {max_tokens: 16384, dtype: bf16}

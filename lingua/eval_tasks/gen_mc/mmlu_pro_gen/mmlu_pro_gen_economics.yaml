@@ -1,0 +1,5 @@
+# Generation-framed MMLU-Pro: economics (lettered A-J, shuffled).
+include: _mmlu_pro_gen_template.yaml
+task: mmlu_pro_gen_economics
+task_alias: economics
+process_docs: !function mmlu_pro_gen_utils.process_economics

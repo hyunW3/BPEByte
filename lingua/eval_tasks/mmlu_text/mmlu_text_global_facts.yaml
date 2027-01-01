@@ -1,0 +1,7 @@
+# Auto-generated HellaSwag-style (full-answer-text) MMLU subject.
+include: _mmlu_text_template.yaml
+task: mmlu_text_global_facts
+dataset_name: global_facts
+task_alias: global_facts
+tag:
+  - mmlu_text_tasks

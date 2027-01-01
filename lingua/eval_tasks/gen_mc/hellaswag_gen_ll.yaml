@@ -1,0 +1,23 @@
+# Letter-LIKELIHOOD variant of hellaswag_gen: SAME shuffled lettered template, but instead of
+# GENERATING the answer letter it scores P(letter | prompt) over the option letters and takes
+# argmax (output_type: multiple_choice -> loglikelihood path). Bypasses BPEByte's broken bt
+# greedy generation entirely. Measures letter/symbol MAPPING (distinct from content acc_norm,
+# which scores the ending text). 0-shot.
+task: hellaswag_gen_ll
+dataset_path: Rowan/hellaswag
+dataset_name: null
+output_type: multiple_choice
+training_split: train
+validation_split: validation
+test_split: null
+process_docs: !function gen_mc_utils.process_hellaswag
+doc_to_text: "{{q_text}}"
+doc_to_choice: "{{letters}}"
+doc_to_target: gold
+target_delimiter: " "
+metric_list:
+  - metric: acc
+    aggregation: mean
+    higher_is_better: true
+metadata:
+  version: 1.0

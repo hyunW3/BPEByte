@@ -1,0 +1,76 @@
+# AU-Net2 100M (WORD baseline) at DATA-TO-MODEL RATIO γ=10 / ratio-10 (paper convention).
+# strategy word1 (true word patches, bpe_online=false). Same 100M trunk as the other 100M runs.
+# γ=10 budget: 98.6M × ~46 LLaMa-tok/param × 4.56 B/tok ≈ 21 GB = 3344 steps × 6.29M (4 GPU bs96 ga2).
+# (Our earlier aunet_100M_word run was ratio-20 = 6688 steps / 42 GB / γ≈20; this is the proper γ=10
+# checkpoint so the whole AU-Net ladder is on one isoline: 100M/300M/760M/1.3B all at γ=10.)
+dump_dir: /path/to/workspace/AUNet/runs/cmp_g10/aunet_100M
+name: "aunet_100M_word_g10"
+steps: 3344
+grad_acc_steps: 2
+probe_freq: null
+
+seed: 777
+optim:
+    lr: 2.0e-3
+    warmup: 334
+    weight_decay: 0.1
+    lr_min_ratio: 0.01
+    clip: 0.2
+
+distributed:
+    fsdp_type: full_shard
+    compile: true
+    model_dtype: bf16
+    matmul_allow_tf32: false
+    selective_activation_checkpointing: false
+    tp_size: 1
+    compile_cache_size_limit: 16
+
+model:
+    dimensions: [512, 768]
+    layers: [3, 10]
+    head_dims: [64, 128]
+    residuals: [True]
+    sliding_windows: [512, 4096]
+    max_seqlens: [-1, 3200]
+    block:
+        rope_theta: 500000.0
+        multiple_of: 256
+    lambda_level: 0.0
+    pooling_type: simple_indexed_matmul
+    patch_read_delay: 0
+
+data:
+    root_dir: /path/to/workspace/AUNet/data
+    sources:
+      dclm_baseline_1.0_2shards_shuffled: 1.0
+    batch_size: 96
+    prefetch_size: 128
+    seq_len: 8192
+    n_views: 2
+    load_async: true
+    add_bos: true
+    add_eos: true
+    tokenizer:
+        name: bytes
+    regex:
+        strategy:
+            word1: 1@1
+        bpe_online: false
+
+profiling:
+  run: false
+checkpoint:
+    dump:
+        every: 2000
+        keep: 1
+    eval:
+        every: 9999999
+        keep: 1
+
+logging:
+  freq: 10
+
+async_eval_gpus: null
+eval_milestones: []
+eval: null

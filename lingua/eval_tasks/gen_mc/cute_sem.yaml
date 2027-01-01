@@ -1,0 +1,4 @@
+# CUTE subtask — Semantic similarity: which candidate is more semantically related. See _cute_common.yaml for the shared mechanics.
+include: _cute_common.yaml
+task: cute_sem
+test_split: sem

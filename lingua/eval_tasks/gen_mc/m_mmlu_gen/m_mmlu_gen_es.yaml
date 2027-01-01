@@ -1,0 +1,4 @@
+# Generation-framed multilingual MMLU: es (lettered A-D, shuffled).
+include: _m_mmlu_gen_template.yaml
+dataset_name: es
+task: m_mmlu_gen_es

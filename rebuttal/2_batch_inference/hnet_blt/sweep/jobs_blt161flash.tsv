@@ -1,0 +1,5 @@
+blt161flash_w1_B1_rep1	blt	gattn=flash threshold=1.6093749 B=1 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+blt161flash_w1_B1_rep2	blt	gattn=flash threshold=1.6093749 B=1 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+blt161flash_w1_B1_rep3	blt	gattn=flash threshold=1.6093749 B=1 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+blt161flash_w1_B1_rep4	blt	gattn=flash threshold=1.6093749 B=1 prompt_bytes=3839 stride=8192 steps=256 n_batches=3
+blt161flash_w1_B1_rep5	blt	gattn=flash threshold=1.6093749 B=1 prompt_bytes=3839 stride=8192 steps=256 n_batches=3

@@ -1,0 +1,30 @@
+# CORE (lean) generation-framed MC eval for the byte models — the CRITICAL-PATH gated run.
+# B200 prefix-0 BPEByte training starts right after this (watcher run_online_prefix0_after_mcgen.sh),
+# so this is intentionally just the milestone benchmarks in mc_gen, NOT the full ~98-subtask suite:
+#   hellaswag_gen + arc_easy_gen + the BLT robustness suite (hellaswag_noise_gen -> 15 noised variants).
+# The FULL mc_gen suite (mmlu_gen, mmlu_pro_gen, race/siqa/csqa, m_mmlu, ...) lives in
+# eval_gen_mc_b200.yaml — run THAT later on final checkpoints, off the training critical path.
+# Launched via: SUITE=core bash run_eval_gen_mc.sh {aunet2|bpebyte}  (NPROC defaults to 4 -> NCCL).
+name: "aunet_gen_mc_core_eval"
+dump_dir: /path/to/workspace/AUNet/runs/aunet2_1.3B/eval_gen_mc_core
+harness:
+  log_samples: true
+  include_path: /path/to/workspace/AUNet/lingua/eval_tasks
+  tasks:
+    - hellaswag_gen       # 10-shot (via _gen_mc_common); 8137 B fits the 8192-byte context
+    - arc_easy_gen
+    # hellaswag_noise_gen INTENTIONALLY DROPPED from the gated run: its antspeak/repeat noise
+    # inflates 10-shot prompts well past the byte model's 8192-byte / 3200-patch RoPE limit
+    # (-> device-side assert). It needs low few-shot tuning; run it in the full suite later,
+    # off the training critical path. See eval_noise_gen.py (num_fewshot lowered there).
+validation: null
+generator:
+  # max_tokens = the bt re-prefill path's cache/packing budget; it needs HEADROOM above the
+  # prompt. 8192 (== the model's seq_len) is too tight -> index_copy_ OOB in BPEByte's bt path.
+  # 16384 is the proven value (foreign greedy eval). The separate hard limit is PROMPT LENGTH:
+  # the RoPE tables are sized to 8192 byte / 3200 patch, so prompts must stay < 8192 bytes ->
+  # BPEByte (bt path) is limited to ~5-shot here (10-shot hellaswag ~= 8137 B crashes on long
+  # docs); AU-Net 2 (fast KV-cache path) and Llama tolerate 10-shot. Run BPEByte with
+  # harness.num_fewshot=5.
+  max_tokens: 16384
+  dtype: bf16

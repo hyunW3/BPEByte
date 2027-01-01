@@ -1,0 +1,7 @@
+# Auto-generated generation-framed MMLU subject.
+include: _mmlu_gen_template.yaml
+task: mmlu_gen_abstract_algebra
+dataset_name: abstract_algebra
+task_alias: abstract_algebra
+tag:
+  - mmlu_gen_tasks

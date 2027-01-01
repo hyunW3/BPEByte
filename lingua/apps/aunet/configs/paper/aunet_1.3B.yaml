@@ -1,0 +1,131 @@
+name: aunet2_1.3B_b200
+dump_dir: /path/to/workspace/AUNet/runs/aunet2_1.3B
+seed: 777
+grad_acc_steps: 4
+gc_collect_freq: 1000
+probe_freq: null
+steps: 180000
+data:
+  root_dir: /path/to/workspace/AUNet/data
+  sources:
+    dclm_baseline_1.0_2shards_shuffled: 1.0
+  batch_size: 12
+  seq_len: 8192
+  n_views: 2
+  seed: 42
+  add_bos: true
+  add_eos: true
+  load_async: true
+  prefetch_size: 1024
+  tokenizer:
+    name: bytes
+    path: null
+  regex:
+    strategy:
+      word1: 1@1
+optim:
+  lr: 0.00165
+  weight_decay: 0.1
+  epsilon: 1.0e-08
+  beta1: 0.9
+  beta2: 0.95
+  clip: 0.2
+  scheduler: cosine
+  warmup: 10000
+  lr_min_ratio: 0.01
+  cycle_length: 1.0
+  cosine_theta: 1.0
+  annealing_step: 1000
+  decay_fraction: 0.1
+  exp_factor: 0.5
+model:
+  dimensions:
+  - 512
+  - 2048
+  head_dims:
+  - 64
+  - 128
+  layers:
+  - 3
+  - 25
+  sliding_windows:
+  - 512
+  - 4096
+  max_seqlens:
+  - 8192
+  - 3200
+  residuals:
+  - true
+  block:
+    dim: 512
+    n_layers: 8
+    head_dim: null
+    n_heads: null
+    n_kv_heads: null
+    ffn_dim_multiplier: null
+    multiple_of: 256
+    norm_eps: 1.0e-05
+    rope_theta: 500000.0
+    init_base_std: null
+    init_std_factor: disabled
+    max_seqlen: 1024
+  pooling_type: simple_indexed_matmul
+  seed: 42
+  vocab_size: 258
+  lambda_level: 0.0
+  norm_eps: 1.0e-05
+distributed:
+  dp_shard: 1
+  dp_replicate: 4
+  tp_size: 1
+  selective_activation_checkpointing: false
+  compile: false
+  fsdp_type: full_shard
+  model_dtype: bf16
+  float8_recipe: null
+  float8_filter: layers\.[0-9]+\.
+  matmul_allow_tf32: false
+  detect_anomaly: false
+  compile_cache_size_limit: 16
+  spawn_method: forkserver
+env:
+  MKL_SERVICE_FORCE_INTEL: GNU
+  OMP_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '1'
+  ENABLE_INTRA_NODE_COMM: '0'
+  TORCH_NCCL_AVOID_RECORD_STREAMS: '1'
+  NCCL_IB_TIMEOUT: '22'
+  NCCL_DEBUG: INFO
+  TORCH_NCCL_ASYNC_ERROR_HANDLING: '1'
+checkpoint:
+  dump:
+    every: 2000
+    keep: 1
+  eval:
+    every: 9999999
+    keep: 1
+  path: /path/to/workspace/AUNet/runs/aunet2_1.3B/checkpoints
+  init_ckpt_path: null
+  continue_training_from_init: false
+profiling:
+  run: true
+  trace_folder: profiling
+  mem_warmup: 0
+  mem_steps: 4
+  profile_warmup: 100
+  profile_steps: 4
+logging:
+  freq: 1
+  acc_freq: null
+  wandb: null
+async_eval_gpus: 0
+eval:
+  harness:
+    tasks:
+    - hellaswag
+    - arc_easy
+  validation:
+    max_steps: 1000
+  generator:
+    max_tokens: 16384
+    dtype: bf16

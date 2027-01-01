@@ -1,0 +1,7 @@
+# Auto-generated generation-framed MMLU subject.
+include: _mmlu_gen_template.yaml
+task: mmlu_gen_marketing
+dataset_name: marketing
+task_alias: marketing
+tag:
+  - mmlu_gen_tasks

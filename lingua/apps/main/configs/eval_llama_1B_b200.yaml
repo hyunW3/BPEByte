@@ -1,0 +1,19 @@
+# Eval config for the Llama 1B BPE baseline (B200 run).
+# Mirrors the `eval:` block of llama_1B_b200.yaml, hoisted to top level so it
+# maps onto EvalArgs (apps/main/eval.py). ckpt_dir is supplied on the CLI by run_eval_llama.sh.
+# Downstream tasks match the paper comparison (HellaSwag, ARC-Easy).
+name: "llama_1B_dm10_b200_eval"
+dump_dir: /path/to/workspace/AUNet/runs/llama_1B_dm10/eval
+harness:
+  # All MCQ generation-framed (mc_gen): model emits the answer letter, choices shuffled
+  # per doc; 10-shot via each task's own num_fewshot. Quick default eval = gen versions of
+  # this config's original scope (hellaswag / arc_easy). Full mc_gen suite: eval_gen_mc_*.
+  include_path: /path/to/workspace/AUNet/lingua/eval_tasks
+  tasks:
+    - hellaswag_gen
+    - arc_easy_gen
+validation:
+  max_steps: 1000
+generator:
+  max_tokens: 16384            # token-level model: 10-shot prompts fit comfortably
+  dtype: bf16

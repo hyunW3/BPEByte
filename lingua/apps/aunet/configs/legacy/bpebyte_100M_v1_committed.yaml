@@ -1,0 +1,82 @@
+# ABLATION V1 — "full fix" (exact delayed-masked). 100M / 2.3B tokens (ratio-5).
+# Online byte-trie boundaries (bt, before_root) PLUS the exact committed-patch 3rd data view
+# (regex.bpe_online_committed_view) -> training conditions on the SAME margin-delayed committed
+# patch the streaming decoder gathers (train/gen availability gap = 0). Compare its mc_gen-vs-mc
+# divergence to V2 (same scheme without the fix). See Delayed_mask_training.md / PoC_BPEByte.md.
+# Launch: TMPDIR=/var/tmp torchrun --nproc-per-node 4 -m apps.aunet.train config=apps/aunet/configs/bpebyte_100M_v1_committed.yaml
+dump_dir: /path/to/workspace/AUNet/runs/ablation_100M/v1_committed
+name: "bpebyte_100M_v1_committed"
+steps: 1672
+grad_acc_steps: 2
+probe_freq: null
+
+seed: 777
+optim:
+    lr: 2.0e-3
+    warmup: 100
+    weight_decay: 0.1
+    lr_min_ratio: 0.01
+    clip: 0.2
+
+distributed:
+    fsdp_type: full_shard
+    compile: true
+    model_dtype: bf16
+    matmul_allow_tf32: false
+    selective_activation_checkpointing: false
+    tp_size: 1
+    compile_cache_size_limit: 16
+
+model:
+    dimensions: [512, 768]
+    layers: [3, 10]
+    head_dims: [64, 128]
+    residuals: [True]
+    sliding_windows: [512, 4096]
+    max_seqlens: [-1, 3200]
+    block:
+        rope_theta: 500000.0
+        multiple_of: 256
+    lambda_level: 0.0
+    pooling_type: simple_indexed_matmul
+    patch_read_delay: 0   # V1 uses the EXACT committed_view, not the constant approximation
+
+data:
+    root_dir: /path/to/workspace/AUNet/data
+    sources:
+      dclm_baseline_1.0_2shards_shuffled: 1.0
+    batch_size: 96
+    prefetch_size: 128
+    seq_len: 8192
+    n_views: 2
+    load_async: true
+    add_bos: true
+    add_eos: true
+    tokenizer:
+        name: bytes
+    regex:
+        strategy:
+            bpe_br: 1@1
+        bpe_tokenizer_path: /path/to/workspace/AUNet/tokenizer/llama3/tokenizer.model
+        bpe_online: true
+        bpe_online_mode: bt
+        bpe_online_placement: before_root
+        bpe_context_prefix: 0
+        bpe_online_committed_view: true   # <-- the full fix
+
+profiling:
+  run: false
+checkpoint:
+    dump:
+        every: 836
+        keep: 1
+    eval:
+        every: 9999999
+        keep: 1
+
+logging:
+  freq: 10
+
+async_eval_gpus: null
+eval_milestones: []
+eval: null   # DEFERRED — train only; eval run separately on the saved checkpoint

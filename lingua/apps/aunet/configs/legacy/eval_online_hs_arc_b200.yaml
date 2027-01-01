@@ -1,0 +1,32 @@
+# Focused eval for the BPEByte ONLINE model: HellaSwag + ARC-Easy, each in TWO framings.
+#   *_gen      GENERATE the answer letter via the backtracking online bt loop -> exact_match
+#   *_gen_ll   score P(letter | prompt) over the option letters, argmax -> acc (loglikelihood;
+#              no generation, so it also works if the online decode is flaky)
+# Choices are shuffled per doc (seeded from the stem) to neutralise position bias; the *_gen
+# and *_gen_ll variants share the same shuffled lettered template, so the gap between them is
+# exactly "can the model GENERATE the letter it can already RANK".
+#
+# Driven by eval_bpebyte_online.sh, which overrides ckpt_dir + dump_dir per checkpoint. The
+# bt/online generation path is auto-selected from the model's bpe_* boundary strategy
+# (apps/aunet/eval.py: generate_until -> _generate_until_bt -> generate_online_bt by default;
+# set GEN_MODE=lookahead for lookahead-retokenization decoding instead).
+name: "bpebyte_online_hs_arc_eval"
+dump_dir: /path/to/workspace/AUNet/runs/bpebyte_online_hs_arc_eval
+harness:
+  # No global num_fewshot: the *_gen tasks keep their 10-shot default (_gen_mc_common) and the
+  # *_gen_ll tasks stay 0-shot. HellaSwag/ARC-Easy are short-passage, so 10-shot fits the byte
+  # path's ~8192 B / 3200 patch RoPE budget (unlike boolq/race/mmlu). If a truncation guard
+  # fires on the bt path, lower it on the CLI:  harness.num_fewshot=5
+  log_samples: true          # write per-example prompts+generations for inspection
+  include_path: /path/to/workspace/AUNet/lingua/eval_tasks
+  tasks:
+    # generate-the-letter (exact_match) — disabled; rely on the loglikelihood variants below.
+    # - hellaswag_gen
+    # - arc_easy_gen
+    - hellaswag_gen_ll       # rank-the-letter (loglikelihood acc)
+    - arc_easy_gen_ll
+validation: null
+generator:
+  # 16384 = the bt path's cache/packing budget; 8192 is too tight -> BPEByte index_copy_ OOB.
+  max_tokens: 8192
+  dtype: bf16

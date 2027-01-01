@@ -1,0 +1,4 @@
+# CUTE subtask — Swap word: swap two words in a sentence (sequence manipulation). See _cute_common.yaml for the shared mechanics.
+include: _cute_common.yaml
+task: cute_swap_word
+test_split: swap_word

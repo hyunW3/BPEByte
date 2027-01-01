@@ -1,0 +1,5 @@
+# Generation-framed MMLU-Pro: engineering (lettered A-J, shuffled).
+include: _mmlu_pro_gen_template.yaml
+task: mmlu_pro_gen_engineering
+task_alias: engineering
+process_docs: !function mmlu_pro_gen_utils.process_engineering

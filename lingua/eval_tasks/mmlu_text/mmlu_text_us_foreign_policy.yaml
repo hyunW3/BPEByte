@@ -1,0 +1,7 @@
+# Auto-generated HellaSwag-style (full-answer-text) MMLU subject.
+include: _mmlu_text_template.yaml
+task: mmlu_text_us_foreign_policy
+dataset_name: us_foreign_policy
+task_alias: us_foreign_policy
+tag:
+  - mmlu_text_tasks

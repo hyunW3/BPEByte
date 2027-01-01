@@ -1,0 +1,38 @@
+name: "debug_evals"
+# ckpt_dir: !!CHANGETHIS!!
+# dump_dir: !!CHANGETHIS!!
+generator:
+  max_tokens: 8192
+  dtype: bf16
+  temperature: 1.0
+  top_p: 0.95
+harness:
+  # All MCQ is generation-framed (mc_gen): model emits the answer letter (exact_match),
+  # choices shuffled per doc. Registered via include_path. Generation-native tasks
+  # (nq_open/triviaqa/gsm8k) are unchanged. Per-task num_fewshot: core=10, mmlu families=5.
+  include_path: /path/to/workspace/AUNet/lingua/eval_tasks
+  tasks:
+    # generation-framed MC (replace the loglikelihood versions)
+    - hellaswag_gen
+    - boolq_gen
+    - piqa_gen
+    - social_iqa_gen
+    - winogrande_gen
+    - openbookqa_gen
+    - arc_easy_gen
+    - arc_challenge_gen
+    - race_gen
+    - commonsense_qa_gen
+    - copa_gen
+    - mmlu_gen
+    - mmlu_pro_gen
+    # generation-native tasks (already free-form generation, not MCQ)
+    - task: nq_open
+      num_fewshot: 5
+    - triviaqa
+    - gsm8k
+    # NOTE: bbh left as-is — no generation-framed variant built (many BBH subtasks are
+    # already generate_until CoT). Build a bbh mc_gen separately if a pure-MCQ BBH is needed.
+    - bbh
+validation:
+  max_steps: 1000

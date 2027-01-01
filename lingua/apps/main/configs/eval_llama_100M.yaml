@@ -1,0 +1,16 @@
+# Eval config for the matched 100M Llama (ratio-5) baseline. Mirrors the AU-Net v2_online
+# full-dataset eval so the comparison is apples-to-apples: hellaswag / arc_easy (loglikelihood
+# acc_norm) + the single-letter gen_ll variants. Full dataset (no limit). ckpt_dir on CLI.
+name: "llama_100M_cmp_eval"
+dump_dir: /path/to/workspace/AUNet/runs/cmp_100M/llama_100M/eval
+harness:
+  include_path: /path/to/workspace/AUNet/lingua/eval_tasks/gen_mc
+  tasks:
+    - hellaswag
+    - arc_easy
+    - hellaswag_gen_ll
+    - arc_easy_gen_ll
+validation: null
+generator:
+  max_tokens: 16384
+  dtype: bf16

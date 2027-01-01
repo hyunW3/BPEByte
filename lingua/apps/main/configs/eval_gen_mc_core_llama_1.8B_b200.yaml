@@ -1,0 +1,17 @@
+# CORE (lean) generation-framed MC eval for Llama 1.8B — the CRITICAL-PATH gated run.
+# Just the milestone benchmarks in mc_gen: hellaswag_gen + arc_easy_gen. NO hellaswag_noise_gen
+# (byte path only; apps/main/eval.py has no noise expansion). The FULL mc_gen suite is
+# eval_gen_mc_llama_1.8B_b200.yaml — run it later on final checkpoints, off the training path.
+# Launched via: SUITE=core bash run_eval_gen_mc.sh llama  (NPROC defaults to 4 -> NCCL).
+name: "llama_1.8B_gen_mc_core_eval_b200"
+dump_dir: /path/to/workspace/AUNet/runs/llama_1.8B_paper/eval_gen_mc_core
+harness:
+  log_samples: true
+  include_path: /path/to/workspace/AUNet/lingua/eval_tasks
+  tasks:
+    - hellaswag_gen
+    - arc_easy_gen
+validation: null
+generator:
+  max_tokens: 16384
+  dtype: bf16

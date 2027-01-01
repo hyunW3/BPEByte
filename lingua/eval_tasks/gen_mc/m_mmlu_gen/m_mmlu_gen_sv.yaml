@@ -1,0 +1,4 @@
+# Generation-framed multilingual MMLU: sv (lettered A-D, shuffled).
+include: _m_mmlu_gen_template.yaml
+dataset_name: sv
+task: m_mmlu_gen_sv

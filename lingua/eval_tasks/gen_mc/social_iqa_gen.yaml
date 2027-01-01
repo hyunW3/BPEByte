@@ -1,0 +1,17 @@
+# Generation-framed Social IQa (lettered A-C, shuffled).
+include: _gen_mc_common.yaml
+task: social_iqa_gen
+# allenai/social_i_qa ships a (now-unsupported) loading script; lighteval/siqa is a
+# byte-identical parquet mirror (same context/question/answerA-C/label columns, same splits).
+dataset_path: lighteval/siqa
+dataset_name: null
+training_split: train
+validation_split: validation
+fewshot_split: train
+process_docs: !function extra_mc_utils.process_social_iqa
+filter_list:
+  - name: get-letter
+    filter:
+      - function: regex
+        regex_pattern: "\\b([A-Ca-c])\\b"
+      - function: take_first

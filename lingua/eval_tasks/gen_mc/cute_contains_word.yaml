@@ -1,0 +1,4 @@
+# CUTE subtask — Contains word: does the sentence contain a given word? Yes/No (composition). See _cute_common.yaml for the shared mechanics.
+include: _cute_common.yaml
+task: cute_contains_word
+test_split: contains_word

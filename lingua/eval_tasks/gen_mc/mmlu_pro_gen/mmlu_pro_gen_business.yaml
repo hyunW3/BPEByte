@@ -1,0 +1,5 @@
+# Generation-framed MMLU-Pro: business (lettered A-J, shuffled).
+include: _mmlu_pro_gen_template.yaml
+task: mmlu_pro_gen_business
+task_alias: business
+process_docs: !function mmlu_pro_gen_utils.process_business

@@ -1,0 +1,19 @@
+# First-divergent-word likelihood for ARC-Easy (4-way). See process_arc_fdw / hellaswag_gen_ll_fdw.
+task: arc_easy_gen_ll_fdw
+dataset_path: allenai/ai2_arc
+dataset_name: ARC-Easy
+output_type: multiple_choice
+training_split: train
+validation_split: validation
+test_split: test
+process_docs: !function gen_mc_utils.process_arc_fdw
+doc_to_text: "{{q_text}}"
+doc_to_choice: "{{fdw_choices}}"
+doc_to_target: gold
+target_delimiter: " "
+metric_list:
+  - metric: acc
+    aggregation: mean
+    higher_is_better: true
+metadata:
+  version: 1.0

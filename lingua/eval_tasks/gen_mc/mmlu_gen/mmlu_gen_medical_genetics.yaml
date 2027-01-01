@@ -1,0 +1,7 @@
+# Auto-generated generation-framed MMLU subject.
+include: _mmlu_gen_template.yaml
+task: mmlu_gen_medical_genetics
+dataset_name: medical_genetics
+task_alias: medical_genetics
+tag:
+  - mmlu_gen_tasks

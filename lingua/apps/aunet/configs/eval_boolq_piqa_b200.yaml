@@ -1,0 +1,23 @@
+# BoolQ + PIQA on the 1.3B byte models, BOTH framings in ONE pass (all loglikelihood, no
+# generation -> works on every BPEByte variant):
+#   standard MC        -> boolq, piqa                (built-in lm-eval; acc / acc_norm)
+#   single-token LL    -> boolq_gen_ll, piqa_gen_ll  (custom; P("Yes"/"No") and P(letter); acc)
+# ckpt_dir + dump_dir are overridden per variant on the CLI. include_path registers the custom
+# *_gen_ll tasks (the built-in boolq/piqa need no include_path).
+name: "boolq_piqa_1p3b_eval"
+dump_dir: /path/to/workspace/AUNet/runs/boolq_piqa_eval
+harness:
+  # 0-shot (no global num_fewshot): standard boolq/piqa default to 0-shot acc_norm, and the
+  # *_gen_ll tasks are 0-shot. BoolQ passages are long -> byte path needs the big max_tokens below.
+  log_samples: true
+  include_path: /path/to/workspace/AUNet/lingua/eval_tasks
+  tasks:
+    - boolq           # standard MC (loglikelihood; acc)
+    - piqa            # standard MC (loglikelihood; acc / acc_norm)
+    - boolq_gen_ll    # word-likelihood P("Yes"/"No") (acc)
+    - piqa_gen_ll     # letter-likelihood P(letter) (acc)
+validation: null
+generator:
+  # 16384 byte budget: BoolQ passages are long; 8192 is too tight on the byte path.
+  max_tokens: 16384
+  dtype: bf16

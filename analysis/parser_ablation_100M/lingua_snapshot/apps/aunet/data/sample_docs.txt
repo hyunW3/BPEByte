@@ -1,0 +1,20 @@
+AU-Net is a hierarchical byte-level language model. Instead of a fixed subword vocabulary, it pools
+the byte stream into patches at content-derived boundaries and processes the coarse sequence with a
+deeper trunk. The boundary scheme is the key design choice: word splits, BPE-trie longest-match, or
+the BLT-style entropy rule debugged here.
+
+The entropy rule scores every byte with a small causal byte LM and opens a new patch where the
+next-byte entropy spikes. In the monotonic variant a boundary opens at position t when H(x_t) minus
+H(x_{t-1}) exceeds theta; in the global variant when H(x_t) alone exceeds theta. Position zero is
+always a forced patch start.
+
+def patch_starts(entropies, theta):
+    starts = [0]
+    for t in range(1, len(entropies)):
+        if entropies[t] - entropies[t - 1] > theta:
+            starts.append(t)
+    return starts
+
+Calibration picks theta so the mean bytes-per-patch over a sample equals a target (4.5 here), which
+matches the AU-Net pooling factor. Because bytes-per-patch is a monotone step function of theta, the
+threshold is found exactly by sorting the per-position decision values rather than by search.

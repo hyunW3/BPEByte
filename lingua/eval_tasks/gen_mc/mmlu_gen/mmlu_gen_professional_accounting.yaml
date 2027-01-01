@@ -1,0 +1,7 @@
+# Auto-generated generation-framed MMLU subject.
+include: _mmlu_gen_template.yaml
+task: mmlu_gen_professional_accounting
+dataset_name: professional_accounting
+task_alias: professional_accounting
+tag:
+  - mmlu_gen_tasks

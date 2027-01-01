@@ -1,0 +1,23 @@
+# DEFERRED clean eval for the 100M boundary ablation. Run per variant on its final checkpoint
+# (ckpt_dir + dump_dir overridden on the CLI by run_ablation_eval.sh). Each checkpoint carries its
+# own train_cfg, so generate_until reproduces THAT variant's decode-time boundary scheme
+# (V1/V2 -> bt before_root; V3 -> real-BPE streaming; V4 -> root+greedy). committed_view was
+# training-only, so V1 and V2 decode identically — the mc_gen difference is from training.
+# limit 150 (100-200 range) bounds the per-request online-bt re-prefill cost; the gen-mc tasks
+# already cap generation at max_gen_toks 8 (~20 bytes — only the answer letter is needed).
+name: "ablation_eval"
+harness:
+  include_path: /path/to/workspace/AUNet/lingua/eval_tasks/gen_mc
+  limit: 150
+  tasks:
+    - hellaswag       # mc (loglikelihood, acc_norm)
+    - arc_easy        # mc
+    - hellaswag_gen_ll # gen-framed, single-letter LIKELIHOOD (argmax) — robust at small scale
+    - arc_easy_gen_ll  # gen-framed, single-letter likelihood
+    # hellaswag_gen / arc_easy_gen (generate_until) DROPPED — online variants (v2/v4) hang in the
+    # autoregressive online-boundary decode, blocking results.json entirely. gen_ll covers gen-framing.
+  log_samples: true
+validation: null   # gpu-node has no training *.val.jsonl; skip held-out bpb (harness acc_norm is the headline)
+generator:
+  max_tokens: 16384   # no prompt truncation (model max_seqlen is 8192; eval prompts << that)
+  dtype: bf16

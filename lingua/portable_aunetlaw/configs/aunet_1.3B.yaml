@@ -1,0 +1,53 @@
+# AU-Net (word patching) — 1.3B, AU-NET SCALING-LAW variant.
+# At 1.3B the law and the reproduction COINCIDE (this is the paper's anchor point:
+# C=5e20 -> LR 1.65e-3, global batch 192). Identical to ../portable/bpebyte_rg_1.3B.yaml.
+# Included so the law ladder is complete/self-contained.
+#   law LR 1.65e-3 | global batch 192 seq | steps 180000 (ratio-10, 283B bytes)
+dump_dir: /PATH/TO/OUTPUT/aunetllaw_1.3B           # <- overridden (DUMP_DIR)
+name: aunet_1.3B_aunetlaw
+steps: 180000                                    # ratio-10 @1.3B
+grad_acc_steps: 2                               # <- recomputed to hold global batch 192
+probe_freq: null
+seed: 777
+optim: { lr: 1.65e-3, warmup: 10000, weight_decay: 0.1, lr_min_ratio: 0.01, clip: 0.2 }
+distributed:
+    fsdp_type: full_shard
+    compile: true
+    model_dtype: bf16
+    matmul_allow_tf32: false
+    selective_activation_checkpointing: false
+    tp_size: 1
+    compile_cache_size_limit: 16
+model:
+    dimensions: [512, 2048]
+    layers: [3, 25]
+    head_dims: [64, 128]
+    residuals: [True]
+    sliding_windows: [512, 4096]
+    max_seqlens: [-1, 3200]
+    block: { rope_theta: 500000.0, multiple_of: 256 }
+    lambda_level: 0.0
+    pooling_type: simple_indexed_matmul
+    patch_read_delay: 0
+data:
+    root_dir: /PATH/TO/DATA                     # <- overridden (DATA_ROOT)
+    sources: { dclm_baseline_1.0_2shards_shuffled: 1.0 }
+    batch_size: 24                              # per-GPU; <- overridden (BATCH_PER_GPU)
+    prefetch_size: 128
+    seq_len: 8192
+    n_views: 2
+    load_async: true
+    add_bos: true
+    add_eos: true
+    tokenizer: { name: bytes }
+    regex:
+        strategy: { word1: 1@1 }
+        # AU-Net word patching: whitespace/word boundaries on bytes. No BPE tokenizer needed.
+profiling: { run: false }
+checkpoint:
+    dump: { every: 30000, keep: 1 }
+    eval: { every: 9999999, keep: 1 }
+logging: { freq: 10 }
+async_eval_gpus: null
+eval_milestones: []
+eval: null

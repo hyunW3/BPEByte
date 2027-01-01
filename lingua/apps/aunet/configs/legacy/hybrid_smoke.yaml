@@ -1,0 +1,63 @@
+# GPU smoke for the HYBRID prefill/decode path (P1 offline-root prefill + B1 uniform boundary +
+# greedy/root decode). Tiny model, 1 GPU, compile off, 20 steps. Verifies the dataloader ->
+# hybrid_levels_mask -> fmha forward end-to-end (finite loss). NOT a real run.
+# Launch: CUDA_VISIBLE_DEVICES=0 torchrun --nproc-per-node 1 --master-port 29584 -m apps.aunet.train config=apps/aunet/configs/hybrid_smoke.yaml
+dump_dir: /path/to/workspace/AUNet/runs/_hybrid_smoke
+name: "hybrid_smoke"
+steps: 20
+grad_acc_steps: 1
+probe_freq: null
+seed: 777
+optim: { lr: 1.0e-3, warmup: 5, weight_decay: 0.1, lr_min_ratio: 0.01, clip: 0.2 }
+distributed:
+    fsdp_type: full_shard
+    compile: false
+    model_dtype: bf16
+    matmul_allow_tf32: false
+    selective_activation_checkpointing: false
+    tp_size: 1
+model:
+    dimensions: [256, 512]
+    layers: [2, 4]
+    head_dims: [64, 128]
+    residuals: [True]
+    sliding_windows: [256, 1024]
+    max_seqlens: [-1, 800]
+    block: { rope_theta: 500000.0, multiple_of: 256 }
+    lambda_level: 0.0
+    pooling_type: simple_indexed_matmul
+    patch_read_delay: 0
+data:
+    root_dir: /path/to/workspace/AUNet/data
+    sources: { dclm_baseline_1.0_2shards_shuffled: 1.0 }
+    batch_size: 2
+    prefetch_size: 4
+    seq_len: 2048
+    n_views: 2
+    load_async: true
+    add_bos: true
+    add_eos: true
+    tokenizer: { name: bytes }
+    regex:
+        strategy: { bpe_br: 1@1 }
+        bpe_tokenizer_path: /path/to/workspace/AUNet/tokenizer/llama3/tokenizer.model
+        bpe_online: true
+        bpe_online_mode: greedy
+        bpe_online_placement: root
+        bpe_context_prefix: 0
+        bpe_online_committed_view: false
+        bpe_hybrid: true
+        bpe_hybrid_prefill: offline_root
+        bpe_hybrid_boundary: uniform_full
+        bpe_hybrid_seed: 0
+profiling: { run: false }
+checkpoint:
+    dump: { every: 99999, keep: 1 }
+    eval: { every: 99999, keep: 1 }
+logging: { freq: 1 }
+async_eval_gpus: null
+eval_milestones: []
+eval:
+  harness: { tasks: [] }
+  validation: { max_steps: 1000 }
+  generator: { max_tokens: 8192, dtype: bf16 }

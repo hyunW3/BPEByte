@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper."
+title: "BPEByte: Reusing BPE Vocabulary Priors for Robust Patching in Hierarchical Byte-Level Language Models"
+authors:
+  - family-names: Bae
+    given-names: Hyunwoong
+  - family-names: Kwak
+    given-names: Jihwan
+  - family-names: Moon
+    given-names: Taesup
+year: 2026
+identifiers:
+  - type: other
+    value: "arXiv:2612.49633"
+url: "https://arxiv.org/abs/2612.49633"

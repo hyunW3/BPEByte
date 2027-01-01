@@ -1,0 +1,63 @@
+# BPEByte rg HYBRID (leaf prefill, B3 boundary) — 760M, AU-NET SCALING-LAW variant.
+# offline-BPE before_root (leaf) prefill + online root_greedy decode, boundary B3 = uniform_mid.
+# Budget-MATCHED to the figure's rg-760M main run (bpebyte_root_greedy_760M = 68.9 GB bytes):
+# GB96 * 87585 steps * 8192 = 68.9 GB (NOT the full aunet-law 760M 152 GB — truncated to rg's
+# byte budget so hybrid-vs-rg at 760M is a fair same-data comparison). Same trunk as rg-760M
+# ([512,1536] / [3,24]).  Launch: SCALE=760M MODEL=hybrid ./train_bpebyte_rg.sh
+dump_dir: /PATH/TO/OUTPUT/rghybleaf_760M         # <- overridden (DUMP_DIR)
+name: bpebyte_rg_hybrid_leaf_760M_aunetlaw
+steps: 87585                                      # GB96 * 87585 * 8192 = 68.9 GB == rg-760M budget
+grad_acc_steps: 1                               # <- recomputed to hold global batch 96
+probe_freq: null
+seed: 777
+optim: { lr: 2.3e-3, warmup: 4900, weight_decay: 0.1, lr_min_ratio: 0.01, clip: 0.2 }
+distributed:
+    fsdp_type: full_shard
+    compile: true
+    model_dtype: bf16
+    matmul_allow_tf32: false
+    selective_activation_checkpointing: false
+    tp_size: 1
+    compile_cache_size_limit: 16
+model:
+    dimensions: [512, 1536]
+    layers: [3, 24]
+    head_dims: [64, 128]
+    residuals: [True]
+    sliding_windows: [512, 4096]
+    max_seqlens: [-1, 3200]
+    block: { rope_theta: 500000.0, multiple_of: 256 }
+    lambda_level: 0.0
+    pooling_type: simple_indexed_matmul
+    patch_read_delay: 0
+data:
+    root_dir: /PATH/TO/DATA                     # <- overridden (DATA_ROOT)
+    sources: { dclm_baseline_1.0_2shards_shuffled: 1.0 }
+    batch_size: 24                              # per-GPU; <- overridden (BATCH_PER_GPU)
+    prefetch_size: 128
+    seq_len: 8192
+    n_views: 2
+    load_async: true
+    add_bos: true
+    add_eos: true
+    tokenizer: { name: bytes }
+    regex:
+        strategy: { bpe_br: 1@1 }
+        bpe_tokenizer_path: /PATH/TO/tokenizer.model   # <- overridden (TOKENIZER)
+        bpe_online: true
+        bpe_online_mode: greedy
+        bpe_online_placement: root
+        bpe_context_prefix: 0
+        bpe_online_committed_view: false
+        bpe_hybrid: true
+        bpe_hybrid_prefill: offline_leaf        # offline-BPE before_root (leaf) prefill
+        bpe_hybrid_boundary: uniform_mid        # B3 = (N/3, 2N/3) — best boundary
+        bpe_hybrid_seed: 0
+profiling: { run: false }
+checkpoint:
+    dump: { every: 20000, keep: 1 }
+    eval: { every: 9999999, keep: 1 }
+logging: { freq: 10 }
+async_eval_gpus: null
+eval_milestones: []
+eval: null

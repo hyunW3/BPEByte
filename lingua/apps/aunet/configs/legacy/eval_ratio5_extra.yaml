@@ -1,0 +1,11 @@
+name: "ratio5_extra"
+harness:
+  tasks:
+    - piqa
+    - arc_challenge
+    - boolq
+  log_samples: false
+validation: null
+generator:
+  max_tokens: 4096
+  dtype: bf16

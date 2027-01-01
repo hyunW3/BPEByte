@@ -1,0 +1,4 @@
+# CUTE subtask — Inverse spelling: collapse a space-separated word back into the word (composition). See _cute_common.yaml for the shared mechanics.
+include: _cute_common.yaml
+task: cute_spell_inverse
+test_split: spell_inverse

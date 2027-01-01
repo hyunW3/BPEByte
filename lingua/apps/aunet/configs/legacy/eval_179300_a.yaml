@@ -1,0 +1,19 @@
+# BPEByte final eval A: discriminative tasks (Avg5 + BoolQ). Runs concurrently with B, one GPU each.
+name: "bpebyte_final_a"
+ckpt_dir: /path/to/home/AUNet/runs/bpebyte_br_greedy_root_1.3B_a100x4/checkpoints/0000179300
+dump_dir: /path/to/home/AUNet/runs/bpebyte_br_greedy_root_1.3B_a100x4/stage_0000179300_a
+harness:
+  include_path: /path/to/home/AUNet/lingua/eval_tasks
+  log_samples: true
+  tasks:
+    - hellaswag
+    - arc_easy
+    - arc_challenge
+    - piqa
+    - winogrande
+    - boolq
+validation:
+  max_steps: 1000
+generator:
+  max_tokens: 16384
+  dtype: bf16

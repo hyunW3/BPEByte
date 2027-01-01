@@ -1,0 +1,297 @@
+check_bpebyte_w1_B8	family=bpebyte B=8 prompt_bytes=3839 stride=8192 steps=256 n_batches=1 check=1 timing=0 bucket=paper
+check_aunetwin_w1_B8	family=aunet aunet_boundary=window B=8 prompt_bytes=3839 stride=8192 steps=256 n_batches=1 check=1 timing=0 bucket=paper
+check_llama_w1_B8	family=llama B=8 prompt_bytes=3839 stride=8192 steps=57 n_batches=1 check=1 timing=0
+check_bpebyte_w1_B32	family=bpebyte B=32 prompt_bytes=3839 stride=8192 steps=256 n_batches=1 check=1 timing=0 bucket=paper
+check_aunetwin_w1_B32	family=aunet aunet_boundary=window B=32 prompt_bytes=3839 stride=8192 steps=256 n_batches=1 check=1 timing=0 bucket=paper
+check_llama_w1_B32	family=llama B=32 prompt_bytes=3839 stride=8192 steps=57 n_batches=1 check=1 timing=0
+check_bpebyte_w2_B64	family=bpebyte B=64 prompt_bytes=511 stride=5120 steps=512 n_batches=1 check=1 timing=0 bucket=paper
+check_aunetwin_w2_B64	family=aunet aunet_boundary=window B=64 prompt_bytes=511 stride=5120 steps=512 n_batches=1 check=1 timing=0 bucket=paper
+check_llama_w2_B64	family=llama B=64 prompt_bytes=511 stride=5120 steps=134 n_batches=1 check=1 timing=0
+check_bpebyte_w2_B96	family=bpebyte B=96 prompt_bytes=511 stride=5120 steps=512 n_batches=1 check=1 timing=0 bucket=paper
+check_aunetwin_w2_B96	family=aunet aunet_boundary=window B=96 prompt_bytes=511 stride=5120 steps=512 n_batches=1 check=1 timing=0 bucket=paper
+check_llama_w2_B96	family=llama B=96 prompt_bytes=511 stride=5120 steps=134 n_batches=1 check=1 timing=0
+bpebyte_w1_B1_rep1	family=bpebyte B=1 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+aunetoff_w1_B1_rep1	family=aunet aunet_boundary=official B=1 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+aunetwin_w1_B1_rep1	family=aunet aunet_boundary=window B=1 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+llama_w1_B1_rep1	family=llama B=1 prompt_bytes=3839 stride=8192 steps=57 n_batches=3
+bpebyte_w1_B2_rep1	family=bpebyte B=2 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+aunetoff_w1_B2_rep1	family=aunet aunet_boundary=official B=2 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+aunetwin_w1_B2_rep1	family=aunet aunet_boundary=window B=2 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+llama_w1_B2_rep1	family=llama B=2 prompt_bytes=3839 stride=8192 steps=57 n_batches=3
+bpebyte_w1_B4_rep1	family=bpebyte B=4 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+aunetoff_w1_B4_rep1	family=aunet aunet_boundary=official B=4 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+aunetwin_w1_B4_rep1	family=aunet aunet_boundary=window B=4 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+llama_w1_B4_rep1	family=llama B=4 prompt_bytes=3839 stride=8192 steps=57 n_batches=3
+bpebyte_w1_B8_rep1	family=bpebyte B=8 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+aunetoff_w1_B8_rep1	family=aunet aunet_boundary=official B=8 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+aunetwin_w1_B8_rep1	family=aunet aunet_boundary=window B=8 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+llama_w1_B8_rep1	family=llama B=8 prompt_bytes=3839 stride=8192 steps=57 n_batches=3
+bpebyte_w1_B16_rep1	family=bpebyte B=16 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+aunetoff_w1_B16_rep1	family=aunet aunet_boundary=official B=16 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+aunetwin_w1_B16_rep1	family=aunet aunet_boundary=window B=16 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+llama_w1_B16_rep1	family=llama B=16 prompt_bytes=3839 stride=8192 steps=57 n_batches=3
+bpebyte_w1_B32_rep1	family=bpebyte B=32 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+aunetoff_w1_B32_rep1	family=aunet aunet_boundary=official B=32 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+aunetwin_w1_B32_rep1	family=aunet aunet_boundary=window B=32 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+llama_w1_B32_rep1	family=llama B=32 prompt_bytes=3839 stride=8192 steps=57 n_batches=3
+llama_w1_B64_rep1	family=llama B=64 prompt_bytes=3839 stride=8192 steps=57 n_batches=3
+bpebyte_w2_B1_rep1	family=bpebyte B=1 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetoff_w2_B1_rep1	family=aunet aunet_boundary=official B=1 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetwin_w2_B1_rep1	family=aunet aunet_boundary=window B=1 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+llama_w2_B1_rep1	family=llama B=1 prompt_bytes=511 stride=5120 steps=134 n_batches=3
+bpebyte_w2_B2_rep1	family=bpebyte B=2 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetoff_w2_B2_rep1	family=aunet aunet_boundary=official B=2 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetwin_w2_B2_rep1	family=aunet aunet_boundary=window B=2 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+llama_w2_B2_rep1	family=llama B=2 prompt_bytes=511 stride=5120 steps=134 n_batches=3
+bpebyte_w2_B4_rep1	family=bpebyte B=4 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetoff_w2_B4_rep1	family=aunet aunet_boundary=official B=4 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetwin_w2_B4_rep1	family=aunet aunet_boundary=window B=4 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+llama_w2_B4_rep1	family=llama B=4 prompt_bytes=511 stride=5120 steps=134 n_batches=3
+bpebyte_w2_B8_rep1	family=bpebyte B=8 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetoff_w2_B8_rep1	family=aunet aunet_boundary=official B=8 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetwin_w2_B8_rep1	family=aunet aunet_boundary=window B=8 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+llama_w2_B8_rep1	family=llama B=8 prompt_bytes=511 stride=5120 steps=134 n_batches=3
+bpebyte_w2_B16_rep1	family=bpebyte B=16 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetoff_w2_B16_rep1	family=aunet aunet_boundary=official B=16 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetwin_w2_B16_rep1	family=aunet aunet_boundary=window B=16 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+llama_w2_B16_rep1	family=llama B=16 prompt_bytes=511 stride=5120 steps=134 n_batches=3
+bpebyte_w2_B32_rep1	family=bpebyte B=32 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetoff_w2_B32_rep1	family=aunet aunet_boundary=official B=32 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetwin_w2_B32_rep1	family=aunet aunet_boundary=window B=32 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+llama_w2_B32_rep1	family=llama B=32 prompt_bytes=511 stride=5120 steps=134 n_batches=3
+bpebyte_w2_B64_rep1	family=bpebyte B=64 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetoff_w2_B64_rep1	family=aunet aunet_boundary=official B=64 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetwin_w2_B64_rep1	family=aunet aunet_boundary=window B=64 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+llama_w2_B64_rep1	family=llama B=64 prompt_bytes=511 stride=5120 steps=134 n_batches=3
+bpebyte_w2_B96_rep1	family=bpebyte B=96 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetoff_w2_B96_rep1	family=aunet aunet_boundary=official B=96 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetwin_w2_B96_rep1	family=aunet aunet_boundary=window B=96 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+llama_w2_B96_rep1	family=llama B=96 prompt_bytes=511 stride=5120 steps=134 n_batches=3
+bpebyte_w1_B1_rep2	family=bpebyte B=1 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+aunetoff_w1_B1_rep2	family=aunet aunet_boundary=official B=1 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+aunetwin_w1_B1_rep2	family=aunet aunet_boundary=window B=1 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+llama_w1_B1_rep2	family=llama B=1 prompt_bytes=3839 stride=8192 steps=57 n_batches=3
+bpebyte_w1_B2_rep2	family=bpebyte B=2 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+aunetoff_w1_B2_rep2	family=aunet aunet_boundary=official B=2 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+aunetwin_w1_B2_rep2	family=aunet aunet_boundary=window B=2 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+llama_w1_B2_rep2	family=llama B=2 prompt_bytes=3839 stride=8192 steps=57 n_batches=3
+bpebyte_w1_B4_rep2	family=bpebyte B=4 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+aunetoff_w1_B4_rep2	family=aunet aunet_boundary=official B=4 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+aunetwin_w1_B4_rep2	family=aunet aunet_boundary=window B=4 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+llama_w1_B4_rep2	family=llama B=4 prompt_bytes=3839 stride=8192 steps=57 n_batches=3
+bpebyte_w1_B8_rep2	family=bpebyte B=8 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+aunetoff_w1_B8_rep2	family=aunet aunet_boundary=official B=8 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+aunetwin_w1_B8_rep2	family=aunet aunet_boundary=window B=8 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+llama_w1_B8_rep2	family=llama B=8 prompt_bytes=3839 stride=8192 steps=57 n_batches=3
+bpebyte_w1_B16_rep2	family=bpebyte B=16 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+aunetoff_w1_B16_rep2	family=aunet aunet_boundary=official B=16 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+aunetwin_w1_B16_rep2	family=aunet aunet_boundary=window B=16 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+llama_w1_B16_rep2	family=llama B=16 prompt_bytes=3839 stride=8192 steps=57 n_batches=3
+bpebyte_w1_B32_rep2	family=bpebyte B=32 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+aunetoff_w1_B32_rep2	family=aunet aunet_boundary=official B=32 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+aunetwin_w1_B32_rep2	family=aunet aunet_boundary=window B=32 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+llama_w1_B32_rep2	family=llama B=32 prompt_bytes=3839 stride=8192 steps=57 n_batches=3
+llama_w1_B64_rep2	family=llama B=64 prompt_bytes=3839 stride=8192 steps=57 n_batches=3
+bpebyte_w2_B1_rep2	family=bpebyte B=1 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetoff_w2_B1_rep2	family=aunet aunet_boundary=official B=1 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetwin_w2_B1_rep2	family=aunet aunet_boundary=window B=1 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+llama_w2_B1_rep2	family=llama B=1 prompt_bytes=511 stride=5120 steps=134 n_batches=3
+bpebyte_w2_B2_rep2	family=bpebyte B=2 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetoff_w2_B2_rep2	family=aunet aunet_boundary=official B=2 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetwin_w2_B2_rep2	family=aunet aunet_boundary=window B=2 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+llama_w2_B2_rep2	family=llama B=2 prompt_bytes=511 stride=5120 steps=134 n_batches=3
+bpebyte_w2_B4_rep2	family=bpebyte B=4 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetoff_w2_B4_rep2	family=aunet aunet_boundary=official B=4 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetwin_w2_B4_rep2	family=aunet aunet_boundary=window B=4 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+llama_w2_B4_rep2	family=llama B=4 prompt_bytes=511 stride=5120 steps=134 n_batches=3
+bpebyte_w2_B8_rep2	family=bpebyte B=8 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetoff_w2_B8_rep2	family=aunet aunet_boundary=official B=8 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetwin_w2_B8_rep2	family=aunet aunet_boundary=window B=8 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+llama_w2_B8_rep2	family=llama B=8 prompt_bytes=511 stride=5120 steps=134 n_batches=3
+bpebyte_w2_B16_rep2	family=bpebyte B=16 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetoff_w2_B16_rep2	family=aunet aunet_boundary=official B=16 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetwin_w2_B16_rep2	family=aunet aunet_boundary=window B=16 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+llama_w2_B16_rep2	family=llama B=16 prompt_bytes=511 stride=5120 steps=134 n_batches=3
+bpebyte_w2_B32_rep2	family=bpebyte B=32 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetoff_w2_B32_rep2	family=aunet aunet_boundary=official B=32 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetwin_w2_B32_rep2	family=aunet aunet_boundary=window B=32 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+llama_w2_B32_rep2	family=llama B=32 prompt_bytes=511 stride=5120 steps=134 n_batches=3
+bpebyte_w2_B64_rep2	family=bpebyte B=64 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetoff_w2_B64_rep2	family=aunet aunet_boundary=official B=64 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetwin_w2_B64_rep2	family=aunet aunet_boundary=window B=64 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+llama_w2_B64_rep2	family=llama B=64 prompt_bytes=511 stride=5120 steps=134 n_batches=3
+bpebyte_w2_B96_rep2	family=bpebyte B=96 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetoff_w2_B96_rep2	family=aunet aunet_boundary=official B=96 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetwin_w2_B96_rep2	family=aunet aunet_boundary=window B=96 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+llama_w2_B96_rep2	family=llama B=96 prompt_bytes=511 stride=5120 steps=134 n_batches=3
+bpebyte_w1_B1_rep3	family=bpebyte B=1 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+aunetoff_w1_B1_rep3	family=aunet aunet_boundary=official B=1 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+aunetwin_w1_B1_rep3	family=aunet aunet_boundary=window B=1 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+llama_w1_B1_rep3	family=llama B=1 prompt_bytes=3839 stride=8192 steps=57 n_batches=3
+bpebyte_w1_B2_rep3	family=bpebyte B=2 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+aunetoff_w1_B2_rep3	family=aunet aunet_boundary=official B=2 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+aunetwin_w1_B2_rep3	family=aunet aunet_boundary=window B=2 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+llama_w1_B2_rep3	family=llama B=2 prompt_bytes=3839 stride=8192 steps=57 n_batches=3
+bpebyte_w1_B4_rep3	family=bpebyte B=4 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+aunetoff_w1_B4_rep3	family=aunet aunet_boundary=official B=4 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+aunetwin_w1_B4_rep3	family=aunet aunet_boundary=window B=4 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+llama_w1_B4_rep3	family=llama B=4 prompt_bytes=3839 stride=8192 steps=57 n_batches=3
+bpebyte_w1_B8_rep3	family=bpebyte B=8 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+aunetoff_w1_B8_rep3	family=aunet aunet_boundary=official B=8 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+aunetwin_w1_B8_rep3	family=aunet aunet_boundary=window B=8 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+llama_w1_B8_rep3	family=llama B=8 prompt_bytes=3839 stride=8192 steps=57 n_batches=3
+bpebyte_w1_B16_rep3	family=bpebyte B=16 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+aunetoff_w1_B16_rep3	family=aunet aunet_boundary=official B=16 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+aunetwin_w1_B16_rep3	family=aunet aunet_boundary=window B=16 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+llama_w1_B16_rep3	family=llama B=16 prompt_bytes=3839 stride=8192 steps=57 n_batches=3
+bpebyte_w1_B32_rep3	family=bpebyte B=32 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+aunetoff_w1_B32_rep3	family=aunet aunet_boundary=official B=32 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+aunetwin_w1_B32_rep3	family=aunet aunet_boundary=window B=32 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+llama_w1_B32_rep3	family=llama B=32 prompt_bytes=3839 stride=8192 steps=57 n_batches=3
+llama_w1_B64_rep3	family=llama B=64 prompt_bytes=3839 stride=8192 steps=57 n_batches=3
+bpebyte_w2_B1_rep3	family=bpebyte B=1 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetoff_w2_B1_rep3	family=aunet aunet_boundary=official B=1 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetwin_w2_B1_rep3	family=aunet aunet_boundary=window B=1 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+llama_w2_B1_rep3	family=llama B=1 prompt_bytes=511 stride=5120 steps=134 n_batches=3
+bpebyte_w2_B2_rep3	family=bpebyte B=2 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetoff_w2_B2_rep3	family=aunet aunet_boundary=official B=2 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetwin_w2_B2_rep3	family=aunet aunet_boundary=window B=2 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+llama_w2_B2_rep3	family=llama B=2 prompt_bytes=511 stride=5120 steps=134 n_batches=3
+bpebyte_w2_B4_rep3	family=bpebyte B=4 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetoff_w2_B4_rep3	family=aunet aunet_boundary=official B=4 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetwin_w2_B4_rep3	family=aunet aunet_boundary=window B=4 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+llama_w2_B4_rep3	family=llama B=4 prompt_bytes=511 stride=5120 steps=134 n_batches=3
+bpebyte_w2_B8_rep3	family=bpebyte B=8 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetoff_w2_B8_rep3	family=aunet aunet_boundary=official B=8 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetwin_w2_B8_rep3	family=aunet aunet_boundary=window B=8 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+llama_w2_B8_rep3	family=llama B=8 prompt_bytes=511 stride=5120 steps=134 n_batches=3
+bpebyte_w2_B16_rep3	family=bpebyte B=16 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetoff_w2_B16_rep3	family=aunet aunet_boundary=official B=16 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetwin_w2_B16_rep3	family=aunet aunet_boundary=window B=16 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+llama_w2_B16_rep3	family=llama B=16 prompt_bytes=511 stride=5120 steps=134 n_batches=3
+bpebyte_w2_B32_rep3	family=bpebyte B=32 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetoff_w2_B32_rep3	family=aunet aunet_boundary=official B=32 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetwin_w2_B32_rep3	family=aunet aunet_boundary=window B=32 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+llama_w2_B32_rep3	family=llama B=32 prompt_bytes=511 stride=5120 steps=134 n_batches=3
+bpebyte_w2_B64_rep3	family=bpebyte B=64 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetoff_w2_B64_rep3	family=aunet aunet_boundary=official B=64 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetwin_w2_B64_rep3	family=aunet aunet_boundary=window B=64 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+llama_w2_B64_rep3	family=llama B=64 prompt_bytes=511 stride=5120 steps=134 n_batches=3
+bpebyte_w2_B96_rep3	family=bpebyte B=96 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetoff_w2_B96_rep3	family=aunet aunet_boundary=official B=96 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetwin_w2_B96_rep3	family=aunet aunet_boundary=window B=96 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+llama_w2_B96_rep3	family=llama B=96 prompt_bytes=511 stride=5120 steps=134 n_batches=3
+bpebyte_w1_B1_rep4	family=bpebyte B=1 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+aunetoff_w1_B1_rep4	family=aunet aunet_boundary=official B=1 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+aunetwin_w1_B1_rep4	family=aunet aunet_boundary=window B=1 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+llama_w1_B1_rep4	family=llama B=1 prompt_bytes=3839 stride=8192 steps=57 n_batches=3
+bpebyte_w1_B2_rep4	family=bpebyte B=2 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+aunetoff_w1_B2_rep4	family=aunet aunet_boundary=official B=2 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+aunetwin_w1_B2_rep4	family=aunet aunet_boundary=window B=2 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+llama_w1_B2_rep4	family=llama B=2 prompt_bytes=3839 stride=8192 steps=57 n_batches=3
+bpebyte_w1_B4_rep4	family=bpebyte B=4 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+aunetoff_w1_B4_rep4	family=aunet aunet_boundary=official B=4 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+aunetwin_w1_B4_rep4	family=aunet aunet_boundary=window B=4 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+llama_w1_B4_rep4	family=llama B=4 prompt_bytes=3839 stride=8192 steps=57 n_batches=3
+bpebyte_w1_B8_rep4	family=bpebyte B=8 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+aunetoff_w1_B8_rep4	family=aunet aunet_boundary=official B=8 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+aunetwin_w1_B8_rep4	family=aunet aunet_boundary=window B=8 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+llama_w1_B8_rep4	family=llama B=8 prompt_bytes=3839 stride=8192 steps=57 n_batches=3
+bpebyte_w1_B16_rep4	family=bpebyte B=16 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+aunetoff_w1_B16_rep4	family=aunet aunet_boundary=official B=16 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+aunetwin_w1_B16_rep4	family=aunet aunet_boundary=window B=16 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+llama_w1_B16_rep4	family=llama B=16 prompt_bytes=3839 stride=8192 steps=57 n_batches=3
+bpebyte_w1_B32_rep4	family=bpebyte B=32 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+aunetoff_w1_B32_rep4	family=aunet aunet_boundary=official B=32 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+aunetwin_w1_B32_rep4	family=aunet aunet_boundary=window B=32 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+llama_w1_B32_rep4	family=llama B=32 prompt_bytes=3839 stride=8192 steps=57 n_batches=3
+llama_w1_B64_rep4	family=llama B=64 prompt_bytes=3839 stride=8192 steps=57 n_batches=3
+bpebyte_w2_B1_rep4	family=bpebyte B=1 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetoff_w2_B1_rep4	family=aunet aunet_boundary=official B=1 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetwin_w2_B1_rep4	family=aunet aunet_boundary=window B=1 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+llama_w2_B1_rep4	family=llama B=1 prompt_bytes=511 stride=5120 steps=134 n_batches=3
+bpebyte_w2_B2_rep4	family=bpebyte B=2 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetoff_w2_B2_rep4	family=aunet aunet_boundary=official B=2 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetwin_w2_B2_rep4	family=aunet aunet_boundary=window B=2 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+llama_w2_B2_rep4	family=llama B=2 prompt_bytes=511 stride=5120 steps=134 n_batches=3
+bpebyte_w2_B4_rep4	family=bpebyte B=4 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetoff_w2_B4_rep4	family=aunet aunet_boundary=official B=4 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetwin_w2_B4_rep4	family=aunet aunet_boundary=window B=4 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+llama_w2_B4_rep4	family=llama B=4 prompt_bytes=511 stride=5120 steps=134 n_batches=3
+bpebyte_w2_B8_rep4	family=bpebyte B=8 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetoff_w2_B8_rep4	family=aunet aunet_boundary=official B=8 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetwin_w2_B8_rep4	family=aunet aunet_boundary=window B=8 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+llama_w2_B8_rep4	family=llama B=8 prompt_bytes=511 stride=5120 steps=134 n_batches=3
+bpebyte_w2_B16_rep4	family=bpebyte B=16 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetoff_w2_B16_rep4	family=aunet aunet_boundary=official B=16 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetwin_w2_B16_rep4	family=aunet aunet_boundary=window B=16 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+llama_w2_B16_rep4	family=llama B=16 prompt_bytes=511 stride=5120 steps=134 n_batches=3
+bpebyte_w2_B32_rep4	family=bpebyte B=32 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetoff_w2_B32_rep4	family=aunet aunet_boundary=official B=32 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetwin_w2_B32_rep4	family=aunet aunet_boundary=window B=32 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+llama_w2_B32_rep4	family=llama B=32 prompt_bytes=511 stride=5120 steps=134 n_batches=3
+bpebyte_w2_B64_rep4	family=bpebyte B=64 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetoff_w2_B64_rep4	family=aunet aunet_boundary=official B=64 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetwin_w2_B64_rep4	family=aunet aunet_boundary=window B=64 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+llama_w2_B64_rep4	family=llama B=64 prompt_bytes=511 stride=5120 steps=134 n_batches=3
+bpebyte_w2_B96_rep4	family=bpebyte B=96 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetoff_w2_B96_rep4	family=aunet aunet_boundary=official B=96 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetwin_w2_B96_rep4	family=aunet aunet_boundary=window B=96 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+llama_w2_B96_rep4	family=llama B=96 prompt_bytes=511 stride=5120 steps=134 n_batches=3
+bpebyte_w1_B1_rep5	family=bpebyte B=1 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+aunetoff_w1_B1_rep5	family=aunet aunet_boundary=official B=1 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+aunetwin_w1_B1_rep5	family=aunet aunet_boundary=window B=1 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+llama_w1_B1_rep5	family=llama B=1 prompt_bytes=3839 stride=8192 steps=57 n_batches=3
+bpebyte_w1_B2_rep5	family=bpebyte B=2 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+aunetoff_w1_B2_rep5	family=aunet aunet_boundary=official B=2 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+aunetwin_w1_B2_rep5	family=aunet aunet_boundary=window B=2 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+llama_w1_B2_rep5	family=llama B=2 prompt_bytes=3839 stride=8192 steps=57 n_batches=3
+bpebyte_w1_B4_rep5	family=bpebyte B=4 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+aunetoff_w1_B4_rep5	family=aunet aunet_boundary=official B=4 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+aunetwin_w1_B4_rep5	family=aunet aunet_boundary=window B=4 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+llama_w1_B4_rep5	family=llama B=4 prompt_bytes=3839 stride=8192 steps=57 n_batches=3
+bpebyte_w1_B8_rep5	family=bpebyte B=8 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+aunetoff_w1_B8_rep5	family=aunet aunet_boundary=official B=8 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+aunetwin_w1_B8_rep5	family=aunet aunet_boundary=window B=8 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+llama_w1_B8_rep5	family=llama B=8 prompt_bytes=3839 stride=8192 steps=57 n_batches=3
+bpebyte_w1_B16_rep5	family=bpebyte B=16 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+aunetoff_w1_B16_rep5	family=aunet aunet_boundary=official B=16 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+aunetwin_w1_B16_rep5	family=aunet aunet_boundary=window B=16 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+llama_w1_B16_rep5	family=llama B=16 prompt_bytes=3839 stride=8192 steps=57 n_batches=3
+bpebyte_w1_B32_rep5	family=bpebyte B=32 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+aunetoff_w1_B32_rep5	family=aunet aunet_boundary=official B=32 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+aunetwin_w1_B32_rep5	family=aunet aunet_boundary=window B=32 prompt_bytes=3839 stride=8192 steps=256 n_batches=3 bucket=paper
+llama_w1_B32_rep5	family=llama B=32 prompt_bytes=3839 stride=8192 steps=57 n_batches=3
+llama_w1_B64_rep5	family=llama B=64 prompt_bytes=3839 stride=8192 steps=57 n_batches=3
+bpebyte_w2_B1_rep5	family=bpebyte B=1 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetoff_w2_B1_rep5	family=aunet aunet_boundary=official B=1 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetwin_w2_B1_rep5	family=aunet aunet_boundary=window B=1 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+llama_w2_B1_rep5	family=llama B=1 prompt_bytes=511 stride=5120 steps=134 n_batches=3
+bpebyte_w2_B2_rep5	family=bpebyte B=2 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetoff_w2_B2_rep5	family=aunet aunet_boundary=official B=2 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetwin_w2_B2_rep5	family=aunet aunet_boundary=window B=2 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+llama_w2_B2_rep5	family=llama B=2 prompt_bytes=511 stride=5120 steps=134 n_batches=3
+bpebyte_w2_B4_rep5	family=bpebyte B=4 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetoff_w2_B4_rep5	family=aunet aunet_boundary=official B=4 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetwin_w2_B4_rep5	family=aunet aunet_boundary=window B=4 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+llama_w2_B4_rep5	family=llama B=4 prompt_bytes=511 stride=5120 steps=134 n_batches=3
+bpebyte_w2_B8_rep5	family=bpebyte B=8 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetoff_w2_B8_rep5	family=aunet aunet_boundary=official B=8 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetwin_w2_B8_rep5	family=aunet aunet_boundary=window B=8 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+llama_w2_B8_rep5	family=llama B=8 prompt_bytes=511 stride=5120 steps=134 n_batches=3
+bpebyte_w2_B16_rep5	family=bpebyte B=16 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetoff_w2_B16_rep5	family=aunet aunet_boundary=official B=16 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetwin_w2_B16_rep5	family=aunet aunet_boundary=window B=16 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+llama_w2_B16_rep5	family=llama B=16 prompt_bytes=511 stride=5120 steps=134 n_batches=3
+bpebyte_w2_B32_rep5	family=bpebyte B=32 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetoff_w2_B32_rep5	family=aunet aunet_boundary=official B=32 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetwin_w2_B32_rep5	family=aunet aunet_boundary=window B=32 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+llama_w2_B32_rep5	family=llama B=32 prompt_bytes=511 stride=5120 steps=134 n_batches=3
+bpebyte_w2_B64_rep5	family=bpebyte B=64 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetoff_w2_B64_rep5	family=aunet aunet_boundary=official B=64 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetwin_w2_B64_rep5	family=aunet aunet_boundary=window B=64 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+llama_w2_B64_rep5	family=llama B=64 prompt_bytes=511 stride=5120 steps=134 n_batches=3
+bpebyte_w2_B96_rep5	family=bpebyte B=96 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetoff_w2_B96_rep5	family=aunet aunet_boundary=official B=96 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+aunetwin_w2_B96_rep5	family=aunet aunet_boundary=window B=96 prompt_bytes=511 stride=5120 steps=512 n_batches=3 bucket=paper
+llama_w2_B96_rep5	family=llama B=96 prompt_bytes=511 stride=5120 steps=134 n_batches=3

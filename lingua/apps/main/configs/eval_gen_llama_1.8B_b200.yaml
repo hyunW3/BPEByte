@@ -1,0 +1,45 @@
+# Generation-based eval for Llama 1.8B BPE transformer, RUN ON THE LOCAL B200 NODE.
+# Same task set as eval_gen_aunet_b200.yaml / eval_gen_llama_1.8B_a100.yaml so the three
+# models are directly comparable. The checkpoint is trained on gpu-node (8xA100), then
+# CONSOLIDATED on that host and the small consolidated/ dir is copied here (see
+# monitor_llama_eval_b200.sh). The consolidated params.json carries the REMOTE tokenizer
+# path (/path/to/home/...), so the monitor rewrites it to the B200 path before this runs.
+# Token-level model: max_gen_toks maps 1:1 to generated tokens (apps/main/eval.py).
+name: "llama_1.8B_gen_eval_b200"
+dump_dir: /path/to/workspace/AUNet/runs/llama_1.8B_paper/eval_gen
+harness:
+  # lm-eval 4.x breaks the {task:..., num_fewshot:...} dict form (nulls dataset_path); use
+  # PLAIN STRINGS + global num_fewshot. m_mmlu loads as parquet (no dataset_kwargs needed).
+  num_fewshot: 5
+  log_samples: true
+  # Custom FLORES-200 X->en tasks (gated; the B200 host already has the HF token cached).
+  include_path: /path/to/workspace/AUNet/lingua/eval_tasks
+  tasks:
+    - nq_open
+    - triviaqa
+    - gsm8k
+    # string manipulation (generate_until, EM) — BIG-Bench word sorting (1900-example fewshot
+    # pool, so it works at 5-shot; the BBH variant has only 3 exemplars).
+    - bigbench_word_sorting_generate_until
+    # translation (generate_until, BLEU/chrF) — WMT + FLORES-200 X->en
+    - wmt16-de-en
+    - wmt14-fr-en
+    - flores_de-en
+    - flores_fr-en
+    - flores_es-en
+    - flores_it-en
+    - flores_nl-en
+    - mgsm_direct_de
+    - mgsm_direct_fr
+    - mgsm_direct_es
+    - m_mmlu_gen_de
+    - m_mmlu_gen_nl
+    - m_mmlu_gen_sv
+    - m_mmlu_gen_fr
+    - m_mmlu_gen_it
+    - m_mmlu_gen_es
+    - m_mmlu_gen_pt
+validation: null
+generator:
+  max_tokens: 16384
+  dtype: bf16

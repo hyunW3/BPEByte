@@ -1,0 +1,4 @@
+# CUTE subtask — Orthographic similarity: which candidate is closer in Levenshtein distance. See _cute_common.yaml for the shared mechanics.
+include: _cute_common.yaml
+task: cute_orth
+test_split: orth

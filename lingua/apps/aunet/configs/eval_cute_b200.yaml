@@ -1,0 +1,30 @@
+# CUTE character-understanding eval — the character-awareness half of BLT Table 3
+# (Edman et al. 2024, leukas/cute). Run through apps.aunet.eval; override dump_dir +
+# ckpt_dir on the CLI per model (AU-Net 2 / BPEByte / Llama).
+#
+# The `cute` sentinel expands (apps/aunet/eval.py:expand_cute_tasks) into the 14
+# cute_<split> tasks defined in lingua/eval_tasks/gen_mc/cute_*.yaml. Each is a
+# generate_until task: the model is given the SELF-CONTAINED CUTE prompt (its own
+# in-context demos + a `Question:` line), generates the answer, and the quoted span
+# is exact_match scored. After evaluation, summarize_cute injects cute_avg plus the
+# three CUTE category means (cute_composition / cute_orthographic / cute_sequence).
+#
+# Heavy: 14 subtasks x 1000 generations = 14k generate_until requests. On the byte
+# models (esp. BPEByte bt decode) this is slow; cap with harness.limit for a smoke
+# run. Answers are short (<=~30 bytes), so max_gen_toks=32 (see _cute_common.yaml).
+name: "aunet_cute_eval"
+dump_dir: /path/to/workspace/AUNet/runs/aunet2_1.3B/eval_cute
+harness:
+  # CUTE prompts are self-contained (their own in-context demos); the tasks pin
+  # num_fewshot: 0, so no global few-shot is set here.
+  log_samples: true          # write per-example prompts+generations for inspection
+  include_path: /path/to/workspace/AUNet/lingua/eval_tasks
+  tasks:
+    - cute                   # -> 14 cute_<split> tasks + cute_avg / per-group rows
+  # limit: 50                # uncomment for a fast smoke run (50 docs/subtask)
+validation: null
+generator:
+  # CUTE prompts are short (a few in-context demos), so the 8192-byte / 3200-patch
+  # RoPE limit of the byte models is comfortable here, unlike the long-passage MC tasks.
+  max_tokens: 16384
+  dtype: bf16

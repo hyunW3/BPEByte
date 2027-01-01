@@ -1,0 +1,7 @@
+# Auto-generated generation-framed MMLU subject.
+include: _mmlu_gen_template.yaml
+task: mmlu_gen_clinical_knowledge
+dataset_name: clinical_knowledge
+task_alias: clinical_knowledge
+tag:
+  - mmlu_gen_tasks

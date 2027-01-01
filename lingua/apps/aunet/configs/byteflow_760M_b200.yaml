@@ -1,0 +1,97 @@
+# ByteFlow (coding-rate chunking) @ 760M on 4x B200 — matched partner to bpebyte_root_greedy_760M_b200.yaml
+# + aunet2_760M_b200.yaml + llama_760M_b200.yaml. Same backbone (trunk dim 1536/24L, byte enc/dec 512/3+3L),
+# same iso-text Chinchilla budget (~69B bytes, 29200 steps). ONLY difference vs the BPEByte partner:
+# boundaries are computed MODEL-SIDE from encoder hidden states (model.coding_rate), not the byte-trie.
+# The data-side `regex` is a cheap whitespace placeholder (ignored). See coding_rate.py + plan_byteflow.md.
+# Launch: TMPDIR=/var/tmp torchrun --nproc-per-node 4 -m apps.aunet.train config=apps/aunet/configs/byteflow_760M_b200.yaml
+dump_dir: /path/to/workspace/AUNet/runs/byteflow_760M
+name: "byteflow_760M_b200"
+steps: 29200
+grad_acc_steps: 6
+probe_freq: null
+
+seed: 777
+optim:
+    lr: 1.65e-3
+    warmup: 2920
+    weight_decay: 0.1
+    lr_min_ratio: 0.01
+    clip: 0.2
+
+distributed:
+    fsdp_type: full_shard
+    compile: true
+    model_dtype: bf16
+    matmul_allow_tf32: false
+    selective_activation_checkpointing: false
+    tp_size: 1
+    compile_cache_size_limit: 16
+
+model:
+    dimensions: [512, 1536]
+    layers: [3, 24]
+    head_dims: [64, 128]
+    residuals: [True]
+    sliding_windows: [512, 4096]
+    max_seqlens: [-1, 3200]
+    block:
+        rope_theta: 500000.0
+        multiple_of: 256
+    lambda_level: 0.0
+    pooling_type: simple_indexed_matmul
+    patch_read_delay: 0
+    coding_rate:
+        enabled: true
+        mode: global_topk          # paper Global Top-K (main); K from topk or target_ratio
+        target_ratio: 4.5
+        eps2: 0.5
+        window: 2048               # sliding-window L (sliding_topk only; paper L=2048)
+
+data:
+    root_dir: /path/to/workspace/AUNet/data
+    sources:
+      dclm_baseline_1.0_2shards_shuffled: 1.0
+    batch_size: 12
+    prefetch_size: 1024
+    seq_len: 8192
+    n_views: 2
+    load_async: true
+    add_bos: true
+    add_eos: true
+    tokenizer:
+        name: bytes
+    regex:
+        strategy:
+            word1: 1@1            # CHEAP placeholder; level_mask overwritten by model.coding_rate
+
+profiling:
+  run: true
+  mem_warmup: 0
+  mem_steps: 4
+  profile_warmup: 100
+  profile_steps: 4
+checkpoint:
+    dump:
+        every: 4000
+        keep: 2
+    eval:
+        every: 9999999
+        keep: 1
+
+logging:
+  freq: 1
+
+async_eval_gpus: null
+eval_milestones: [0.30, 0.60, 0.90, 1.0]
+eval:
+  harness:
+    include_path: /path/to/workspace/AUNet/lingua/eval_tasks
+    tasks:
+      - hellaswag
+      - arc_easy
+    limit: 500
+  validation:
+    max_steps: 1000
+  generator:
+    max_tokens: 16384
+    dtype: bf16

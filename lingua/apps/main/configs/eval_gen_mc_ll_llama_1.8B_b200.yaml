@@ -1,0 +1,13 @@
+# Letter-LIKELIHOOD mc_gen for Llama 1.8B (score P(letter|prompt), multiple_choice/loglikelihood). 0-shot.
+name: "llama_1.8B_gen_mc_ll_eval"
+dump_dir: /path/to/workspace/AUNet/runs/llama_1.8B_paper/eval_gen_mc_ll
+harness:
+  log_samples: true
+  include_path: /path/to/workspace/AUNet/lingua/eval_tasks
+  tasks:
+    - hellaswag_gen_ll
+    - arc_easy_gen_ll
+validation: null
+generator:
+  max_tokens: 16384
+  dtype: bf16

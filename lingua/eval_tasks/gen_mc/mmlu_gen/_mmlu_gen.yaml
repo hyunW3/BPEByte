@@ -1,0 +1,12 @@
+# Group resolving to all 57 generation-framed MMLU subjects (via the
+# `mmlu_gen` tag on each subject yaml). Reports a size-weighted aggregate
+# exact_match, mirroring stock mmlu's size-weighted acc aggregation.
+group: mmlu_gen
+task:
+  - mmlu_gen_tasks
+aggregate_metric_list:
+  - metric: exact_match
+    aggregation: mean
+    weight_by_size: true
+metadata:
+  version: 1.0

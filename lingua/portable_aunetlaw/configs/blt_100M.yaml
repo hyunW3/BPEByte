@@ -1,0 +1,77 @@
+# BLT / entropy patching — 100M, AU-NET SCALING-LAW variant.
+# Matched partner to aunet_100M.yaml / bpebyte_rg_100M.yaml / byteflow_100M.yaml in this bundle: SAME
+# backbone + AU-Net law recipe (Videau et al. 2025 §2.3: BSZ∝C^0.321, LR∝C^-0.176, anchored to the
+# paper's 1.3B point) — LR 3.4e-3, global batch 48 seq. The ONLY difference vs the siblings is the
+# boundary rule: patch starts come from a small causal byte-LM's next-byte entropy (BLT, arXiv:2412.09871)
+# — a new patch begins where entropy spikes (monotonic rule dH>θ). Leak-free + causal (H(x_t)=f(x_<t),
+# placement=root). NO BPE tokenizer needed. See lingua/apps/aunet/data/entropy_patch.py + plans/plan_entropy_patching.md.
+#
+# Two entropy-model sources (selected by the launcher, ENTROPY=low|blt):
+#   low : low-TRAINED byte_50M (5× Chinchilla, 2300 steps)  -> θ=0.665 (monotonic, 4.5 B/patch, calibrated)
+#   blt : PRETRAINED facebook/blt-entropy (dim768/14L)       -> θ auto-calibrated by the launcher (4.5 B/patch)
+# Defaults below = the `low` variant so the config runs standalone; train_blt.sh overrides for `blt`.
+#
+# Budget: DATA-TO-MODEL RATIO γ = 10.4 — anchored to the paper's 1.3B γ10 point (60B LLaMa-tok ≈ 273 GB);
+#   the whole AU-Net-law ladder trains at 213.4 bytes/param (1.3B = 283 GB = 62.25B tok = 1.04 × γ10).
+#   N = 98,591,488 params → γ10.4 = 213.4 bytes/param = 21.04 GB.
+#   global batch 48 seq × 8192 = 393,216 bytes/step → 53504 steps (= same 21.04 GB as the batch-768
+#   ad-hoc budget, 3344 steps × 768). law LR 3.4e-3 | global batch 48 seq | steps 53504 (= ratio-10.4)
+# Machine paths + batch split injected by the launcher (DUMP_DIR / DATA_ROOT / BATCH_PER_GPU / entropy_*).
+dump_dir: /PATH/TO/OUTPUT/bltlaw_100M             # <- overridden (DUMP_DIR)
+name: blt_100M_aunetlaw
+steps: 53504                                     # ratio-10.4 budget @ global batch 48
+grad_acc_steps: 1                               # <- recomputed to hold global batch 48
+probe_freq: null
+seed: 777
+optim: { lr: 3.4e-3, warmup: 3000, weight_decay: 0.1, lr_min_ratio: 0.01, clip: 0.2 }
+distributed:
+    fsdp_type: full_shard
+    compile: true
+    model_dtype: bf16
+    matmul_allow_tf32: false
+    selective_activation_checkpointing: false
+    tp_size: 1
+    compile_cache_size_limit: 16
+model:
+    dimensions: [512, 768]
+    layers: [3, 10]
+    head_dims: [64, 128]
+    residuals: [True]
+    sliding_windows: [512, 4096]
+    max_seqlens: [-1, 3200]
+    block: { rope_theta: 500000.0, multiple_of: 256 }
+    lambda_level: 0.0
+    pooling_type: simple_indexed_matmul
+    patch_read_delay: 0
+data:
+    root_dir: /PATH/TO/DATA                     # <- overridden (DATA_ROOT)
+    sources: { dclm_baseline_1.0_2shards_shuffled: 1.0 }
+    batch_size: 12                              # per-GPU; <- overridden (BATCH_PER_GPU)
+    prefetch_size: 128
+    seq_len: 8192
+    n_views: 2
+    load_async: true
+    add_bos: true
+    add_eos: true
+    tokenizer: { name: bytes }
+    regex:
+        strategy: { bpe_br: 1@1 }
+        bpe_online: true
+        bpe_online_mode: entropy       # byte-LM entropy boundaries (apps/aunet/data/entropy_patch.py)
+        bpe_online_placement: root     # patch-start boundary -> structurally leak-free
+        bpe_context_prefix: 0
+        bpe_online_committed_view: false
+        # --- entropy patcher (defaults = LOW; launcher overrides entropy_model_path/theta/newline per ENTROPY) ---
+        entropy_model_path: /path/to/workspace/AUNet/runs/entropy_model/byte_50M_low/checkpoints/0000002300/consolidated
+        entropy_rule: monotonic        # "global" (H>theta) or "monotonic" (dH>theta, drift-robust)
+        entropy_theta: 0.665           # LOW (5× Chinchilla) calibrated for 4.5 bytes/patch
+        entropy_newline_reset: false   # enable at >=760M to fight entropy drift on structured text
+        entropy_gpu: true              # run the entropy model on-GPU in the train loop (no CPU data-path)
+profiling: { run: false }
+checkpoint:
+    dump: { every: 26752, keep: 1 }             # mid + final (53504/2)
+    eval: { every: 9999999, keep: 1 }
+logging: { freq: 10 }
+async_eval_gpus: null
+eval_milestones: []
+eval: null   # DEFERRED — train only; eval run separately on the saved checkpoint

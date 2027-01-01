@@ -1,0 +1,52 @@
+# AU-Net (word patching) — 760M, AU-NET SCALING-LAW variant.
+# LR + batch from the AU-Net law (§2.3), token budget IDENTICAL to ratio-10
+# (152.5B bytes — true ratio-10). See ../portable/ for the reproduction ladder.
+#   law LR 2.3e-3 | global batch 96 seq | steps 197830 (= ratio-10 budget)
+dump_dir: /PATH/TO/OUTPUT/aunetllaw_760M           # <- overridden (DUMP_DIR)
+name: aunet_760M_aunetlaw
+steps: 193867                                     # ratio-10 budget @ global batch 96
+grad_acc_steps: 1                               # <- recomputed to hold global batch 96
+probe_freq: null
+seed: 777
+optim: { lr: 2.3e-3, warmup: 10844, weight_decay: 0.1, lr_min_ratio: 0.01, clip: 0.2 }
+distributed:
+    fsdp_type: full_shard
+    compile: true
+    model_dtype: bf16
+    matmul_allow_tf32: false
+    selective_activation_checkpointing: false
+    tp_size: 1
+    compile_cache_size_limit: 16
+model:
+    dimensions: [512, 1536]
+    layers: [3, 24]
+    head_dims: [64, 128]
+    residuals: [True]
+    sliding_windows: [512, 4096]
+    max_seqlens: [-1, 3200]
+    block: { rope_theta: 500000.0, multiple_of: 256 }
+    lambda_level: 0.0
+    pooling_type: simple_indexed_matmul
+    patch_read_delay: 0
+data:
+    root_dir: /PATH/TO/DATA                     # <- overridden (DATA_ROOT)
+    sources: { dclm_baseline_1.0_2shards_shuffled: 1.0 }
+    batch_size: 24                              # per-GPU; <- overridden (BATCH_PER_GPU)
+    prefetch_size: 128
+    seq_len: 8192
+    n_views: 2
+    load_async: true
+    add_bos: true
+    add_eos: true
+    tokenizer: { name: bytes }
+    regex:
+        strategy: { word1: 1@1 }
+        # AU-Net word patching: whitespace/word boundaries on bytes. No BPE tokenizer needed.
+profiling: { run: false }
+checkpoint:
+    dump: { every: 43800, keep: 1 }
+    eval: { every: 9999999, keep: 1 }
+logging: { freq: 10 }
+async_eval_gpus: null
+eval_milestones: []
+eval: null

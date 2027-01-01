@@ -1,0 +1,13 @@
+name: mmlu_cs_main
+dump_dir: /path/to/home/AUNet/runs/1.3B/tmp_mmlu_main
+harness:
+  num_fewshot: 0
+  tasks:
+    - mmlu_college_computer_science
+    - mmlu_high_school_computer_science
+    - mmlu_computer_security
+    - mmlu_machine_learning
+validation: null
+generator:
+  max_tokens: 4096
+  dtype: bf16

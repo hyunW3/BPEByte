@@ -1,0 +1,7 @@
+# Auto-generated HellaSwag-style (full-answer-text) MMLU subject.
+include: _mmlu_text_template.yaml
+task: mmlu_text_logical_fallacies
+dataset_name: logical_fallacies
+task_alias: logical_fallacies
+tag:
+  - mmlu_text_tasks

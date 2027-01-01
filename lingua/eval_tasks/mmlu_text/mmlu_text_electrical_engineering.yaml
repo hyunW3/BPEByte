@@ -1,0 +1,7 @@
+# Auto-generated HellaSwag-style (full-answer-text) MMLU subject.
+include: _mmlu_text_template.yaml
+task: mmlu_text_electrical_engineering
+dataset_name: electrical_engineering
+task_alias: electrical_engineering
+tag:
+  - mmlu_text_tasks

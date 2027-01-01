@@ -1,0 +1,33 @@
+# Shared base for generation-framed multiple-choice tasks (custom, include_path).
+# Leading-underscore filename => the task indexer does not register it as a task;
+# it is only pulled in via `include:` by the per-task YAMLs in this dir.
+# Default answer extraction = first standalone letter A-E (covers 3/4/5-way tasks);
+# binary tasks (A/B) and boolq (Yes/No) override filter_list.
+output_type: generate_until
+target_delimiter: " "          # few-shot exemplars render as "Answer: B"
+num_fewshot: 10                # base LMs need the format demonstrated; 0-shot ~= random
+fewshot_split: train
+doc_to_text: "{{q_text}}"
+doc_to_target: "{{q_answer}}"
+generation_kwargs:
+  until:
+    - "\n"
+  do_sample: false
+  temperature: 0.0
+  max_gen_toks: 8              # only a short answer token is needed
+filter_list:
+  - name: get-letter
+    filter:
+      - function: regex
+        # First STANDALONE letter (either case); \b...\b avoids grabbing a/b/c/d
+        # hiding inside prose words like "the answer is C".
+        regex_pattern: "\\b([A-Ea-e])\\b"
+      - function: take_first
+metric_list:
+  - metric: exact_match
+    aggregation: mean
+    higher_is_better: true
+    ignore_case: true
+    ignore_punctuation: true
+metadata:
+  version: 1.0
